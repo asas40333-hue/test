@@ -125,6 +125,7 @@
   .g-count .n-ok{color:#7fd0ab;}
   .g-count .n-bad{color:#f3b6a9;}
   .g-count .sep{color:#5f7899;font-weight:600;margin:0 2px;}
+  .g-count .n-left{font-size:10.5px;font-weight:700;color:#8fa5c0;letter-spacing:-.3px;}
   .grade{margin-top:9px;font-size:20px;font-weight:800;letter-spacing:-1px;line-height:1.3;
     display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
   .grade .g-dot{width:9px;height:9px;border-radius:50%;flex:none;background:#7f93ae;}
@@ -142,10 +143,13 @@
   .res-meter .m-ok{background:#4fbd8d;}
   .res-meter .m-dk{background:#d7a44e;}
   .res-meter .m-no{background:#d5766a;}
+  .res-meter .m-rest{background:rgba(255,255,255,.14);}
   .legend{display:flex;gap:12px;margin-top:7px;font-size:9.5px;font-weight:700;color:#9fb6d8;letter-spacing:-.2px;}
   .legend span{display:flex;align-items:center;gap:4px;}
   .legend i{width:7px;height:7px;border-radius:2px;display:block;}
   .legend .l-ok{background:#4fbd8d;} .legend .l-dk{background:#d7a44e;} .legend .l-no{background:#d5766a;}
+  .legend .l-rest{background:rgba(255,255,255,.28);}
+  .legend{flex-wrap:wrap;row-gap:4px;}
 
   .res-body{margin-top:15px;border-top:1px solid rgba(255,255,255,.13);padding-top:13px;}
   .res-empty{font-size:12px;font-weight:600;color:#a9bcd4;letter-spacing:-.3px;line-height:1.6;}
@@ -242,7 +246,7 @@
   </div>
   <button class="h-prog" id="progBtn" type="button" aria-label="점검 결과로 이동">
     <div class="p-meta">
-      <span id="progText">안전 0개 · 위험·미확인 10개</span>
+      <span id="progText">확인 0/10 · 안전 0개</span>
       <span class="p-go" id="progGo">결과 보기 ↓</span>
     </div>
     <div class="p-bar"><div class="p-fill" id="progFill"></div></div>
@@ -275,7 +279,8 @@
     <div class="g-count">
       <span>안전 <span class="n-ok" id="cntOk">0</span>개</span>
       <span class="sep">/</span>
-      <span>위험·미확인 <span class="n-bad" id="cntBad">10</span>개</span>
+      <span>위험·미확인 <span class="n-bad" id="cntBad">0</span>개</span>
+      <span class="n-left" id="cntLeft">· 남은 10개</span>
     </div>
 
     <div class="grade" data-tone="idle" id="gradeLine">
@@ -288,11 +293,13 @@
       <i class="m-ok" id="mOk" style="width:0%"></i>
       <i class="m-dk" id="mDk" style="width:0%"></i>
       <i class="m-no" id="mNo" style="width:0%"></i>
+      <i class="m-rest" id="mRest" style="width:100%"></i>
     </div>
     <div class="legend" aria-hidden="true">
       <span><i class="l-ok"></i>포함됨</span>
       <span><i class="l-dk"></i>잘 모르겠음</span>
       <span><i class="l-no"></i>빠져 있음</span>
+      <span><i class="l-rest"></i>남은 항목</span>
     </div>
 
     <div class="res-body" id="resBody">
@@ -467,7 +474,7 @@
       else if (state[i] === "dk") dk++;
       else none++;
     }
-    return { ok:ok, no:no, dk:dk, none:none, bad: no + dk + none };
+    return { ok:ok, no:no, dk:dk, none:none, bad: no + dk, answered: ok + no + dk };
   }
 
   function gradeOf(c){
@@ -498,11 +505,12 @@
   /* ── 결과 카드 갱신 ── */
   function render(){
     var c = counts(), g = gradeOf(c), total = ITEMS.length;
-    var pct = Math.round((c.ok / total) * 100);
+    var pct = Math.round((c.answered / total) * 100);
 
     $("cntOk").textContent = c.ok;
     $("cntBad").textContent = c.bad;
-    $("progText").textContent = "안전 " + c.ok + "개 · 위험·미확인 " + c.bad + "개";
+    $("cntLeft").textContent = c.none ? "· 남은 " + c.none + "개" : "· 모두 확인";
+    $("progText").textContent = "확인 " + c.answered + "/" + total + " · 안전 " + c.ok + "개";
     $("progFill").style.width = pct + "%";
 
     var gl = $("gradeLine");
@@ -511,8 +519,9 @@
     $("gradeDesc").textContent = g.desc;
 
     $("mOk").style.width = ((c.ok / total) * 100) + "%";
-    $("mDk").style.width = (((c.dk + c.none) / total) * 100) + "%";
+    $("mDk").style.width = ((c.dk / total) * 100) + "%";
     $("mNo").style.width = ((c.no / total) * 100) + "%";
+    $("mRest").style.width = ((c.none / total) * 100) + "%";
 
     var dockVal;
     if (c.ok + c.no + c.dk === 0) dockVal = "아직 점검 전";
@@ -589,7 +598,7 @@
     var c = counts(), g = gradeOf(c);
     var L = [];
     L.push("[견적서 안전 점검 결과]");
-    L.push(today() + " · 10개 중 안전 " + c.ok + "개 / 위험·미확인 " + c.bad + "개");
+    L.push(today() + " · 10개 중 안전 " + c.ok + "개 / 위험·미확인 " + c.bad + "개" + (c.none ? " / 아직 안 본 항목 " + c.none + "개" : ""));
     if (c.ok + c.no + c.dk === 0){
       L.push("아직 점검 전입니다.");
       L.push("");
