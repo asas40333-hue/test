@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f8f5ee">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>계약서·시방서·하자보증서 발행기 · 메종플러스</title>
+<meta name="description" content="현장 정보만 입력하면 인테리어 표준 도급 계약서, 주요 공정 시방서, 준공 하자보증서를 A4 문서로 바로 발행합니다.">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<style>
+  :root{
+    --ivory:#f8f5ee; --paper:#fffdf9; --card:#ffffff;
+    --navy:#16305c; --navy-2:#1e3a8a; --navy-deep:#0e1c33;
+    --gold:#a97a24; --gold-soft:#f2e5cb;
+    --green:#1c6b4d; --green-bg:#eef6f1;
+    --red:#ad4436; --red-bg:#fbf0ee;
+    --line:#e7e0d2; --line-2:#efe9dd;
+    --ink:#182333; --ink-2:#4d5866; --ink-3:#8b8b85;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;
+    font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;}
+  html{-webkit-text-size-adjust:100%;}
+  body{background:var(--ivory);color:var(--ink);line-height:1.5;font-size:15px;
+    word-break:keep-all;overflow-wrap:break-word;padding-bottom:40px;}
+  button,input,select,textarea{font:inherit;color:inherit;}
+
+  /* ── 상단 바 ── */
+  header.top{position:sticky;top:0;z-index:50;background:rgba(248,245,238,.97);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .h-row{max-width:1240px;margin:0 auto;padding:9px 14px 8px;display:flex;align-items:center;gap:9px;}
+  .brand-logo{width:32px;height:32px;flex:none;border-radius:9px;
+    background:linear-gradient(140deg,#16305c,#264b86);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;letter-spacing:-.5px;}
+  .brand-txt{min-width:0;flex:1;}
+  .brand-title{font-size:14px;font-weight:800;letter-spacing:-.5px;line-height:1.25;color:var(--navy);}
+  .brand-sub{font-size:10.5px;font-weight:600;color:var(--ink-3);letter-spacing:-.2px;line-height:1.3;margin-top:1px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .save-st{flex:none;font-size:10.5px;font-weight:700;color:var(--green);background:var(--green-bg);
+    border:1px solid #bcdccb;padding:4px 8px;border-radius:20px;letter-spacing:-.3px;transition:opacity .3s;}
+
+  .tabs{max-width:1240px;margin:0 auto;display:flex;gap:4px;padding:0 10px 8px;}
+  .tab{flex:1;min-height:40px;border:1.5px solid var(--line);background:#fff;border-radius:10px;
+    font-size:13px;font-weight:800;letter-spacing:-.5px;color:var(--ink-2);cursor:pointer;padding:4px 2px;line-height:1.2;}
+  .tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .tab small{display:block;font-size:9.5px;font-weight:700;opacity:.75;letter-spacing:-.2px;}
+
+  /* ── 레이아웃 ── */
+  .wrap{max-width:1240px;margin:0 auto;padding:12px 12px 0;}
+  .pane{display:none;}
+  .pane.on{display:block;}
+
+  /* ── 입력 카드 ── */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 13px;margin-bottom:10px;box-shadow:0 1px 3px rgba(24,35,51,.045);}
+  .card h2{font-size:14.5px;font-weight:800;letter-spacing:-.6px;color:var(--navy);margin-bottom:10px;
+    display:flex;align-items:center;justify-content:space-between;gap:6px;}
+  .card h2 .note{font-size:10.5px;font-weight:600;color:var(--ink-3);letter-spacing:-.3px;}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px 8px;}
+  .f{display:flex;flex-direction:column;gap:4px;min-width:0;}
+  .f.full{grid-column:1 / -1;}
+  .f label{font-size:11.5px;font-weight:700;color:var(--ink-2);letter-spacing:-.3px;}
+  .f input,.f select,.f textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;
+    background:#fcfbf7;padding:9px 10px;font-size:15px;letter-spacing:-.3px;outline:none;}
+  .f textarea{min-height:76px;resize:vertical;line-height:1.5;}
+  .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--navy-2);background:#fff;}
+  .f .hint{font-size:11px;font-weight:600;color:var(--ink-3);letter-spacing:-.3px;}
+  .money-words{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:-.3px;}
+
+  .ratio{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+  .ratio .f input{text-align:center;}
+  .pay-sum{margin-top:8px;border-radius:10px;background:#f7f3ea;padding:9px 10px;font-size:12.5px;
+    font-weight:700;color:var(--ink-2);letter-spacing:-.3px;line-height:1.7;}
+  .pay-sum b{color:var(--navy);font-variant-numeric:tabular-nums;}
+  .pay-sum .warn{color:var(--red);}
+
+  .chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .chip{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:6px 11px;border-radius:20px;
+    border:1.5px solid var(--line);background:#fcfbf7;font-size:13px;font-weight:700;letter-spacing:-.4px;
+    color:var(--ink-2);cursor:pointer;user-select:none;}
+  .chip input{display:none;}
+  .chip.on{background:#eaf0fa;border-color:var(--navy-2);color:var(--navy);}
+
+  .btns{display:flex;flex-wrap:wrap;gap:6px;}
+  .btn{min-height:42px;border-radius:10px;border:1.5px solid var(--line);background:#fff;padding:8px 12px;
+    font-size:13px;font-weight:800;letter-spacing:-.4px;color:var(--ink-2);cursor:pointer;}
+  .btn.pri{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .btn.gold{background:var(--gold);border-color:var(--gold);color:#fff;}
+  .btn.del{color:var(--red);border-color:#ecc7c0;background:var(--red-bg);}
+  .btn:active{transform:scale(.98);}
+
+  .sites{margin-top:10px;display:flex;flex-direction:column;gap:6px;}
+  .site{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;
+    padding:8px 9px;background:#fcfbf7;}
+  .site.cur{border-color:var(--navy-2);background:#f2f6fc;}
+  .site .s-txt{flex:1;min-width:0;cursor:pointer;}
+  .site .s-name{font-size:13.5px;font-weight:800;letter-spacing:-.4px;color:var(--ink);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .site .s-meta{font-size:11px;font-weight:600;color:var(--ink-3);letter-spacing:-.2px;}
+  .site .btn{min-height:34px;padding:5px 9px;font-size:12px;}
+  .empty{font-size:12px;color:var(--ink-3);font-weight:600;padding:4px 2px;}
+
+  /* ── 문서 툴바 ── */
+  .doc-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px;}
+  .doc-bar .sp{flex:1;}
+  .doc-bar .tip{font-size:11px;font-weight:600;color:var(--ink-3);letter-spacing:-.3px;width:100%;}
+
+  /* ── 정식 문서 (A4) ── */
+  .doc{background:#fff;border:1px solid #ddd6c8;border-radius:6px;box-shadow:0 6px 22px rgba(24,35,51,.08);
+    padding:22px 16px 26px;color:#111;font-size:13px;line-height:1.7;letter-spacing:-.2px;
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;margin-bottom:14px;}
+  .doc .d-no{display:flex;justify-content:space-between;font-size:10.5px;color:#666;margin-bottom:10px;gap:8px;}
+  .doc h1{text-align:center;font-size:21px;font-weight:800;letter-spacing:6px;margin:6px 0 4px;color:#111;}
+  .doc .d-sub{text-align:center;font-size:11.5px;color:#555;margin-bottom:16px;letter-spacing:0;}
+  .doc h3{font-size:13.5px;font-weight:800;margin:14px 0 4px;color:#111;}
+  .doc p{margin:2px 0;}
+  .doc ol,.doc ul{padding-left:18px;margin:2px 0;}
+  .doc li{margin:1px 0;}
+  .doc table{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:12.5px;}
+  .doc th,.doc td{border:1px solid #333;padding:5px 7px;vertical-align:middle;text-align:left;}
+  .doc th{background:#f3f1ec;font-weight:700;white-space:nowrap;width:1%;}
+  .doc td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .doc td.c,.doc th.c{text-align:center;}
+  .doc td.nw{white-space:nowrap;text-align:center;font-size:12px;}
+  .doc .blank{color:#b04a3c;background:#fff4f1;border-bottom:1px dashed #d48a7e;padding:0 3px;}
+  .doc .lead{margin:8px 0 6px;}
+  .doc .date-line{text-align:center;font-size:14px;font-weight:700;margin:20px 0 14px;letter-spacing:1px;}
+  .doc .sign{display:grid;grid-template-columns:1fr;gap:10px;margin-top:6px;}
+  .doc .sign table{margin:0;}
+  .doc .sign th{width:72px;}
+  .doc .seal{display:inline-block;margin-left:6px;color:#999;font-size:12px;}
+  .doc .box{border:1.5px solid #333;padding:10px 12px;margin:8px 0;}
+  .doc .small{font-size:11.5px;color:#444;}
+  .doc .spec-h{display:flex;align-items:baseline;gap:6px;border-bottom:1.5px solid #333;padding-bottom:2px;margin:14px 0 4px;}
+  .doc .spec-h b{font-size:13.5px;}
+  .doc .spec-h span{font-size:11px;color:#666;}
+  .doc .w-title{text-align:center;font-size:15px;font-weight:700;margin:14px 0;line-height:1.7;}
+  .doc .issuer{text-align:center;margin-top:18px;font-size:14px;line-height:1.9;}
+  .doc .issuer b{font-size:16px;letter-spacing:2px;}
+
+  /* ── PC: 왼쪽 입력, 오른쪽 문서 ── */
+  @media (min-width:960px){
+    body{font-size:15px;}
+    .tabs{padding:0 14px 8px;}
+    .tab[data-tab="input"]{display:none;}
+    .layout{display:grid;grid-template-columns:400px 1fr;gap:18px;align-items:start;}
+    .pane-input{display:block !important;position:sticky;top:110px;max-height:calc(100vh - 120px);overflow:auto;padding-right:4px;}
+    .doc{padding:42px 48px 48px;font-size:13.5px;max-width:794px;margin-left:auto;margin-right:auto;}
+    .doc h1{font-size:25px;}
+    .doc .sign{grid-template-columns:1fr 1fr;}
+    .doc-bar{max-width:794px;margin-left:auto;margin-right:auto;}
+  }
+  @media (max-width:380px){ .grid{grid-template-columns:1fr;} }
+
+  /* ── A4 인쇄 ── */
+  @page{size:A4;margin:14mm 14mm 16mm;}
+  @media print{
+    html,body{background:#fff !important;}
+    body{padding:0;font-size:12px;}
+    header.top,.pane-input,.doc-bar,.no-print{display:none !important;}
+    .wrap{max-width:none;padding:0;}
+    .layout{display:block;}
+    .pane{display:none !important;}
+    .pane.on{display:block !important;}
+    .pane.pane-input{display:none !important;}
+    body.print-all .pane-doc{display:block !important;}
+    body.print-all .pane-doc + .pane-doc{break-before:page;page-break-before:always;}
+    .doc{box-shadow:none;border:none;border-radius:0;padding:0;margin:0;max-width:none;font-size:11.5px;line-height:1.65;}
+    .doc h1{font-size:22px;}
+    .doc .sign{grid-template-columns:1fr 1fr;}
+    .doc table,.doc .box,.doc .sign,.doc .spec-block{break-inside:avoid;page-break-inside:avoid;}
+    .doc h3,.doc .spec-h{break-after:avoid;page-break-after:avoid;}
+    .doc .w-title{margin:10px 0 6px;}
+    .doc .issuer{margin-top:10px;}
+    .doc .date-line{margin:12px 0 8px;}
+    .doc .blank{background:none;color:#111;border-bottom:1px solid #999;}
+    .doc th{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="h-row">
+    <div class="brand-logo">M+</div>
+    <div class="brand-txt">
+      <div class="brand-title">계약서·시방서·하자보증서 발행기</div>
+      <div class="brand-sub" id="curName">메종플러스 · 현장 정보를 입력하면 문서 3종이 자동 완성됩니다</div>
+    </div>
+    <span class="save-st" id="saveSt">자동 저장</span>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="input" aria-selected="true">현장 정보<small>입력</small></button>
+    <button class="tab" role="tab" data-tab="contract" aria-selected="false">계약서<small>표준 도급</small></button>
+    <button class="tab" role="tab" data-tab="spec" aria-selected="false">시방서<small>주요 공정</small></button>
+    <button class="tab" role="tab" data-tab="warranty" aria-selected="false">하자보증서<small>준공</small></button>
+  </nav>
+</header>
+
+<div class="wrap">
+ <div class="layout">
+
+  <!-- ───────── 입력 ───────── -->
+  <section class="pane pane-input on" data-pane="input" id="paneInput">
+
+    <div class="card">
+      <h2>현장 불러오기 <span class="note">이 기기에 저장됩니다</span></h2>
+      <div class="btns">
+        <button class="btn pri" id="btnNew">＋ 새 현장</button>
+        <button class="btn" id="btnCopy">이 현장 복사</button>
+        <button class="btn" id="btnSample">예시 채우기</button>
+      </div>
+      <div class="sites" id="siteList"></div>
+    </div>
+
+    <div class="card">
+      <h2>현장 정보</h2>
+      <div class="grid">
+        <div class="f"><label for="apt">아파트명</label><input id="apt" data-k="apt" placeholder="예) ○○아파트"></div>
+        <div class="f"><label for="unit">동·호수</label><input id="unit" data-k="unit" placeholder="예) 101동 1201호"></div>
+        <div class="f full"><label for="addr">현장 주소</label><input id="addr" data-k="addr" placeholder="예) 대전 서구 ○○로 00"></div>
+        <div class="f"><label for="size">평형</label><input id="size" data-k="size" placeholder="예) 32평형"></div>
+        <div class="f"><label for="contractDate">계약일</label><input id="contractDate" data-k="contractDate" type="date"></div>
+        <div class="f"><label for="cname">고객명</label><input id="cname" data-k="cname" placeholder="홍길동"></div>
+        <div class="f"><label for="cphone">고객 연락처</label><input id="cphone" data-k="cphone" inputmode="tel" placeholder="010-0000-0000"></div>
+        <div class="f full"><label for="caddr">고객 주소 <span class="hint">(현장과 다를 때만)</span></label><input id="caddr" data-k="caddr" placeholder="비우면 현장 주소로 표기"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>계약 금액·일정</h2>
+      <div class="grid">
+        <div class="f"><label for="amount">계약 금액 (원)</label><input id="amount" data-k="amount" inputmode="numeric" placeholder="48,550,000"></div>
+        <div class="f"><label for="vat">부가세</label>
+          <select id="vat" data-k="vat"><option value="포함">부가세 포함</option><option value="별도">부가세 별도</option></select></div>
+        <div class="f full"><span class="money-words" id="amtWords"></span></div>
+        <div class="f"><label for="start">착공일</label><input id="start" data-k="start" type="date"></div>
+        <div class="f"><label for="end">준공일</label><input id="end" data-k="end" type="date"></div>
+      </div>
+      <div style="margin-top:10px" class="f"><label>대금 지급 비율 (%)</label></div>
+      <div class="ratio" style="margin-top:4px">
+        <div class="f"><label for="r1">계약금</label><input id="r1" data-k="r1" inputmode="decimal"></div>
+        <div class="f"><label for="r2">중도금</label><input id="r2" data-k="r2" inputmode="decimal"></div>
+        <div class="f"><label for="r3">잔금</label><input id="r3" data-k="r3" inputmode="decimal"></div>
+      </div>
+      <div class="grid" style="margin-top:9px">
+        <div class="f"><label for="t2">중도금 지급 시기</label><input id="t2" data-k="t2"></div>
+        <div class="f"><label for="t3">잔금 지급 시기</label><input id="t3" data-k="t3"></div>
+      </div>
+      <div class="pay-sum" id="paySum"></div>
+    </div>
+
+    <div class="card">
+      <h2>공사 범위 <span class="note">시방서에 들어갈 공정</span></h2>
+      <div class="chips" id="procChips"></div>
+    </div>
+
+    <div class="card">
+      <h2>계약 조건</h2>
+      <div class="grid">
+        <div class="f"><label for="delay">지체상금 (1일당, %)</label><input id="delay" data-k="delay" inputmode="decimal"></div>
+        <div class="f"><label for="workTime">작업 시간</label><input id="workTime" data-k="workTime"></div>
+        <div class="f full"><label for="special">특약 사항</label><textarea id="special" data-k="special" placeholder="예) 주방 상판은 고객 선택 샘플로 진행한다.&#10;한 줄에 한 가지씩 적으면 번호가 붙습니다."></textarea></div>
+        <div class="f"><label for="issueDate">보증서 발행일</label><input id="issueDate" data-k="issueDate" type="date"><span class="hint">비우면 준공일</span></div>
+      </div>
+    </div>
+
+    <div class="card no-print">
+      <h2>업체 정보 <span class="note">문서에 고정 표기</span></h2>
+      <div class="small" id="coInfo" style="font-size:12.5px;color:var(--ink-2);line-height:1.7"></div>
+    </div>
+  </section>
+
+  <!-- ───────── 문서 ───────── -->
+  <div class="docs">
+    <section class="pane pane-doc" data-pane="contract">
+      <div class="doc-bar">
+        <button class="btn pri" data-print="one">이 문서 인쇄 (A4)</button>
+        <button class="btn" data-print="all">3종 한 번에 인쇄</button>
+        <span class="tip">빨간 칸은 아직 입력하지 않은 항목입니다. 인쇄할 때는 밑줄 빈칸으로 나옵니다.</span>
+      </div>
+      <article class="doc" id="docContract"></article>
+    </section>
+    <section class="pane pane-doc" data-pane="spec">
+      <div class="doc-bar">
+        <button class="btn pri" data-print="one">이 문서 인쇄 (A4)</button>
+        <button class="btn" data-print="all">3종 한 번에 인쇄</button>
+        <span class="tip">공정은 「현장 정보」의 공사 범위에서 고른 것만 들어갑니다.</span>
+      </div>
+      <article class="doc" id="docSpec"></article>
+    </section>
+    <section class="pane pane-doc" data-pane="warranty">
+      <div class="doc-bar">
+        <button class="btn pri" data-print="one">이 문서 인쇄 (A4)</button>
+        <button class="btn" data-print="all">3종 한 번에 인쇄</button>
+        <span class="tip">보증 기간은 준공일부터 실내건축 1년, 창호 2년으로 자동 계산됩니다.</span>
+      </div>
+      <article class="doc" id="docWarranty"></article>
+    </section>
+  </div>
+
+ </div>
+</div>
+
+<script>
+/* ───────── 업체 정보 (고정) ───────── */
+const COMPANY = {
+  name: '메종플러스',
+  ceo: '김성수',
+  addr: '대전 중구 유천로 95-1',
+  bizNo: '305-17-39368',
+  tel: '010-4420-3007'
+};
+
+/* ───────── 공정 목록 (시방서) ───────── */
+const PROCS = [
+  { id:'demo',  name:'철거', items:[
+    '철거 전 관리사무소에 공사 신고를 하고, 엘리베이터·복도·현관 등 공용부를 보양재로 보호한다.',
+    '존치 항목(창호·배관·분전반 등)은 사전에 고객과 확인하고 표시한 뒤 철거한다.',
+    '배관·전기 배선은 철거 전 차단 여부를 확인하고, 철거 후 노출 배관은 막음 처리한다.',
+    '폐기물은 당일 분리·반출을 원칙으로 하며, 공용부에 적치하지 않는다.' ]},
+  { id:'plumb', name:'설비·방수', items:[
+    '급수·급탕 배관은 교체 후 수압 시험으로 누수 여부를 확인한다.',
+    '욕실·발코니 바닥은 바탕면 정리 후 방수층을 2회 이상 도포하고, 벽체 하부는 바닥에서 일정 높이까지 올려 바른다.',
+    '방수 완료 후 담수 시험(24시간 이상)으로 누수 여부를 확인하고, 그 결과를 사진으로 기록한다.',
+    '배수구 주변과 배관 관통부는 보강 처리 후 방수한다.' ]},
+  { id:'elec',  name:'전기', items:[
+    '배선·차단기 작업은 전기공사 자격을 갖춘 작업자가 수행한다.',
+    '콘센트·스위치·조명 위치는 착공 전 도면 또는 현장 표시로 고객과 확인한다.',
+    '욕실 등 물 쓰는 공간의 콘센트는 방수형 커버를 사용하고, 누전차단기 작동을 확인한다.',
+    '배선 완료 후 회로별 통전 시험을 하고 분전반에 회로명을 표기한다.' ]},
+  { id:'wood',  name:'목공', items:[
+    '천장·벽체 틀은 각재 또는 경량 철골로 수평·수직을 맞추어 설치한다.',
+    '석고보드는 이음 부위가 엇갈리도록 붙이고, 피스 간격을 일정하게 유지한다.',
+    '문틀·몰딩·걸레받이는 틈새 없이 맞추고, 문짝 개폐 상태를 확인한다.',
+    '조명 매립 부위는 사전 타공 위치를 전기 공정과 맞춘다.' ]},
+  { id:'tile',  name:'타일', items:[
+    '바탕면의 수평·수직과 방수층 손상 여부를 확인한 뒤 시공한다.',
+    '타일은 압착 또는 떠붙임 공법으로 시공하고, 들뜸 여부를 두드려 확인한다.',
+    '바닥은 배수구 방향으로 물매를 잡아 물이 고이지 않도록 한다.',
+    '줄눈은 타일 접착 후 충분히 양생한 뒤 시공하고, 오염은 당일 제거한다.' ]},
+  { id:'paint', name:'도장', items:[
+    '바탕면의 균열·요철은 퍼티로 메우고 샌딩한 뒤 도장한다.',
+    '하도 1회, 상도 2회를 원칙으로 하며, 각 회차 사이 건조 시간을 지킨다.',
+    '발코니 등 결로가 생기기 쉬운 곳은 곰팡이 방지 기능이 있는 도료를 사용한다.',
+    '도장 중 환기를 하고, 주변 마감재는 마스킹으로 보호한다.' ]},
+  { id:'film',  name:'인테리어 필름', items:[
+    '바탕면의 먼지·유분을 제거하고, 패인 곳은 퍼티로 보수한 뒤 프라이머를 바른다.',
+    '모서리·이음부는 들뜸이 없도록 열처리하고 마감한다.',
+    '문짝·문틀 필름은 손잡이·경첩 등 철물을 분리한 뒤 시공하고 다시 장착한다.' ]},
+  { id:'paper', name:'도배', items:[
+    '석고보드 이음부와 퍼티 보수면은 초배지로 바탕을 고른 뒤 정배한다.',
+    '벽지는 이음선이 드러나지 않도록 시공하고, 몰딩·콘센트 주변은 깔끔히 재단한다.',
+    '시공 후 충분히 건조되도록 급격한 난방이나 통풍을 피하도록 안내한다.' ]},
+  { id:'floor', name:'바닥재', items:[
+    '바닥 수평을 확인하고 필요한 경우 바탕 보수를 한 뒤 시공한다.',
+    '마루는 제조사 시공 기준(접착제·신축 이음 간격)을 따른다.',
+    '걸레받이와 문지방 부위는 틈새 없이 마감하고, 시공 후 오염·찍힘을 점검한다.' ]},
+  { id:'kitchen', name:'주방가구', items:[
+    '설치 전 실측으로 가구 치수와 상판 크기를 확정한다.',
+    '하부장은 수평을 맞추어 고정하고, 상부장은 벽체에 충분한 하중을 견디도록 고정한다.',
+    '싱크볼·수전·후드 연결 후 누수와 배기 상태를 확인한다.',
+    '문짝 간격과 경첩을 조정하여 개폐가 원활하도록 한다.' ]},
+  { id:'bath',  name:'욕실', items:[
+    '도기·수전·액세서리는 방수층이 손상되지 않도록 설치한다.',
+    '양변기·세면기 연결부는 실리콘 마감 후 누수 여부를 확인한다.',
+    '욕실 환풍기 작동과 배수 상태를 확인한다.' ]},
+  { id:'window', name:'창호', items:[
+    '기존 창 철거 후 개구부 상태를 확인하고, 새 창은 수평·수직을 맞추어 고정한다.',
+    '창틀 주위는 우레탄 폼으로 충전하고 실외·실내 실리콘으로 마감한다.',
+    '개폐·잠금 장치 작동과 빗물 유입 여부를 확인한다.',
+    '창호 하자보증은 준공일부터 2년으로 한다.' ]},
+  { id:'light', name:'조명·마감', items:[
+    '조명기구는 고객과 확정한 제품으로 설치하고 전체 점등을 확인한다.',
+    '준공 전 전체 청소(분진·실리콘·테이프 자국 제거)를 실시한다.',
+    '준공 점검 때 고객과 함께 공정별 마감 상태를 확인하고 보완 사항을 기록한다.' ]}
+];
+
+const DEFAULT_PROCS = ['demo','plumb','elec','wood','tile','film','paper','floor','kitchen','bath','light'];
+
+function blankSite(){
+  return {
+    apt:'', unit:'', addr:'', size:'', contractDate:todayISO(), cname:'', cphone:'', caddr:'',
+    amount:'', vat:'포함', start:'', end:'',
+    r1:'10', r2:'50', r3:'40',
+    t2:'목공·타일 공정 착수 시', t3:'준공 검수 후 7일 이내',
+    procs: DEFAULT_PROCS.slice(),
+    delay:'0.1', workTime:'평일 09:00~18:00 (관리규약 우선)', special:'', issueDate:''
+  };
+}
+
+/* ───────── 저장소 ───────── */
+const LS_KEY = 'maison_contract_kit_v1';
+let store = { cur:null, sites:{} };
+let data = null;
+
+function loadStore(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw){ const s = JSON.parse(raw); if (s && s.sites) store = s; }
+  }catch(e){}
+  if (!store.cur || !store.sites[store.cur]) newSite(true);
+  data = Object.assign(blankSite(), store.sites[store.cur].data);
+}
+function persist(){
+  store.sites[store.cur] = { data: data, savedAt: Date.now() };
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(store)); flashSaved(true); }
+  catch(e){ flashSaved(false); }
+}
+function newSite(silent, from){
+  const id = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2,5);
+  store.sites[id] = { data: from ? JSON.parse(JSON.stringify(from)) : blankSite(), savedAt: Date.now() };
+  store.cur = id;
+  if (!silent){ data = Object.assign(blankSite(), store.sites[id].data); persist(); }
+}
+let saveTimer = null;
+function scheduleSave(){ clearTimeout(saveTimer); saveTimer = setTimeout(persist, 350); }
+function flashSaved(ok){
+  const el = document.getElementById('saveSt');
+  el.textContent = ok ? '저장됨 ✓' : '저장 실패';
+  el.style.color = ok ? '' : 'var(--red)';
+  clearTimeout(flashSaved.t);
+  flashSaved.t = setTimeout(()=>{ el.textContent = '자동 저장'; }, 1400);
+}
+
+/* ───────── 유틸 ───────── */
+function todayISO(){ const d = new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function num(v){ const n = Number(String(v||'').replace(/[^0-9.]/g,'')); return isFinite(n) ? n : 0; }
+function won(n){ return Math.round(n).toLocaleString('ko-KR'); }
+function parseD(s){ if (!s) return null; const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); }
+function fmtD(dt){ return dt ? `${dt.getFullYear()}년 ${dt.getMonth()+1}월 ${dt.getDate()}일` : ''; }
+function fmtS(s){ return fmtD(parseD(s)); }
+function addYears(s, y){ const d = parseD(s); if (!d) return null; const r = new Date(d.getFullYear()+y, d.getMonth(), d.getDate()-1); return r; }
+function days(a,b){ const x = parseD(a), y = parseD(b); if (!x||!y) return 0; return Math.round((y-x)/86400000)+1; }
+function blank(v, label){ return v ? esc(v) : `<span class="blank">${esc(label||'　　　　　')}</span>`; }
+function korMoney(n){
+  n = Math.floor(n); if (!n) return '';
+  const d = ['','일','이','삼','사','오','육','칠','팔','구'], u = ['','십','백','천'], big = ['','만','억','조'];
+  let out = '', i = 0;
+  while (n > 0){
+    const chunk = n % 10000; n = Math.floor(n/10000);
+    if (chunk){
+      let s = '', c = chunk;
+      for (let j=0; j<4 && c>0; j++){ const k = c % 10; c = Math.floor(c/10); if (k) s = d[k] + u[j] + s; }
+      out = s + big[i] + out;
+    }
+    i++;
+  }
+  return out;
+}
+function siteTitle(d){ const t = [d.apt, d.unit].filter(Boolean).join(' '); return t || '이름 없는 현장'; }
+function docNo(prefix){
+  const d = (data.contractDate||todayISO()).replace(/-/g,'');
+  return `MP-${prefix}-${d}-${store.cur.slice(-3).toUpperCase()}`;
+}
+function payments(){
+  const A = num(data.amount);
+  const r1 = num(data.r1), r2 = num(data.r2), r3 = num(data.r3);
+  const p1 = Math.round(A*r1/100/1000)*1000;
+  const p2 = Math.round(A*r2/100/1000)*1000;
+  const p3 = A - p1 - p2;
+  return { A, r1, r2, r3, p1, p2, p3, sum: +(r1+r2+r3).toFixed(2) };
+}
+
+/* ───────── 입력 화면 ───────── */
+function fillForm(){
+  document.querySelectorAll('[data-k]').forEach(el=>{
+    const k = el.dataset.k;
+    el.value = k === 'amount' && data.amount ? won(num(data.amount)) : (data[k] ?? '');
+  });
+  renderChips();
+}
+function renderChips(){
+  document.getElementById('procChips').innerHTML = PROCS.map(p=>{
+    const on = data.procs.includes(p.id);
+    return `<label class="chip${on?' on':''}"><input type="checkbox" data-proc="${p.id}"${on?' checked':''}>${on?'✓ ':''}${esc(p.name)}</label>`;
+  }).join('');
+}
+function renderSites(){
+  const ids = Object.keys(store.sites).sort((a,b)=>store.sites[b].savedAt - store.sites[a].savedAt);
+  const box = document.getElementById('siteList');
+  if (!ids.length){ box.innerHTML = '<div class="empty">저장된 현장이 없습니다.</div>'; return; }
+  box.innerHTML = ids.map(id=>{
+    const s = store.sites[id], d = s.data, dt = new Date(s.savedAt);
+    const meta = [d.cname && d.cname + ' 고객님', d.start && d.start.slice(5).replace('-','/') + ' 착공', `${dt.getMonth()+1}/${dt.getDate()} 저장`].filter(Boolean).join(' · ');
+    return `<div class="site${id===store.cur?' cur':''}">
+      <div class="s-txt" data-load="${id}"><div class="s-name">${id===store.cur?'● ':''}${esc(siteTitle(d))}</div><div class="s-meta">${esc(meta)}</div></div>
+      ${id===store.cur ? '<span class="s-meta">작성 중</span>' : `<button class="btn" data-load="${id}">불러오기</button>`}
+      <button class="btn del" data-del="${id}">삭제</button></div>`;
+  }).join('');
+}
+function renderSummary(){
+  const p = payments();
+  document.getElementById('amtWords').textContent = p.A ? `금 ${korMoney(p.A)}원정 (부가세 ${data.vat})` : '';
+  let h = '';
+  if (p.A){
+    h += `계약금 <b>${won(p.p1)}원</b> · 중도금 <b>${won(p.p2)}원</b> · 잔금 <b>${won(p.p3)}원</b>`;
+  } else h += '계약 금액을 넣으면 단계별 금액이 계산됩니다.';
+  if (p.sum !== 100) h += `<br><span class="warn">비율 합계가 ${p.sum}%입니다. 100%가 되도록 맞춰 주세요. (잔금은 남은 금액으로 계산)</span>`;
+  const dd = days(data.start, data.end);
+  if (dd > 0) h += `<br>공사 기간 <b>${dd}일</b> (${fmtS(data.start)} ~ ${fmtS(data.end)})`;
+  else if (data.start && data.end) h += `<br><span class="warn">준공일이 착공일보다 빠릅니다.</span>`;
+  document.getElementById('paySum').innerHTML = h;
+  document.getElementById('curName').textContent = '메종플러스 · ' + siteTitle(data);
+}
+
+/* ───────── 문서 1: 표준 도급 계약서 ───────── */
+function procNames(){ return PROCS.filter(p=>data.procs.includes(p.id)).map(p=>p.name); }
+function renderContract(){
+  const p = payments();
+  const site = [data.apt, data.unit].filter(Boolean).join(' ');
+  const title = site ? `${esc(site)} 실내건축 공사` : blank('', '○○아파트 ○동 ○호 실내건축 공사');
+  const dd = days(data.start, data.end);
+  const specials = (data.special||'').split('\n').map(s=>s.trim()).filter(Boolean);
+  const amtTxt = p.A ? `금 ${korMoney(p.A)}원정 (₩${won(p.A)}, 부가세 ${esc(data.vat)})` : blank('', '금 　　　　　　원정 (₩　　　　　)');
+  const pr = (v)=> p.A ? won(v)+'원' : '';
+  document.getElementById('docContract').innerHTML = `
+    <div class="d-no"><span>문서번호 ${docNo('C')}</span><span>계약일 ${blank(fmtS(data.contractDate),'　년　월　일')}</span></div>
+    <h1>실내건축 공사 도급 계약서</h1>
+    <div class="d-sub">아파트 리모델링 · 표준 도급 계약</div>
+
+    <p class="lead">도급인 <b>${blank(data.cname,'　　　　')}</b>(이하 "갑")과 수급인 <b>${COMPANY.name}</b>(이하 "을")은 아래 공사에 관하여 서로 신의와 성실을 원칙으로 다음과 같이 계약을 체결한다.</p>
+
+    <h3>제1조 (공사 개요)</h3>
+    <table>
+      <tr><th>공 사 명</th><td>${title}</td></tr>
+      <tr><th>공사 장소</th><td>${blank(data.addr,'현장 주소')} ${site?esc(site):''}</td></tr>
+      <tr><th>평　　형</th><td>${blank(data.size,'　평형')}</td></tr>
+      <tr><th>공사 범위</th><td>${procNames().length ? esc(procNames().join(', ')) : blank('','공정 선택')}<br><span class="small">세부 내용은 견적서와 별첨 「주요 공정 시방서」에 따른다.</span></td></tr>
+      <tr><th>공사 기간</th><td>착공 ${blank(fmtS(data.start),'　년　월　일')} ~ 준공 ${blank(fmtS(data.end),'　년　월　일')}${dd>0?` (${dd}일)`:''}</td></tr>
+      <tr><th>계약 금액</th><td><b>${amtTxt}</b></td></tr>
+    </table>
+
+    <h3>제2조 (대금 지급)</h3>
+    <p>① 갑은 계약 금액을 아래와 같이 을에게 지급한다.</p>
+    <table>
+      <tr><th class="c">구분</th><th class="c">비율</th><th class="c">금액</th><th class="c" style="width:auto">지급 시기</th></tr>
+      <tr><td class="c">계약금</td><td class="c">${p.r1}%</td><td class="num">${pr(p.p1)}</td><td>계약 체결 시</td></tr>
+      <tr><td class="c">중도금</td><td class="c">${p.r2}%</td><td class="num">${pr(p.p2)}</td><td>${blank(data.t2,'　　')}</td></tr>
+      <tr><td class="c">잔　금</td><td class="c">${p.r3}%</td><td class="num">${pr(p.p3)}</td><td>${blank(data.t3,'　　')}</td></tr>
+      <tr><th class="c">합계</th><th class="c">${p.sum}%</th><th class="num" style="text-align:right">${pr(p.A)}</th><td></td></tr>
+    </table>
+    <p>② 을은 대금을 받을 때마다 영수증 등 지급 증빙을 갑에게 발급한다.</p>
+    <p>③ 제5조에 따른 추가·변경 공사 금액은 서면으로 합의한 금액으로 하며, 잔금과 함께 정산한다.</p>
+
+    <h3>제3조 (공사 기간)</h3>
+    <p>① 을은 정해진 공사 기간 안에 공사를 마치고 갑에게 인도한다.</p>
+    <p>② 천재지변, 갑의 요청에 따른 설계 변경, 관리주체의 공사 제한, 갑이 지정한 자재의 공급 지연 등 을의 책임이 아닌 사유로 공사가 늦어지는 경우 갑과 을은 협의하여 공사 기간을 연장한다.</p>
+
+    <h3>제4조 (공사 수행과 관리)</h3>
+    <p>① 을은 견적서, 도면 및 별첨 「주요 공정 시방서」에 따라 공사를 수행한다.</p>
+    <p>② 을은 현장 총괄 책임자를 두어 공정·품질·안전을 관리하며, 현장 총괄 책임자는 을의 대표 ${COMPANY.ceo}로 한다.</p>
+    <p>③ 을은 착공 전 관리사무소 공사 신고와 공용부 보양을 하고, 작업은 ${blank(data.workTime,'평일 09:00~18:00')}에 하는 것을 원칙으로 한다.</p>
+    <p>④ 공사 중 발생한 폐기물은 을이 처리하며, 을의 과실로 생긴 이웃 세대·공용부 피해와 안전사고는 을이 책임진다.</p>
+
+    <h3>제5조 (자재와 설계 변경)</h3>
+    <p>① 을은 견적서에 적힌 자재를 사용한다. 자재가 품절·단종된 경우 같은 수준 이상의 제품으로 갑과 협의하여 변경한다.</p>
+    <p>② 공사 내용의 추가·변경은 갑과 을이 내용과 금액을 서면(문자·메신저 포함)으로 합의한 뒤 진행한다.</p>
+
+    <h3>제6조 (지체상금)</h3>
+    <p>을의 책임 있는 사유로 준공일까지 공사를 마치지 못한 경우, 을은 늦어진 1일마다 계약 금액의 ${blank(data.delay?data.delay+'%':'','　%')}에 해당하는 금액을 지체상금으로 갑에게 지급한다. 다만 지체상금 총액은 계약 금액의 10%를 넘지 않는다.</p>
+
+    <h3>제7조 (준공 검사와 인도)</h3>
+    <p>① 공사를 마치면 갑과 을은 함께 현장을 점검하고, 보완이 필요한 사항은 목록으로 작성하여 을이 보완한다.</p>
+    <p>② 갑은 정당한 사유 없이 준공 점검을 미루지 않으며, 점검이 끝나면 잔금을 지급한다.</p>
+
+    <h3>제8조 (하자 보수)</h3>
+    <p>① 을은 준공일부터 <b>실내건축 공사 1년, 창호 공사 2년</b> 동안 시공상 하자를 무상으로 보수한다.</p>
+    <p>② 을은 하자 통보를 받으면 지체 없이 현장을 확인하고 보수 일정을 갑에게 알린다.</p>
+    <p>③ 갑의 사용 부주의, 천재지변, 자연적인 마모·변색, 갑이 따로 설치한 제품으로 생긴 문제는 하자 보수 대상에서 제외한다. 자세한 사항은 별첨 「준공 하자보증서」에 따른다.</p>
+
+    <h3>제9조 (계약 해제)</h3>
+    <p>① 갑 또는 을이 이 계약을 이행하지 않으면 상대방은 기간을 정하여 이행을 요구하고, 그래도 이행하지 않으면 계약을 해제할 수 있다.</p>
+    <p>② 착공 전에 갑의 사정으로 계약을 해제하는 경우, 이미 발주·제작한 자재 비용 등 을에게 실제 발생한 비용을 정산한 뒤 남은 금액을 반환한다.</p>
+    <p>③ 공사 중 해제하는 경우 갑과 을은 이미 시공한 부분의 공사비를 정산한다.</p>
+
+    <h3>제10조 (분쟁 해결)</h3>
+    <p>이 계약에 정하지 않은 사항이나 분쟁은 갑과 을이 협의하여 정하고, 협의가 되지 않으면 「소비자기본법」에 따른 소비자분쟁해결기준 및 관계 법령과 일반 관례에 따른다.</p>
+
+    <h3>제11조 (특약 사항)</h3>
+    ${specials.length ? '<ol>' + specials.map(s=>`<li>${esc(s)}</li>`).join('') + '</ol>' : '<p>없음</p>'}
+
+    <p class="lead" style="margin-top:14px">이 계약을 증명하기 위하여 계약서 2부를 작성하고 갑과 을이 서명 날인한 뒤 각 1부씩 보관한다.</p>
+    <div class="date-line">${blank(fmtS(data.contractDate),'　　　　년　　월　　일')}</div>
+
+    <div class="sign">
+      <table>
+        <tr><th colspan="2" class="c" style="width:auto">도급인 (갑)</th></tr>
+        <tr><th>성　명</th><td>${blank(data.cname,'　　　')} <span class="seal">(서명 또는 인)</span></td></tr>
+        <tr><th>연락처</th><td>${blank(data.cphone,'　　　')}</td></tr>
+        <tr><th>주　소</th><td>${esc(data.caddr || [data.addr, site].filter(Boolean).join(' ')) || blank('','　　　')}</td></tr>
+      </table>
+      <table>
+        <tr><th colspan="2" class="c" style="width:auto">수급인 (을)</th></tr>
+        <tr><th>상　호</th><td>${COMPANY.name}</td></tr>
+        <tr><th>대　표</th><td>${COMPANY.ceo} <span class="seal">(인)</span></td></tr>
+        <tr><th>사업자</th><td>${COMPANY.bizNo}</td></tr>
+        <tr><th>주　소</th><td>${COMPANY.addr}</td></tr>
+        <tr><th>연락처</th><td>${COMPANY.tel}</td></tr>
+      </table>
+    </div>
+    <p class="small" style="margin-top:10px">별첨: 1. 견적서　2. 주요 공정 시방서　3. 준공 하자보증서(준공 시 발급)</p>`;
+}
+
+/* ───────── 문서 2: 주요 공정 시방서 ───────── */
+function renderSpec(){
+  const site = [data.apt, data.unit].filter(Boolean).join(' ');
+  const list = PROCS.filter(p=>data.procs.includes(p.id));
+  document.getElementById('docSpec').innerHTML = `
+    <div class="d-no"><span>문서번호 ${docNo('S')}</span><span>계약서 별첨 2</span></div>
+    <h1>주요 공정 시방서</h1>
+    <div class="d-sub">실내건축 공사 공정별 시공 기준</div>
+    <table>
+      <tr><th>공 사 명</th><td>${site ? esc(site)+' 실내건축 공사' : blank('','○○아파트 ○동 ○호 실내건축 공사')}</td><th>평형</th><td>${blank(data.size,'　')}</td></tr>
+      <tr><th>공사 기간</th><td colspan="3">${blank(fmtS(data.start),'　년　월　일')} ~ ${blank(fmtS(data.end),'　년　월　일')}</td></tr>
+      <tr><th>현장 총괄</th><td colspan="3">${COMPANY.name} 대표 ${COMPANY.ceo} (${COMPANY.tel})</td></tr>
+    </table>
+
+    <div class="spec-block">
+    <div class="spec-h"><b>0. 공통 사항</b><span>모든 공정에 적용</span></div>
+    <ol>
+      <li>이 시방서는 계약서와 견적서에 함께 적용하며, 적힌 내용이 서로 다를 때는 견적서, 시방서 순으로 따른다.</li>
+      <li>자재는 견적서에 적힌 제품 또는 같은 수준 이상의 제품을 사용하고, 변경 시 고객과 협의한다.</li>
+      <li>각 공정은 해당 분야 숙련 작업자가 수행하며, 현장 총괄 책임자가 공정마다 시공 상태를 점검한다.</li>
+      <li>공정별 주요 단계(철거 후, 방수 후, 배선 후, 마감 전)는 사진으로 기록하여 고객과 공유한다.</li>
+      <li>공동주택 관리규약과 작업 시간(${esc(data.workTime||'평일 09:00~18:00')})을 지키고, 소음이 큰 작업은 사전에 안내한다.</li>
+    </ol>
+    </div>
+
+    ${list.length ? list.map((p,i)=>`
+      <div class="spec-block">
+        <div class="spec-h"><b>${i+1}. ${esc(p.name)}</b></div>
+        <ol>${p.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>
+      </div>`).join('') : `<p style="margin-top:12px">${blank('','공사 범위에서 공정을 선택해 주세요')}</p>`}
+
+    <div class="spec-block">
+    <div class="spec-h"><b>${list.length+1}. 준공 점검</b></div>
+    <ol>
+      <li>준공 시 고객과 함께 공정별 마감, 설비 작동(급·배수, 전기, 환기)을 확인한다.</li>
+      <li>보완 사항은 목록으로 작성하여 일정 안에 보완하고, 보완 결과를 고객에게 알린다.</li>
+      <li>점검을 마치면 「준공 하자보증서」를 발급한다.</li>
+    </ol>
+    </div>
+
+    <div class="date-line" style="margin-top:22px">${blank(fmtS(data.contractDate),'　　　　년　　월　　일')}</div>
+    <div class="sign">
+      <table><tr><th>도급인</th><td>${blank(data.cname,'　　　')} <span class="seal">(서명 또는 인)</span></td></tr></table>
+      <table><tr><th>수급인</th><td>${COMPANY.name} 대표 ${COMPANY.ceo} <span class="seal">(인)</span></td></tr></table>
+    </div>`;
+}
+
+/* ───────── 문서 3: 준공 하자보증서 ───────── */
+function renderWarranty(){
+  const site = [data.apt, data.unit].filter(Boolean).join(' ');
+  const p = payments();
+  const e1 = addYears(data.end, 1), e2 = addYears(data.end, 2);
+  const endTxt = blank(fmtS(data.end),'　년　월　일');
+  const issue = data.issueDate || data.end;
+  const hasWin = data.procs.includes('window');
+  document.getElementById('docWarranty').innerHTML = `
+    <div class="d-no"><span>보증서 번호 ${docNo('W')}</span><span>계약서 별첨 3</span></div>
+    <h1>준공 하자보증서</h1>
+    <div class="d-sub">실내건축 공사 하자 보수 보증</div>
+
+    <table>
+      <tr><th>보증 받는 분</th><td>${blank(data.cname,'　　　')} 고객님 ${data.cphone?'('+esc(data.cphone)+')':''}</td></tr>
+      <tr><th>공 사 명</th><td>${site ? esc(site)+' 실내건축 공사' : blank('','○○아파트 ○동 ○호 실내건축 공사')}</td></tr>
+      <tr><th>공사 장소</th><td>${blank(data.addr,'현장 주소')} ${site?esc(site):''}</td></tr>
+      <tr><th>공사 기간</th><td>${blank(fmtS(data.start),'　년　월　일')} ~ ${endTxt} (준공일)</td></tr>
+      <tr><th>공사 금액</th><td>${p.A ? `금 ${korMoney(p.A)}원정 (₩${won(p.A)})` : blank('','금 　　　원정')}</td></tr>
+    </table>
+
+    <h3>1. 보증 기간</h3>
+    <table>
+      <tr><th class="c">구분</th><th class="c" style="width:auto">대상 공정</th><th class="c">기간</th><th class="c">보증 기간</th></tr>
+      <tr><td class="c"><b>실내건축</b></td><td>철거·설비·방수·전기·목공·타일·도장·필름·도배·바닥재·주방가구·욕실 등 실내 공사 전반</td><td class="c"><b>1년</b></td>
+          <td class="nw">${endTxt}<br>~ ${e1 ? fmtD(e1) : blank('','　년　월　일')}</td></tr>
+      <tr><td class="c"><b>창　호</b></td><td>창호 및 창호 주위 실리콘·충전 마감${hasWin?'':' <span class="small">(이번 공사 범위에 창호가 포함된 경우 적용)</span>'}</td><td class="c"><b>2년</b></td>
+          <td class="nw">${endTxt}<br>~ ${e2 ? fmtD(e2) : blank('','　년　월　일')}</td></tr>
+    </table>
+
+    <h3>2. 보증 내용</h3>
+    <ol>
+      <li>보증 기간 안에 시공상 잘못으로 생긴 하자는 ${COMPANY.name}이(가) 무상으로 보수합니다.</li>
+      <li>하자 접수 후 지체 없이 현장을 확인하고, 보수 일정과 방법을 고객님께 알려 드립니다.</li>
+      <li>하자 보수로 손상된 주변 마감은 원래 상태에 가깝게 복구합니다.</li>
+    </ol>
+
+    <h3>3. 보증에서 제외되는 경우</h3>
+    <ol>
+      <li>고객님의 사용 부주의, 임의 변경·수리, 충격으로 생긴 손상</li>
+      <li>천재지변, 화재, 건물 구조체(골조·공용 배관)의 문제로 생긴 손상</li>
+      <li>사용에 따른 자연적인 마모·변색, 목재의 미세한 수축·팽창, 소모품(전구·필터 등)</li>
+      <li>고객님이 따로 구입·설치한 제품과 그로 인한 손상</li>
+      <li>제조사가 별도로 보증하는 제품(가전·도어락 등)은 제조사 보증 기준을 따릅니다.</li>
+    </ol>
+
+    <div class="box">
+      <b>하자 접수</b>　${COMPANY.name} ${COMPANY.tel}<br>
+      <span class="small">문자로 하자 위치 사진을 보내 주시면 더 빠르게 확인할 수 있습니다. 이 보증서는 하자 접수 때 보증 기간 확인용으로 보관해 주세요.</span>
+    </div>
+
+    <p class="w-title">위 공사에 대하여 하자 보수를 보증하며<br>이 보증서를 발급합니다.</p>
+    <div class="date-line">${blank(fmtS(issue),'　　　　년　　월　　일')}</div>
+    <div class="issuer">
+      <b>${COMPANY.name}</b><br>
+      대표 ${COMPANY.ceo} <span class="seal">(인)</span><br>
+      <span class="small">${COMPANY.addr} · 사업자등록번호 ${COMPANY.bizNo} · ${COMPANY.tel}</span>
+    </div>`;
+}
+
+function renderDocs(){ renderContract(); renderSpec(); renderWarranty(); }
+function renderAll(){ renderSummary(); renderDocs(); renderSites(); }
+
+/* ───────── 탭 ───────── */
+const isPC = ()=> window.matchMedia('(min-width:960px)').matches;
+let curTab = 'input';
+function setTab(t){
+  if (t === 'input' && isPC()) t = 'contract';
+  curTab = t;
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected', b.dataset.tab===t ? 'true' : 'false'));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on', p.dataset.pane===t));
+  if (!isPC()) window.scrollTo({top:0});
+}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click', ()=>setTab(b.dataset.tab)));
+window.addEventListener('resize', ()=>{ if (isPC() && curTab==='input') setTab('contract'); });
+
+/* ───────── 입력 이벤트 ───────── */
+document.getElementById('paneInput').addEventListener('input', e=>{
+  const el = e.target, k = el.dataset.k;
+  if (!k) return;
+  if (k === 'amount'){
+    const n = num(el.value);
+    data.amount = n ? String(n) : '';
+    const pos = el.value.length - el.selectionStart;
+    el.value = n ? won(n) : '';
+    try{ el.setSelectionRange(el.value.length-pos, el.value.length-pos); }catch(_){}
+  } else data[k] = el.value;
+  renderSummary(); renderDocs(); scheduleSave();
+});
+document.getElementById('paneInput').addEventListener('change', e=>{
+  const id = e.target.dataset.proc;
+  if (id){
+    data.procs = e.target.checked ? [...data.procs, id] : data.procs.filter(x=>x!==id);
+    data.procs = PROCS.map(p=>p.id).filter(x=>data.procs.includes(x));
+    renderChips(); renderDocs(); scheduleSave();
+  }
+  if (e.target.dataset.k) renderSites();
+});
+document.getElementById('siteList').addEventListener('click', e=>{
+  const ld = e.target.closest('[data-load]'), dl = e.target.closest('[data-del]');
+  if (dl){
+    const id = dl.dataset.del, nm = siteTitle(store.sites[id].data);
+    if (!confirm(`「${nm}」 현장을 삭제할까요? 되돌릴 수 없습니다.`)) return;
+    delete store.sites[id];
+    if (id === store.cur){
+      const rest = Object.keys(store.sites).sort((a,b)=>store.sites[b].savedAt - store.sites[a].savedAt);
+      if (rest.length) store.cur = rest[0]; else newSite(true);
+      data = Object.assign(blankSite(), store.sites[store.cur].data);
+      fillForm();
+    }
+    try{ localStorage.setItem(LS_KEY, JSON.stringify(store)); }catch(_){}
+    renderAll(); return;
+  }
+  if (ld && ld.dataset.load !== store.cur){
+    persist();
+    store.cur = ld.dataset.load;
+    data = Object.assign(blankSite(), store.sites[store.cur].data);
+    fillForm(); persist(); renderAll();
+  }
+});
+document.getElementById('btnNew').addEventListener('click', ()=>{ persist(); newSite(false); fillForm(); renderAll(); document.getElementById('apt').focus(); });
+document.getElementById('btnCopy').addEventListener('click', ()=>{
+  persist();
+  const c = JSON.parse(JSON.stringify(data)); c.unit = ''; c.cname = ''; c.cphone = ''; c.caddr = '';
+  newSite(false, c); fillForm(); renderAll(); document.getElementById('unit').focus();
+});
+document.getElementById('btnSample').addEventListener('click', ()=>{
+  const hasData = data.apt || data.cname || data.amount;
+  if (hasData && !confirm('지금 현장에 예시 내용을 덮어씁니다. 계속할까요?')) return;
+  Object.assign(data, {
+    apt:'샘플아파트', unit:'101동 1201호', addr:'대전 중구 ○○로 00', size:'32평형',
+    cname:'홍길동', cphone:'010-1234-5678', amount:'48550000', vat:'포함',
+    start:'2026-12-14', end:'2027-01-15', procs: DEFAULT_PROCS.concat(['window'])
+  });
+  data.procs = PROCS.map(p=>p.id).filter(x=>data.procs.includes(x));
+  fillForm(); renderAll(); persist();
+});
+
+/* ───────── 인쇄 ───────── */
+document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click', ()=>{
+  document.body.classList.toggle('print-all', b.dataset.print === 'all');
+  persist();
+  window.print();
+}));
+window.addEventListener('beforeprint', ()=>{ if (curTab === 'input') document.body.classList.add('print-all'); });
+window.addEventListener('afterprint', ()=>document.body.classList.remove('print-all'));
+
+/* ───────── 시작 ───────── */
+document.getElementById('coInfo').innerHTML =
+  `<b>${COMPANY.name}</b> · 대표 ${COMPANY.ceo}<br>${COMPANY.addr}<br>사업자등록번호 ${COMPANY.bizNo} · ${COMPANY.tel}`;
+loadStore();
+fillForm();
+renderAll();
+setTab(isPC() ? 'contract' : 'input');
+</script>
+</body>
+</html>
