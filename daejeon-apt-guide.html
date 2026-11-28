@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f8f5ee">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>대전 아파트 리모델링 백과사전 · 단지별 체크포인트 · 메종플러스</title>
+<meta name="description" content="둔산·노은·어은·태평·오류·전민 등 대전 주요 아파트 단지의 준공연도, 대표 평형, 리모델링 때 꼭 확인할 구조·배관·샷시·단열 포인트를 정리했습니다.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="메종플러스">
+<meta property="og:title" content="대전 아파트 리모델링 백과사전">
+<meta property="og:description" content="우리 단지는 몇 년 차? 리모델링 전에 확인할 구조·배관·샷시·단열 포인트를 단지별로 정리했습니다. 현장 경험 30년 메종플러스.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="대전 아파트 리모델링 백과사전">
+<meta name="twitter:description" content="대전 주요 단지별 리모델링 체크포인트와 예상 공사 기간.">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<style>
+  :root{
+    --ivory:#f8f5ee; --paper:#fffdf9; --card:#ffffff;
+    --navy:#16305c; --navy-2:#1e3a8a; --navy-deep:#0e1c33;
+    --gold:#a97a24; --gold-soft:#f2e5cb;
+    --green:#1c6b4d; --green-bg:#eef6f1;
+    --red:#ad4436; --red-bg:#fbf0ee;
+    --line:#e7e0d2; --line-2:#efe9dd;
+    --ink:#182333; --ink-2:#4d5866; --ink-3:#8b8b85;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;
+    font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+  body{background:var(--ivory);color:var(--ink);line-height:1.55;font-size:15px;
+    max-width:480px;margin:0 auto;padding-bottom:92px;
+    word-break:keep-all;overflow-wrap:break-word;}
+  body.lock{overflow:hidden;}
+  button{font:inherit;color:inherit;}
+
+  /* 상단 바 */
+  header{position:sticky;top:0;z-index:40;background:rgba(248,245,238,.96);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .h-row{padding:10px 14px 8px;display:flex;align-items:center;gap:9px;}
+  .brand-logo{width:34px;height:34px;flex:none;border-radius:10px;
+    background:linear-gradient(140deg,#16305c,#264b86);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;
+    box-shadow:0 2px 6px rgba(22,48,92,.22);}
+  .brand-txt{flex:1;min-width:0;}
+  .brand-title{font-size:14.5px;font-weight:800;letter-spacing:-.5px;color:var(--navy);line-height:1.25;}
+  .brand-sub{font-size:11px;font-weight:600;color:var(--ink-3);letter-spacing:-.2px;}
+  .h-tel{flex:none;font-size:12px;font-weight:800;color:#fff;background:var(--navy);
+    text-decoration:none;padding:7px 11px;border-radius:20px;letter-spacing:-.3px;}
+
+  /* 검색·필터 */
+  .tools{padding:0 14px 10px;}
+  .search{position:relative;}
+  .search input{width:100%;height:46px;border:1.5px solid var(--line);border-radius:12px;background:#fff;
+    padding:0 40px 0 40px;font-size:16px;color:var(--ink);outline:none;letter-spacing:-.3px;}
+  .search input:focus{border-color:var(--navy-2);}
+  .search .ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--ink-3);}
+  .search .clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:none;
+    background:transparent;font-size:20px;color:var(--ink-3);cursor:pointer;display:none;}
+  .chips{display:flex;gap:7px;margin-top:9px;overflow-x:auto;scrollbar-width:none;}
+  .chips::-webkit-scrollbar{display:none;}
+  .chip{flex:none;height:36px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);
+    background:#fff;font-size:14px;font-weight:700;color:var(--ink-2);cursor:pointer;letter-spacing:-.3px;}
+  .chip b{font-weight:800;color:var(--ink-3);margin-left:3px;font-size:12.5px;}
+  .chip.on{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .chip.on b{color:#c9d4ea;}
+
+  /* 히어로 */
+  .hero{padding:22px 18px 18px;background:
+      radial-gradient(120% 90% at 100% 0%, #fffbef 0%, rgba(255,251,239,0) 60%),
+      linear-gradient(180deg,#fbf8f1,#f8f5ee);border-bottom:1px solid var(--line);}
+  .hero-badge{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid #e3d3b3;
+    color:var(--gold);font-size:11.5px;font-weight:800;padding:4px 11px;border-radius:20px;margin-bottom:12px;}
+  .hero h1{font-size:24px;font-weight:800;letter-spacing:-1.1px;line-height:1.32;color:var(--navy);}
+  .hero h1 em{font-style:normal;color:var(--gold);}
+  .hero p{margin-top:10px;font-size:14.5px;color:var(--ink-2);letter-spacing:-.35px;line-height:1.65;}
+  .hero .rule{width:34px;height:3px;border-radius:2px;background:var(--gold);margin:14px 0 12px;}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;}
+  .stat .n{font-size:19px;font-weight:800;color:var(--navy);letter-spacing:-.6px;}
+  .stat .l{font-size:11.5px;font-weight:600;color:var(--ink-3);margin-top:1px;}
+
+  main{padding:16px 14px 0;}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin:6px 2px 10px;}
+  .sec-head h2{font-size:17px;font-weight:800;letter-spacing:-.6px;}
+  .sec-head .note{font-size:12px;font-weight:600;color:var(--ink-3);}
+
+  /* 연식 가이드 */
+  .eras{display:grid;gap:8px;margin-bottom:22px;}
+  .era{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 13px;display:flex;gap:11px;}
+  .era .yr{flex:none;width:64px;border-radius:10px;background:var(--gold-soft);color:var(--gold);
+    font-size:12.5px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;line-height:1.3;padding:6px 2px;}
+  .era .yr span{font-size:10.5px;font-weight:700;color:#8a6a2c;}
+  .era h3{font-size:14.5px;font-weight:800;letter-spacing:-.4px;color:var(--navy);}
+  .era p{font-size:13px;color:var(--ink-2);margin-top:3px;letter-spacing:-.3px;line-height:1.55;}
+
+  /* 단지 카드 */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 14px 13px;
+    margin-bottom:12px;box-shadow:0 1px 3px rgba(24,35,51,.05);cursor:pointer;transition:box-shadow .15s,border-color .15s;}
+  .card:active{border-color:#c9bfa9;}
+  @media (hover:hover){.card:hover{box-shadow:0 4px 14px rgba(24,35,51,.09);}}
+  .c-top{display:flex;align-items:flex-start;gap:8px;}
+  .c-name{flex:1;font-size:18px;font-weight:800;letter-spacing:-.7px;color:var(--ink);line-height:1.3;}
+  .gu{flex:none;font-size:12px;font-weight:800;padding:4px 9px;border-radius:20px;letter-spacing:-.2px;}
+  .gu-서구{background:#e8eef9;color:#1e3a8a;}
+  .gu-유성구{background:#e9f4ee;color:#1c6b4d;}
+  .gu-중구{background:#f8ece4;color:#9a4d22;}
+  .c-sub{margin-top:5px;font-size:13.5px;color:var(--ink-2);font-weight:600;letter-spacing:-.3px;}
+  .c-sub .age{color:var(--gold);font-weight:800;}
+  .badge-hot{display:inline-block;margin-top:7px;font-size:11.5px;font-weight:800;color:var(--gold);
+    background:var(--gold-soft);border-radius:6px;padding:3px 8px;}
+  .sizes{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;}
+  .sz{font-size:12.5px;font-weight:700;color:var(--navy);background:#f3f0e8;border-radius:7px;padding:3px 8px;}
+  .pts{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;display:grid;gap:6px;}
+  .pt{display:flex;gap:8px;font-size:13.5px;color:var(--ink-2);letter-spacing:-.3px;line-height:1.45;}
+  .pt i{flex:none;font-style:normal;font-size:11.5px;font-weight:800;color:var(--navy);background:#eef1f7;
+    border-radius:6px;width:36px;text-align:center;padding:2px 0;height:21px;}
+  .c-more{margin-top:12px;display:flex;align-items:center;justify-content:space-between;
+    font-size:14px;font-weight:800;color:var(--navy-2);}
+  .c-more span{font-size:12.5px;color:var(--ink-3);font-weight:600;}
+  .empty{text-align:center;padding:36px 10px;color:var(--ink-3);font-size:14.5px;background:#fff;
+    border:1px dashed var(--line);border-radius:var(--radius);display:none;}
+  .empty a{color:var(--navy-2);font-weight:800;}
+
+  /* 상담 */
+  .cta{margin:22px 0 0;background:linear-gradient(150deg,#16305c,#0e1c33);color:#fff;border-radius:20px;padding:22px 18px;}
+  .cta .lbl{font-size:12px;font-weight:800;color:#e3c58b;letter-spacing:.2px;}
+  .cta h3{font-size:20px;font-weight:800;letter-spacing:-.8px;line-height:1.38;margin-top:6px;}
+  .cta p{font-size:14px;color:#cfd8e8;margin-top:9px;line-height:1.65;letter-spacing:-.3px;}
+  .cta ul{list-style:none;margin-top:12px;display:grid;gap:5px;}
+  .cta li{font-size:13.5px;color:#e8edf6;padding-left:18px;position:relative;}
+  .cta li:before{content:"✓";position:absolute;left:0;color:#e3c58b;font-weight:800;}
+  .cta-btns{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-top:16px;}
+  .c-btn{display:flex;align-items:center;justify-content:center;height:50px;border-radius:12px;font-size:15px;
+    font-weight:800;text-decoration:none;letter-spacing:-.4px;}
+  .c-btn.tel{background:#e3c58b;color:#1b2a44;}
+  .c-btn.sms{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);}
+
+  .foot{padding:22px 4px 10px;text-align:center;color:var(--ink-3);font-size:12px;line-height:1.7;}
+  .foot .biz{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:3px;}
+  .foot .note{margin-top:10px;text-align:left;background:#f1ece1;border-radius:12px;padding:11px 12px;font-size:11.5px;color:var(--ink-2);}
+
+  /* 하단 고정 */
+  .dock{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;z-index:30;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,253,249,.97);
+    border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;backdrop-filter:blur(8px);}
+  .dock-txt{flex:1;min-width:0;}
+  .dock-lbl{font-size:11.5px;font-weight:700;color:var(--ink-3);}
+  .dock-val{font-size:14.5px;font-weight:800;color:var(--navy);letter-spacing:-.4px;}
+  .dock a{flex:none;height:46px;padding:0 18px;border-radius:12px;background:var(--navy);color:#fff;font-weight:800;
+    font-size:15px;display:flex;align-items:center;text-decoration:none;letter-spacing:-.4px;}
+
+  /* 상세 시트 */
+  .sheet-bg{position:fixed;inset:0;background:rgba(14,28,51,.45);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;}
+  .sheet-bg.open{opacity:1;pointer-events:auto;}
+  .sheet{position:fixed;left:50%;bottom:0;width:100%;max-width:480px;max-height:92vh;max-height:92dvh;z-index:61;
+    background:var(--paper);border-radius:22px 22px 0 0;transform:translate(-50%,105%);transition:transform .26s ease;
+    display:flex;flex-direction:column;box-shadow:0 -8px 30px rgba(14,28,51,.2);}
+  .sheet.open{transform:translate(-50%,0);}
+  .s-head{padding:10px 16px 12px;border-bottom:1px solid var(--line);flex:none;}
+  .grab{width:40px;height:4px;border-radius:2px;background:#d9d1c1;margin:0 auto 10px;}
+  .s-row{display:flex;align-items:flex-start;gap:8px;}
+  .s-title{flex:1;font-size:20px;font-weight:800;letter-spacing:-.8px;color:var(--navy);line-height:1.3;}
+  .s-close{flex:none;width:38px;height:38px;border-radius:50%;border:none;background:#efe9dd;font-size:20px;cursor:pointer;color:var(--ink-2);}
+  .s-sub{font-size:13.5px;color:var(--ink-2);font-weight:600;margin-top:3px;}
+  .s-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px 20px;flex:1;}
+  .info{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .info div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 11px;}
+  .info dt{font-size:11.5px;font-weight:700;color:var(--ink-3);}
+  .info dd{font-size:14.5px;font-weight:800;color:var(--ink);margin-top:1px;letter-spacing:-.3px;line-height:1.4;}
+  .info .wide{grid-column:1/-1;}
+  .memo{margin-top:12px;background:var(--gold-soft);border-radius:12px;padding:12px 13px;font-size:14px;color:#5b4520;line-height:1.6;letter-spacing:-.3px;}
+  .memo b{color:#8a5f14;}
+  .s-sec{margin-top:18px;}
+  .s-sec h4{font-size:16px;font-weight:800;letter-spacing:-.5px;color:var(--ink);display:flex;align-items:center;gap:7px;margin-bottom:8px;}
+  .s-sec h4 i{font-style:normal;font-size:12px;font-weight:800;color:#fff;background:var(--navy);border-radius:6px;padding:2px 7px;}
+  .chk{list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+  .chk li{padding:11px 12px 11px 36px;position:relative;font-size:14px;color:var(--ink-2);line-height:1.6;letter-spacing:-.3px;border-top:1px solid var(--line-2);}
+  .chk li:first-child{border-top:none;}
+  .chk li:before{content:"";position:absolute;left:13px;top:16px;width:12px;height:12px;border-radius:4px;border:2px solid #b9c3d6;}
+  .chk li b{color:var(--ink);}
+  .reco{list-style:none;display:grid;gap:8px;}
+  .reco li{background:var(--green-bg);border-radius:12px;padding:11px 12px;font-size:14px;color:#21483a;line-height:1.6;letter-spacing:-.3px;}
+  .reco li b{color:var(--green);}
+  .ptable{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px;}
+  .ptable th,.ptable td{padding:10px 11px;text-align:left;border-top:1px solid var(--line-2);letter-spacing:-.3px;}
+  .ptable tr:first-child th,.ptable tr:first-child td{border-top:none;}
+  .ptable th{font-weight:700;color:var(--ink-2);width:52%;}
+  .ptable td{font-weight:800;color:var(--navy);}
+  .ptable tr.main th,.ptable tr.main td{background:#f6f8fc;}
+  .p-note{font-size:12px;color:var(--ink-3);margin-top:7px;line-height:1.55;}
+  .s-cta{margin-top:20px;background:#fff;border:1.5px solid #dfc9a4;border-radius:16px;padding:15px 14px;}
+  .s-cta h5{font-size:16px;font-weight:800;color:var(--navy);letter-spacing:-.5px;}
+  .s-cta p{font-size:13.5px;color:var(--ink-2);margin-top:4px;line-height:1.6;}
+  .s-cta .btns{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-top:12px;}
+  .s-cta a{display:flex;align-items:center;justify-content:center;height:48px;border-radius:12px;font-weight:800;font-size:15px;text-decoration:none;}
+  .s-cta .tel{background:var(--navy);color:#fff;}
+  .s-cta .sms{background:var(--gold-soft);color:#7a5614;}
+  .s-share{margin-top:10px;width:100%;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:14px;color:var(--ink-2);cursor:pointer;}
+  .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--navy-deep);color:#fff;font-size:14px;font-weight:700;
+    padding:10px 16px;border-radius:22px;z-index:80;opacity:0;pointer-events:none;transition:opacity .2s;}
+  .toast.show{opacity:1;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="h-row">
+    <div class="brand-logo">M+</div>
+    <div class="brand-txt">
+      <div class="brand-title">대전 아파트 리모델링 백과사전</div>
+      <div class="brand-sub">메종플러스 · 현장 경험 30년</div>
+    </div>
+    <a class="h-tel" href="tel:01044203007">무료 실측</a>
+  </div>
+  <div class="tools">
+    <div class="search">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="단지명·동네 검색 (예: 크로바, 노은)" autocomplete="off" aria-label="단지명 검색">
+      <button class="clr" id="clr" type="button" aria-label="검색어 지우기">×</button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-badge">대전 주요 단지 · 2026년 11월 정리</div>
+  <h1>우리 아파트는 몇 년 차?<br><em>리모델링 전에</em> 꼭 볼 것들</h1>
+  <p>같은 32평이라도 지어진 해에 따라 배관, 샷시, 단열 상태가 다르고 공사 순서도 달라집니다. 대전 주요 단지를 골라 확인해야 할 포인트를 단지별로 정리했습니다.</p>
+  <div class="rule"></div>
+  <div class="stats">
+    <div class="stat"><div class="n" id="stN">-</div><div class="l">수록 단지</div></div>
+    <div class="stat"><div class="n">3개 구</div><div class="l">서구·유성구·중구</div></div>
+    <div class="stat"><div class="n">4가지</div><div class="l">구조·배관·샷시·단열</div></div>
+  </div>
+</section>
+
+<main>
+  <div class="sec-head"><h2>연식으로 보는 우선순위</h2><span class="note">대략적인 경향입니다</span></div>
+  <div class="eras">
+    <div class="era"><div class="yr">1980년대<span>35년 차 이상</span></div>
+      <div><h3>보이지 않는 곳부터</h3><p>급수·난방 배관, 전기 용량, 욕실 방수처럼 마감 뒤에 숨는 공정을 먼저 확인하고 예산을 우선 배정합니다.</p></div></div>
+    <div class="era"><div class="yr">1990년대 초중반<span>약 30년 차</span></div>
+      <div><h3>샷시·단열·배관 교체 시기</h3><p>둔산·어은·전민 등 대단지가 이 시기에 많이 지어졌습니다. 원래 샷시라면 교체를, 확장 세대는 결로를 꼭 살핍니다.</p></div></div>
+    <div class="era"><div class="yr">1998~2002<span>약 25년 차</span></div>
+      <div><h3>설비 교체와 구조 다듬기</h3><p>골조와 배관은 비교적 양호한 편이 많지만, 보일러·욕실 방수·주방 설비는 교체 시기에 들어선 경우가 많습니다.</p></div></div>
+  </div>
+
+  <div class="sec-head"><h2 id="listTitle">단지별 체크포인트</h2><span class="note" id="listCount"></span></div>
+  <div id="list"></div>
+  <div class="empty" id="empty">찾으시는 단지가 아직 없습니다.<br>단지명을 알려 주시면 <a href="tel:01044203007">전화</a>로 바로 안내해 드립니다.</div>
+
+  <section class="cta" id="cta">
+    <div class="lbl">무료 실측 · 상담</div>
+    <h3>우리 집 상태는<br>현장에서 봐야 정확합니다</h3>
+    <p>같은 단지라도 세대마다 확장 여부, 이전 공사 이력, 누수 흔적이 다릅니다. 메종플러스 대표가 직접 방문해 실측하고, 이 백과사전의 체크포인트를 기준으로 우리 집에 맞는 공사 범위를 안내해 드립니다.</p>
+    <ul>
+      <li>현장 경험 30년, 대전 아파트 현장 총괄</li>
+      <li>배관·샷시·단열까지 포함한 견적 비교</li>
+      <li>공정표와 현장 사진을 공유하는 공사 관리</li>
+    </ul>
+    <div class="cta-btns">
+      <a class="c-btn tel" href="tel:01044203007">전화 010-4420-3007</a>
+      <a class="c-btn sms" href="sms:01044203007" id="ctaSms">문자 상담</a>
+    </div>
+  </section>
+
+  <div class="foot">
+    <div class="biz">메종플러스</div>
+    <p>대표 김성수 · 대전 중구 유천로 95-1</p>
+    <p>사업자등록번호 305-17-39368 · 010-4420-3007</p>
+    <p class="note">준공(사용승인)연도·세대수·평형은 공개된 부동산 단지 정보(2026년 11월 확인)를 바탕으로 정리했으며, 자료마다 조금씩 다를 수 있어 대략적인 참고용으로 봐 주세요. 체크포인트와 공사 기간은 같은 연식 아파트에서 흔히 확인하는 일반적인 안내이며, 실제 상태와 공사 범위는 세대마다 다릅니다. 발코니 확장·구조 변경은 관리규약과 관할 구청 절차를 따릅니다.</p>
+  </div>
+</main>
+
+<div class="dock">
+  <div class="dock-txt">
+    <div class="dock-lbl">대전 아파트 리모델링</div>
+    <div class="dock-val">무료 실측 · 상담 010-4420-3007</div>
+  </div>
+  <a href="tel:01044203007">전화하기</a>
+</div>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+  <div class="s-head">
+    <div class="grab"></div>
+    <div class="s-row">
+      <div style="flex:1;min-width:0">
+        <div class="s-title" id="sTitle"></div>
+        <div class="s-sub" id="sSub"></div>
+      </div>
+      <button class="s-close" id="sClose" type="button" aria-label="닫기">×</button>
+    </div>
+  </div>
+  <div class="s-body" id="sBody"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ───────────────────────────────────────────────
+   단지 데이터 — 단지를 추가·수정할 때는 아래 APTS 배열만 고칩니다.
+   era: "A"(1980년대) / "B"(1990년대 초중반) / "C"(1998~2002)
+   공통 체크포인트는 ERA, 단지별 메모는 memo·extra에 적습니다.
+   ─────────────────────────────────────────────── */
+var THIS_YEAR = 2026;
+
+var APTS = [
+  {id:"hanbit", name:"어은동 한빛아파트", gu:"유성구", dong:"어은동", year:1992, built:"1992년 12월",
+   hh:"3,144세대", bldg:"34개 동 · 최고 18층", sizes:["19평","24평","28~29평","33평","38~39평","46평"], heat:"",
+   alias:"한빛 어은 카이스트 대덕",
+   era:"B", hot:"2026년 메종플러스 공사 진행 단지",
+   memo:"KAIST와 대덕연구단지 사이의 대단지로 19평부터 46평까지 평형이 다양합니다. 같은 평형 안에서도 A·B·C 타입으로 나뉘어 있어 <b>도면 타입을 먼저 확인</b>하는 것이 견적의 출발점입니다.",
+   extra:{sash:"고층(최고 18층) 세대는 바람이 센 편이라 샷시 교체 시 유리 두께와 프레임 등급을 한 단계 올리는 것을 권해 드립니다."},
+   key:{st:"평형·타입이 많아 도면 타입 확인이 먼저", pipe:"30년 차, 급수·난방 배관 교체 이력 확인", sash:"고층은 바람 고려해 샷시 등급 상향", ins:"확장 세대 외벽·천장 결로 점검"}},
+
+  {id:"expo", name:"전민동 엑스포아파트", gu:"유성구", dong:"전민동", year:1994, built:"1994년 5월 (1단지)",
+   hh:"906세대 (1단지)", bldg:"9개 동 · 최고 17층 (1단지)", sizes:["32평","43평","48평","56평"], heat:"중앙난방 (1단지)",
+   alias:"엑스포 전민 대덕테크노",
+   era:"B",
+   memo:"1993년 대전엑스포 무렵 조성된 단지로 여러 단지로 나뉘어 있습니다. 1단지 기준 32평부터 56평까지 <b>중대형 평형</b>이 중심이라 방 구성 변경, 드레스룸·서재 만들기 상담이 많은 유형입니다.",
+   extra:{pipe:"중앙난방 단지는 난방 배관 공사 일정을 관리사무소 난방 공급 기간과 맞춰 잡아야 합니다."},
+   key:{st:"중대형 위주, 방 구성 변경 시 내력벽 확인", pipe:"중앙난방, 난방 공사는 관리사무소와 일정 협의", sash:"원래 샷시면 교체 우선 검토", ins:"넓은 거실창·확장부 단열 보강"}},
+
+  {id:"yeolmae8", name:"노은동 열매마을 8단지 (계룡새미래)", gu:"유성구", dong:"노은동", year:2001, built:"2001년",
+   hh:"", bldg:"", sizes:["전용 약 100㎡","약 130㎡","약 164㎡"], heat:"",
+   alias:"열매 노은 계룡 새미래 반석 지족",
+   era:"C",
+   memo:"노은지구 초기 단지 중 하나로 전용 100㎡ 이상 <b>중대형 평형</b>으로 구성되어 있습니다. 면적이 넓은 만큼 바닥·도배 면적이 커서 자재 단가 차이가 총액에 크게 반영됩니다.",
+   extra:{},
+   key:{st:"중대형, 공간 재배치 수요 많음", pipe:"약 25년 차, 보일러·분배기 교체 시기", sash:"샷시 상태 따라 유리만 교체도 검토", ins:"넓은 면적, 바닥 난방 효율 점검"}},
+
+  {id:"yeolmae9", name:"노은동 열매마을 9단지 (금성백조)", gu:"유성구", dong:"노은동", year:2002, built:"2002년 8월",
+   hh:"646세대", bldg:"", sizes:["35평 (전용 84㎡)"], heat:"개별난방",
+   alias:"열매 노은 금성백조 백조",
+   era:"C",
+   memo:"전용 84㎡(약 35평) 단일 평형 중심의 단지입니다. 같은 구조의 세대가 많아 <b>이웃 세대 공사 사례를 참고하기 좋고</b>, 견적 비교도 비교적 쉬운 편입니다.",
+   extra:{pipe:"개별난방 단지라 보일러 연식(교체 이력)을 확인하고, 바닥 공사 때 분배기를 함께 손보는 것이 효율적입니다."},
+   key:{st:"84㎡ 단일 평형, 사례 참고 쉬움", pipe:"개별난방, 보일러·분배기 함께 점검", sash:"샷시 상태 확인 후 부분 교체 가능", ins:"확장 발코니 결로 여부 확인"}},
+
+  {id:"clover", name:"둔산동 크로바아파트", gu:"서구", dong:"둔산동", year:1992, built:"1992년 12월",
+   hh:"1,632세대", bldg:"20개 동 · 최고 15층", sizes:["30평","36평","40평","47평","57평"], heat:"",
+   alias:"크로바 클로버 둔산 탄방",
+   era:"B",
+   memo:"둔산 학원가 중심의 대표 단지로 30평부터 57평까지 <b>중대형 평형</b>이 많습니다. 자녀 방 늘리기, 서재·드레스룸 구성 같은 공간 재배치 상담이 자주 나오는 유형입니다.",
+   extra:{st:"중대형 평형은 방 구성을 바꾸고 싶은 수요가 많은데, 벽식 구조라 철거할 수 없는 벽이 있으니 실측 때 구조 도면으로 먼저 확인합니다."},
+   key:{st:"중대형 위주, 공간 재배치 전 구조 확인", pipe:"30년 차, 배관 교체 이력 확인", sash:"원래 샷시면 교체 우선 검토", ins:"확장 세대 결로·곰팡이 점검"}},
+
+  {id:"mokryeon", name:"둔산동 목련아파트", gu:"서구", dong:"둔산동", year:1993, built:"1993년 5월",
+   hh:"1,166세대", bldg:"15개 동 · 최고 15층", sizes:["28평","36~37평","41평","47평"], heat:"",
+   alias:"목련 둔산",
+   era:"B",
+   memo:"크로바와 함께 둔산 학원가에 자리한 단지로 28평부터 47평까지 있습니다. 실거주 기간이 긴 세대가 많아 <b>이전 공사 이력이 세대마다 크게 다른 편</b>이니, 실측 때 이전 공사 범위를 꼭 확인합니다.",
+   extra:{},
+   key:{st:"세대마다 이전 공사 이력 차이 큼", pipe:"30년 차 이상, 배관 교체 여부 확인", sash:"샷시 교체 여부 세대별 확인", ins:"외벽면 방 단열 보강 검토"}},
+
+  {id:"gukhwa", name:"둔산동 국화아파트 (동성·우성·라이프·신동아)", gu:"서구", dong:"둔산동", year:1992, built:"1991년 12월 ~ 1992년 4월",
+   hh:"단지별 상이", bldg:"여러 단지로 구성 · 최고 15층", sizes:["24평","26~30평","38평","48~52평"], heat:"",
+   alias:"국화 동성 우성 라이프 신동아 둔산",
+   era:"B",
+   memo:"둔산로 변에 국화동성·국화우성·국화라이프·국화신동아 등 <b>여러 단지가 묶인 단지군</b>입니다. 단지마다 시공사와 평면이 달라 같은 38평이라도 구조가 다를 수 있으니, 정확한 단지명과 동·호수로 도면을 확인합니다.",
+   extra:{},
+   key:{st:"단지마다 평면 달라 단지명부터 확인", pipe:"30년 차 이상, 급수·난방 배관 점검", sash:"원래 샷시면 교체 우선 검토", ins:"확장 발코니 단열·결로 점검"}},
+
+  {id:"saemmeori", name:"둔산동 샘머리아파트 1·2단지", gu:"서구", dong:"둔산동", year:1998, built:"1998년 8~9월",
+   hh:"1단지 1,350세대 · 2단지 2,200세대", bldg:"1단지 16개 동 · 2단지 22개 동", sizes:["23평","31평"], heat:"개별난방",
+   alias:"샘머리 둔산 정부청사",
+   era:"C",
+   memo:"정부대전청사 인근의 대단지로 <b>23평·31평 실속형 평형</b>이 중심입니다. 면적이 크지 않아 수납 계획과 주방 동선이 만족도를 크게 좌우합니다.",
+   extra:{st:"30평 안팎 평면은 확장 여부에 따라 거실·주방 쓰임이 크게 달라지니, 확장 세대인지 먼저 확인합니다."},
+   key:{st:"23·31평 실속형, 수납·동선 설계 중요", pipe:"개별난방, 보일러 연식 확인", sash:"샷시 상태 따라 교체 범위 결정", ins:"확장 세대 결로 점검"}},
+
+  {id:"hanmaru", name:"둔산동 한마루아파트", gu:"서구", dong:"둔산동", year:1992, built:"1992년 12월",
+   hh:"", bldg:"최고 15층", sizes:["27평","32평","34평"], heat:"",
+   alias:"한마루 럭키 둔산",
+   era:"B",
+   memo:"둔산북로 쪽 단지로 27평~34평이 중심입니다. 인근에 한마루럭키 등 이름이 비슷한 단지가 있어 <b>정확한 단지명 확인</b>이 필요합니다.",
+   extra:{},
+   key:{st:"30평 안팎, 이름 비슷한 단지 구분 필요", pipe:"30년 차 이상, 배관 교체 이력 확인", sash:"원래 샷시면 교체 우선 검토", ins:"외벽면 방 결로 점검"}},
+
+  {id:"hyangchon", name:"둔산동 향촌아파트", gu:"서구", dong:"둔산동", year:1995, built:"1995년 3월",
+   hh:"1,650세대", bldg:"19개 동 · 최고 15층", sizes:["22평","30평"], heat:"",
+   alias:"향촌 둔산",
+   era:"B",
+   memo:"22평과 30평 두 가지가 중심인 실속형 단지입니다. 평면이 단순한 편이라 <b>표준 공사 범위로 견적을 비교하기 좋은</b> 유형입니다.",
+   extra:{},
+   key:{st:"22·30평 단순 평면, 견적 비교 쉬움", pipe:"30년 차, 배관 교체 이력 확인", sash:"샷시 교체 시기 점검", ins:"확장 세대 결로·곰팡이 점검"}},
+
+  {id:"sangroksu", name:"만년동 상록수아파트", gu:"서구", dong:"만년동", year:1995, built:"1995년 4월",
+   hh:"1,161세대", bldg:"8개 동 · 최고 15층", sizes:["16평","23평"], heat:"",
+   alias:"상록수 만년 엑스포다리 갑천",
+   era:"B",
+   memo:"갑천과 엑스포시민광장 인근의 <b>16평·23평 소형</b> 단지입니다. 신혼·1~2인 가구나 임대용 공사 문의가 많은 평형으로, 작은 공간을 넓어 보이게 하는 마감 선택이 중요합니다.",
+   extra:{st:"소형 평면은 벽을 터서 넓히고 싶은 수요가 많지만, 철거할 수 없는 벽이 있으니 실측 때 먼저 확인합니다."},
+   key:{st:"16·23평 소형, 넓어 보이는 설계", pipe:"30년 차, 배관 교체 이력 확인", sash:"작은 집일수록 샷시 단열 효과 큼", ins:"외벽면 결로·곰팡이 점검"}},
+
+  {id:"budnae", name:"태평동 버드내마을 1·2단지", gu:"중구", dong:"태평동", year:2000, built:"2000년 9~11월",
+   hh:"1단지 2,892세대 · 2단지 1,211세대", bldg:"", sizes:["33평 (1단지)","49평 (2단지)"], heat:"1단지 중앙난방 · 2단지 개별난방",
+   alias:"버드내 태평 유천 유등천",
+   era:"C",
+   memo:"유등천 변의 중구 대표 대단지입니다. <b>1단지는 중앙난방, 2단지는 개별난방</b>으로 난방 방식이 달라 바닥·난방 공사 계획이 서로 다릅니다. 같은 이름이라도 몇 단지인지 먼저 확인합니다.",
+   extra:{pipe:"1단지(중앙난방)는 난방 배관 공사 일정을 관리사무소와 협의하고, 2단지(개별난방)는 보일러 연식과 분배기를 함께 점검합니다."},
+   key:{st:"1단지 33평·2단지 49평 중심", pipe:"단지별 난방 방식 달라 계획 따로", sash:"약 25년 차, 샷시 상태 점검", ins:"확장 발코니 결로 점검"}},
+
+  {id:"samsung", name:"오류동 삼성아파트", gu:"중구", dong:"오류동", year:1986, built:"1986년 6월",
+   hh:"약 2,500세대", bldg:"24개 동 · 최고 15층", sizes:["21평","26평","29평","36~37평","42~45평","56평"], heat:"중앙난방",
+   alias:"삼성 오류 서대전 서대전역",
+   era:"A",
+   memo:"서대전역 인근의 중구 대표 대단지로 <b>준공 40년에 가까운 구축</b>입니다. 21평부터 56평까지 평형이 다양하며, 마감보다 배관·전기·방수 같은 기반 공정을 먼저 점검해야 하는 연식입니다.",
+   extra:{},
+   key:{st:"40년 차 가까운 구축, 기반 공정 우선", pipe:"급수·난방 배관 교체 여부가 핵심", sash:"원래 샷시면 교체 강력 권장", ins:"단열 기준이 낮던 시기, 외벽 단열 보강"}}
+];
+
+/* 연식별 공통 체크포인트 */
+var ERA = {
+  A:{
+    st:["<b>내력벽 확인</b> — 벽식 구조라 철거·이동할 수 없는 벽이 있습니다. 구조 도면과 현장 실측으로 먼저 확인합니다.",
+        "<b>발코니 확장·구조 변경</b>은 관리규약과 관할 구청 절차(행위신고 등)를 확인한 뒤 진행합니다.",
+        "오래된 벽·천장 미장은 들뜸이 있을 수 있어, 도배 전 바탕 보수 범위를 잡아 둡니다."],
+    pipe:["<b>급수·급탕 배관</b>의 교체 이력을 먼저 확인합니다. 교체 전이라면 녹물·누수 예방을 위해 교체를 우선 검토합니다.",
+          "중앙난방 세대는 바닥 난방 배관 상태와 공사 일정을 <b>관리사무소와 협의</b>합니다.",
+          "<b>전기 용량</b>(세대 분전반·계약 용량)을 확인합니다. 인덕션·시스템 에어컨을 넣으려면 증설이 필요할 수 있습니다.",
+          "욕실은 타일 덧방보다 <b>철거 후 방수 재시공</b>을 기본으로 검토합니다."],
+    sash:["원래 샷시가 남아 있다면 <b>교체를 우선</b> 검토합니다. 난방비와 결로 차이가 가장 크게 나는 공정입니다.",
+          "외관 색상·규격에 관한 관리사무소 규정이 있는지 확인합니다."],
+    ins:["단열 기준이 지금보다 낮던 시기에 지어져 <b>외벽에 접한 방</b>은 결로·곰팡이 흔적을 꼭 확인합니다.",
+         "확장 발코니는 바닥·벽·천장 단열재 보강을 함께 계획합니다."],
+    reco:["<b>예산 순서</b> — 배관·전기·방수·샷시 같은 기반 공정에 먼저 배정하고, 남는 예산으로 마감 등급을 정합니다.",
+          "<b>전체 공사</b>가 유리한 연식입니다. 부분 공사를 나눠 하면 철거·보양을 반복해 총비용이 커질 수 있습니다.",
+          "주방·욕실 위치 변경은 배관 경로와 아래층 영향을 확인한 뒤 결정합니다."],
+    weeks:[6,8]
+  },
+  B:{
+    st:["<b>내력벽 확인</b> — 이 시기 대단지는 대부분 벽식 구조입니다. 방을 합치거나 넓힐 때 철거할 수 없는 벽부터 확인합니다.",
+        "<b>발코니 확장 여부</b>를 확인합니다. 이미 확장된 세대는 시공 상태(단열·방수)를, 미확장 세대는 관리규약과 구청 절차를 확인합니다.",
+        "층간소음 민원을 줄이려면 바닥재 선택과 철거 공정 일정을 이웃에 미리 안내합니다."],
+    pipe:["약 30년 차로 <b>급수·급탕·난방 배관</b> 교체 이력이 세대마다 다릅니다. 교체 전이면 바닥 공사 때 함께 하는 것이 효율적입니다.",
+          "<b>전기 배선·분전반</b>이 오래된 경우가 많아, 콘센트 증설·조명 교체 때 함께 점검합니다.",
+          "욕실은 방수층 노후 가능성이 있어 <b>철거 후 방수</b> 여부를 아래층 누수 이력과 함께 판단합니다."],
+    sash:["원래 샷시라면 <b>교체 시기</b>입니다. 이중창·로이유리 등 단열 성능을 비교해 고릅니다.",
+          "이전에 교체한 세대는 실리콘·하드웨어(손잡이·롤러) 상태만 손봐도 되는 경우가 있습니다."],
+    ins:["<b>확장 세대</b>는 확장부 벽·천장 결로, 곰팡이 흔적을 확인하고 단열재 보강을 검토합니다.",
+         "북쪽·외벽에 접한 방은 붙박이장 뒤 결로가 잦으니 가구 배치 전에 단열을 먼저 손봅니다."],
+    reco:["<b>샷시 + 배관 + 욕실 방수</b>를 한 번에 묶으면 철거·보양을 한 번만 해서 효율적입니다.",
+          "구조 변경이 어려운 벽은 그대로 두고 <b>수납·조명·마감</b>으로 공간감을 살리는 방향을 권합니다.",
+          "자재는 대표 평형 기준 사례가 많아 비교 견적을 받기 좋습니다. 빠진 항목이 없는지 꼭 확인하세요."],
+    weeks:[5,7]
+  },
+  C:{
+    st:["골조 상태는 비교적 양호한 편이 많지만, <b>내력벽 위치</b>는 동일하게 확인합니다.",
+        "분양 당시 확장 여부와 이후 확장 공사 이력을 확인해 단열·방수 상태를 점검합니다."],
+    pipe:["약 25년 차로 <b>보일러·분배기</b>(개별난방) 교체 시기가 겹치는 경우가 많습니다.",
+          "급수 배관은 상태가 양호한 경우도 있어, 누수 이력과 수압을 보고 <b>부분 교체</b>를 검토할 수 있습니다.",
+          "욕실·주방은 설비 노후가 체감되는 시기로, 욕실 방수와 주방 배수 상태를 함께 확인합니다."],
+    sash:["준공 당시 샷시라도 상태가 괜찮은 경우가 있어 <b>전체 교체·유리만 교체·부품 보수</b> 중 맞는 방법을 고릅니다.",
+          "결로가 잦은 창은 유리 교체만으로도 개선되는 경우가 있습니다."],
+    ins:["확장 발코니·외벽면 방의 결로 여부를 확인합니다.",
+         "바닥 공사 시 난방 효율(배관 막힘·분배기 상태)을 함께 점검합니다."],
+    reco:["<b>설비 교체 + 마감 개선</b> 중심으로 계획하면 예산 대비 만족도가 높습니다.",
+          "평면이 정형화된 단지는 이웃 세대 사례를 참고해 공사 범위를 정하면 결정이 빨라집니다.",
+          "부분 공사(욕실·주방·도배·바닥)를 나눠 해도 되는 연식이지만, 철거가 겹치는 공정은 묶어서 진행합니다."],
+    weeks:[4,6]
+  }
+};
+
+/* 부분 공사 예상 기간(일반적인 범위) */
+var PARTS = [
+  ["욕실 1곳 (철거·방수·타일·기구)","약 5~7일"],
+  ["주방 (가구·상판·설비)","약 5~7일"],
+  ["샷시 교체 (설치 기준)","약 2~3일"],
+  ["도배·바닥 (강마루 기준)","약 5~7일"]
+];
+
+/* ─────────────── 화면 ─────────────── */
+var GUS = ["전체","서구","유성구","중구"];
+var state = {gu:"전체", q:""};
+var $ = function(id){return document.getElementById(id);};
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function age(a){return THIS_YEAR - a.year;}
+function eraOf(a){return ERA[a.era];}
+function weeksOf(a){return eraOf(a).weeks;}
+
+function renderChips(){
+  var html = GUS.map(function(g){
+    var n = g==="전체" ? APTS.length : APTS.filter(function(a){return a.gu===g;}).length;
+    return '<button class="chip'+(state.gu===g?' on':'')+'" data-gu="'+g+'" type="button">'+g+'<b>'+n+'</b></button>';
+  }).join("");
+  $("chips").innerHTML = html;
+}
+
+function match(a){
+  if(state.gu!=="전체" && a.gu!==state.gu) return false;
+  var q = state.q.replace(/\s+/g,"").toLowerCase();
+  if(!q) return true;
+  var hay = (a.name+a.dong+a.gu+a.alias).replace(/\s+/g,"").toLowerCase();
+  return hay.indexOf(q) > -1;
+}
+
+function card(a){
+  var k = a.key;
+  return '<article class="card" data-id="'+a.id+'" tabindex="0" role="button" aria-label="'+esc(a.name)+' 상세 보기">'+
+    '<div class="c-top"><div class="c-name">'+esc(a.name)+'</div><span class="gu gu-'+a.gu+'">'+a.gu+'</span></div>'+
+    '<div class="c-sub">'+esc(a.built)+' 준공 · <span class="age">약 '+age(a)+'년 차</span>'+(a.hh?' · '+esc(a.hh):'')+'</div>'+
+    (a.hot?'<span class="badge-hot">'+esc(a.hot)+'</span>':'')+
+    '<div class="sizes">'+a.sizes.map(function(s){return '<span class="sz">'+esc(s)+'</span>';}).join("")+'</div>'+
+    '<div class="pts">'+
+      '<div class="pt"><i>구조</i>'+esc(k.st)+'</div>'+
+      '<div class="pt"><i>배관</i>'+esc(k.pipe)+'</div>'+
+      '<div class="pt"><i>샷시</i>'+esc(k.sash)+'</div>'+
+      '<div class="pt"><i>단열</i>'+esc(k.ins)+'</div>'+
+    '</div>'+
+    '<div class="c-more">상세 체크포인트·공사 기간 <span>보기 ›</span></div>'+
+  '</article>';
+}
+
+function renderList(){
+  var items = APTS.filter(match);
+  $("list").innerHTML = items.map(card).join("");
+  $("empty").style.display = items.length ? "none" : "block";
+  $("listCount").textContent = items.length + "개 단지";
+  $("listTitle").textContent = state.gu==="전체" ? "단지별 체크포인트" : state.gu+" 단지";
+  $("clr").style.display = state.q ? "block" : "none";
+}
+
+function li(arr){return arr.map(function(t){return '<li>'+t+'</li>';}).join("");}
+
+function openSheet(id, push){
+  var a = APTS.filter(function(x){return x.id===id;})[0];
+  if(!a) return;
+  var e = eraOf(a), w = weeksOf(a), ex = a.extra||{};
+  $("sTitle").textContent = a.name;
+  $("sSub").textContent = a.gu+" "+a.dong+" · 약 "+age(a)+"년 차";
+
+  var info = '<dl class="info">'+
+    '<div><dt>준공(사용승인)</dt><dd>'+esc(a.built)+'</dd></div>'+
+    '<div><dt>세대수</dt><dd>'+(a.hh?esc(a.hh):'확인 중')+'</dd></div>'+
+    (a.bldg?'<div class="wide"><dt>규모</dt><dd>'+esc(a.bldg)+'</dd></div>':'')+
+    '<div class="wide"><dt>대표 평형</dt><dd>'+a.sizes.map(esc).join(" · ")+'</dd></div>'+
+    (a.heat?'<div class="wide"><dt>난방</dt><dd>'+esc(a.heat)+'</dd></div>':'')+
+  '</dl>';
+
+  function sec(tag, title, base, extra){
+    var arr = base.slice(); if(extra) arr.unshift(extra);
+    return '<div class="s-sec"><h4><i>'+tag+'</i>'+title+'</h4><ul class="chk">'+li(arr)+'</ul></div>';
+  }
+
+  var body = info +
+    '<div class="memo">'+a.memo+'</div>'+
+    sec("구조","구조 · 확장", e.st, ex.st) +
+    sec("배관","배관 · 설비 · 전기", e.pipe, ex.pipe) +
+    sec("샷시","샷시 · 창호", e.sash, ex.sash) +
+    sec("단열","단열 · 결로", e.ins, ex.ins) +
+    '<div class="s-sec"><h4><i>추천</i>추천 시공 방향</h4><ul class="reco">'+li(e.reco)+'</ul></div>'+
+    '<div class="s-sec"><h4><i>기간</i>예상 공사 기간</h4>'+
+      '<table class="ptable"><tr class="main"><th>전체 리모델링 (30평대 기준)</th><td>약 '+w[0]+'~'+w[1]+'주</td></tr>'+
+      PARTS.map(function(p){return '<tr><th>'+p[0]+'</th><td>'+p[1]+'</td></tr>';}).join("")+
+      '</table><p class="p-note">일반적인 범위입니다. 평형이 크거나 구조 변경·확장이 포함되면 늘어나고, 자재 수급과 관리사무소 공사 가능 시간에 따라 달라집니다. 정확한 일정은 실측 후 공정표로 안내해 드립니다.</p></div>'+
+    '<div class="s-cta"><h5>'+esc(a.name.split(" (")[0])+' 무료 실측 신청</h5>'+
+      '<p>동·호수와 평형을 알려 주시면 일정을 잡아 방문합니다. 이 페이지의 체크포인트를 기준으로 우리 집 상태를 함께 확인해 드립니다.</p>'+
+      '<div class="btns"><a class="tel" href="tel:01044203007">전화 상담</a>'+
+      '<a class="sms" href="'+smsHref(a)+'">문자로 신청</a></div>'+
+      '<button class="s-share" type="button" id="sShare">이 단지 안내 링크 공유</button></div>';
+
+  $("sBody").innerHTML = body;
+  $("sBody").scrollTop = 0;
+  $("sheet").classList.add("open"); $("sheetBg").classList.add("open");
+  document.body.classList.add("lock");
+  if(push!==false) history.replaceState(null,"","#"+a.id);
+  $("sShare").onclick = function(){ share(a); };
+}
+
+function closeSheet(){
+  $("sheet").classList.remove("open"); $("sheetBg").classList.remove("open");
+  document.body.classList.remove("lock");
+  if(location.hash) history.replaceState(null,"",location.pathname+location.search);
+}
+
+function smsHref(a){
+  var body = "[무료 실측 신청]\n단지: "+a.name+"\n동·호수: \n평형: \n희망 공사: \n(대전 아파트 리모델링 백과사전 보고 연락드립니다)";
+  return "sms:01044203007?body="+encodeURIComponent(body);
+}
+
+function toast(t){var el=$("toast");el.textContent=t;el.classList.add("show");setTimeout(function(){el.classList.remove("show");},1800);}
+
+function share(a){
+  var url = location.href.split("#")[0]+"#"+a.id;
+  var data = {title:a.name+" 리모델링 체크포인트", text:a.name+" 리모델링 전 확인할 구조·배관·샷시·단열 포인트", url:url};
+  if(navigator.share){ navigator.share(data).catch(function(){}); return; }
+  copy(url);
+}
+function copy(t){
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(t).then(function(){toast("링크를 복사했습니다");},function(){fallback(t);});
+  } else fallback(t);
+}
+function fallback(t){
+  var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("링크를 복사했습니다");}catch(e){}
+  document.body.removeChild(ta);
+}
+
+/* 이벤트 */
+$("chips").addEventListener("click",function(e){
+  var b=e.target.closest(".chip"); if(!b) return;
+  state.gu=b.getAttribute("data-gu"); renderChips(); renderList();
+});
+$("q").addEventListener("input",function(){state.q=this.value.trim(); renderList();});
+$("clr").addEventListener("click",function(){$("q").value="";state.q="";renderList();$("q").focus();});
+$("list").addEventListener("click",function(e){var c=e.target.closest(".card"); if(c) openSheet(c.getAttribute("data-id"));});
+$("list").addEventListener("keydown",function(e){
+  if(e.key!=="Enter"&&e.key!==" ") return;
+  var c=e.target.closest(".card"); if(c){e.preventDefault();openSheet(c.getAttribute("data-id"));}
+});
+$("sheetBg").addEventListener("click",closeSheet);
+$("sClose").addEventListener("click",closeSheet);
+document.addEventListener("keydown",function(e){if(e.key==="Escape") closeSheet();});
+$("ctaSms").setAttribute("href","sms:01044203007?body="+encodeURIComponent("[무료 실측 신청]\n단지: \n동·호수: \n평형: \n희망 공사: \n(대전 아파트 리모델링 백과사전 보고 연락드립니다)"));
+
+$("stN").textContent = APTS.length+"곳";
+renderChips(); renderList();
+if(location.hash){ openSheet(location.hash.slice(1), false); }
+</script>
+</body>
+</html>
