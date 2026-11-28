@@ -55,6 +55,7 @@
   .field input{width:100%;height:46px;border:1.5px solid #dcd6c4;border-radius:11px;
     padding:0 12px;font-size:15.5px;font-weight:700;color:var(--ink);background:#fdfcf7;}
   .field input:focus{outline:none;border-color:var(--green);background:#fff;}
+  .field input[type="date"]{font-size:14.5px;padding:0 8px;letter-spacing:-.3px;}
   .pseg{display:flex;gap:6px;margin-top:3px;}
   .pseg button{flex:1;height:46px;border:1.5px solid #dcd6c4;background:#fdfcf7;border-radius:11px;
     font-size:15px;font-weight:800;color:var(--ink2);}
@@ -118,13 +119,13 @@
   .scorebox{width:62px;flex:none;text-align:center;}
   .scorebox .num{display:block;font-size:30px;font-weight:900;line-height:1.05;letter-spacing:-1.5px;}
   .num.u{color:var(--blue);} .num.p{color:var(--green);} .num.b{color:var(--amber);}
-  .num.d{color:var(--grayc);} .num.empty{color:#c3cbc6;}
+  .num.d{color:var(--grayc);} .num.empty{color:#b0bab4;}
   .rel{display:inline-block;font-size:10px;font-weight:900;padding:1px 6px;border-radius:20px;margin-top:1px;letter-spacing:-.2px;}
   .rel.u{background:var(--blue-l);color:var(--blue);}
   .rel.p{background:#dcfce7;color:#14532d;}
   .rel.b{background:var(--amber-l);color:var(--amber);}
   .rel.d{background:var(--gray-l);color:var(--grayc);}
-  .rel.none{background:#f1f0e8;color:#a2aea7;}
+  .rel.none{background:#f1f0e8;color:#8d9a93;}
 
   .qchips{display:flex;gap:5px;margin-top:9px;}
   .qchip{flex:1;min-width:0;height:46px;border:1.5px solid #dcd6c4;background:#fdfcf7;border-radius:10px;
@@ -268,11 +269,11 @@
     </summary>
 
     <div class="frow">
-      <div class="field" style="flex:.85">
+      <div class="field" style="flex:1.05">
         <label>날짜</label>
         <input type="date" id="inDate">
       </div>
-      <div class="field" style="flex:1.15">
+      <div class="field" style="flex:1">
         <label>골프장</label>
         <input type="text" id="inCourse" maxlength="20" placeholder="보은 CC" autocomplete="off">
       </div>
@@ -1013,7 +1014,7 @@ $('#histList').addEventListener('click', async function(e){
   if(act === 'del'){
     const ok = await ask({
       title:'기록 삭제',
-      msg:'<b>' + esc(fmtDate(entry.date)) + ' · ' + esc((entry.course||'').trim() || '골프장 미입력') + '</b><br>이 기록을 지웁니다. 되돌릴 수 없습니다.',
+      msg:'<b>' + esc(fmtDate(entry.date)) + ' · ' + esc((entry.course||'').trim() || '골프장 미입력') + '</b><br>위 기록을 지웁니다. 되돌릴 수 없습니다.',
       ok:'삭제', danger:true
     });
     if(!ok) return;
@@ -1042,6 +1043,9 @@ state = loadCurrent();
 renderAll();
 setTab('input');
 doSave();
+if(activePlayers().some(function(p){
+  return state.scores[p.id].some(function(v){ return v != null; });
+})){ $('#setupCard').removeAttribute('open'); }
 
 })();
 </script>
