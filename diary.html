@@ -473,6 +473,61 @@ body::after{
 @media (prefers-reduced-motion:reduce){
   *{transition:none !important;animation:none !important}
 }
+
+/* ==========================================================
+   디자인 다듬기 (2026-11-29, 대표님 요청)
+   - 휴대폰에서 읽기 쉽게 작은 글씨를 키우고 대비를 높임
+   - 검색줄 '인쇄' 버튼이 화면 밖으로 밀리던 문제 정리
+   - 기존 종이·수필 분위기는 그대로, 보이는 모양만 바꿉니다.
+     되돌리려면 이 블록만 지우면 됩니다.
+   ========================================================== */
+@media screen{
+  :root{--ink-soft:#5E544A;--muted:#7A705F;--radius:12px;
+    --shadow-card:0 1px 2px rgba(43,38,35,.04), 0 14px 30px -20px rgba(43,38,35,.38)}
+  .app-head{padding:34px 0 18px}
+  .app-head .eyebrow{font-size:12.5px;letter-spacing:.3em;font-weight:600}
+  .app-head h1{font-size:32px}
+  .app-head .sub{font-size:15px;font-weight:400}
+  .head-meta{font-size:13.5px}
+  .tabs{border-radius:16px;padding:6px}
+  .tab{font-size:15.5px;border-radius:12px;min-height:48px;font-weight:600}
+  .tab.active{color:var(--brown);box-shadow:0 4px 12px -4px rgba(140,90,60,.35)}
+  .search-box{min-width:0;border-radius:14px;min-height:50px}
+  .search-box input{font-size:16px}
+  .search-box input::placeholder{font-size:15px;color:#A39680}
+  .btn-print{height:50px;border-radius:14px;font-size:14px;padding:0 13px}
+  .chips{gap:8px;padding-top:13px}
+  .chip{font-size:14px;padding:9px 14px;font-weight:500}
+  .month-mark{font-size:16.5px;font-weight:600;color:var(--brown)}
+  .month-mark em{font-size:13px}
+  .card{border-radius:var(--radius);margin-bottom:22px}
+  .card-top{padding:20px 20px 0}
+  .date-line{font-size:13.5px}
+  .date-line b{font-size:15.5px}
+  .mood{font-size:13px;padding:4px 11px}
+  .card h2{font-size:22.5px;line-height:1.4}
+  .card .body{font-size:17px;line-height:1.9;color:var(--ink)}
+  .card .body.lead{font-size:17.5px}
+  .photos{margin-top:16px}
+  .photos img{border-radius:10px}
+  .photos.two,.photos.grid{gap:6px}
+  .card-foot{padding:14px 20px 16px}
+  .loc{font-size:14px}
+  .tag{font-size:13px;padding:4px 11px}
+  .icon-btn{font-size:14px;min-height:44px}
+  .empty p{font-size:16px}
+  .empty .hint{font-size:14px}
+  .cal-title{font-size:21px}
+  .today-btn{font-size:13.5px}
+  .wd{font-size:13px;font-weight:600}
+  .day{border-radius:8px}
+  .day .num{font-size:13px;font-weight:600}
+  .fab{font-size:17px;font-weight:600;letter-spacing:.02em}
+  .backup-note{border-radius:14px}
+  .backup-note .bn-tx{font-size:14.5px}
+  .backup-note .bn-tx b{font-size:15.5px}
+  .backup-note .bn-act button{font-size:14.5px;min-height:44px;border-radius:12px}
+}
 </style>
 </head>
 <body>
