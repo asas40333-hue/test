@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f1e8">
+<title>메종플러스 · 대전 아파트 인테리어 · 현장 경험 30년</title>
+<meta name="description" content="대전 아파트 리모델링 메종플러스. 현장 경험 30년 대표님이 모든 현장을 총괄합니다. 무료 견적·견적서 점검·전화 상담 010-4420-3007.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="메종플러스">
+<meta property="og:title" content="메종플러스 · 대전 아파트 인테리어">
+<meta property="og:description" content="현장 경험 30년, 정직한 시공. 대표님이 모든 현장을 총괄합니다.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<style>
+  :root{
+    --bg:#f6f1e8;        /* 리넨 아이보리 */
+    --bg-2:#efe7da;      /* 샌드 */
+    --paper:#fffcf7;
+    --ink:#2a231d;       /* 월넛 차콜 */
+    --ink-2:#5b5047;
+    --ink-3:#8f8378;
+    --wood:#4a3a2e;      /* 짙은 월넛 */
+    --brass:#a8834a;     /* 브라스 */
+    --brass-2:#c9a66b;
+    --line:#e2d8c8;
+    --serif:"Noto Serif KR","Nanum Myeongjo",serif;
+    --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    --wrap:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px;}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;
+    word-break:keep-all;overflow-wrap:break-word;letter-spacing:-.2px;}
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 22px;}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.28em;color:var(--brass);text-transform:uppercase;}
+  .serif{font-family:var(--serif);}
+
+  /* ── 상단 메뉴 ── */
+  header{position:sticky;top:0;z-index:60;background:rgba(246,241,232,.92);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s;}
+  header.scrolled{border-bottom-color:var(--line);}
+  .nav{display:flex;align-items:center;height:64px;gap:20px;}
+  .logo{display:flex;align-items:baseline;gap:8px;flex:none;}
+  .logo b{font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:-.5px;color:var(--wood);}
+  .logo span{font-size:10.5px;font-weight:600;letter-spacing:.24em;color:var(--brass);}
+  .menu{display:flex;gap:28px;margin-left:auto;font-size:14.5px;font-weight:600;color:var(--ink-2);}
+  .menu a{position:relative;padding:4px 0;}
+  .menu a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--brass);
+    transform:scaleX(0);transition:transform .25s;}
+  .menu a:hover::after{transform:scaleX(1);}
+  .nav-call{flex:none;font-size:14px;font-weight:700;color:var(--paper);background:var(--wood);
+    padding:9px 16px;border-radius:999px;}
+  .burger{display:none;margin-left:auto;width:42px;height:42px;border:0;background:none;cursor:pointer;}
+  .burger i{display:block;width:22px;height:1.5px;background:var(--ink);margin:5px auto;transition:.25s;}
+  header.open .burger i:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+  header.open .burger i:nth-child(2){opacity:0;}
+  header.open .burger i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+
+  /* ── 첫 화면 ── */
+  .hero{position:relative;overflow:hidden;padding:88px 0 96px;}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;}
+  .hero h1{font-family:var(--serif);font-weight:600;font-size:48px;line-height:1.32;letter-spacing:-1.5px;color:var(--wood);margin:18px 0 22px;}
+  .hero h1 em{font-style:normal;color:var(--brass);}
+  .hero p.lead{font-size:17px;color:var(--ink-2);max-width:520px;}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:700;
+    padding:15px 24px;border-radius:999px;border:1px solid var(--wood);transition:transform .15s,background .2s,color .2s;}
+  .btn:active{transform:scale(.98);}
+  .btn.solid{background:var(--wood);color:var(--paper);}
+  .btn.solid:hover{background:#3a2d23;}
+  .btn.ghost{color:var(--wood);background:transparent;}
+  .btn.ghost:hover{background:var(--wood);color:var(--paper);}
+  .btn svg{width:17px;height:17px;}
+
+  .hero-art{position:relative;aspect-ratio:4/5;border-radius:220px 220px 14px 14px;overflow:hidden;
+    background:linear-gradient(170deg,#e9dfcf 0%,#d9c7ab 55%,#c4a882 100%);box-shadow:0 30px 60px -30px rgba(74,58,46,.45);}
+  .hero-art svg{position:absolute;inset:0;width:100%;height:100%;}
+  .hero-badge{position:absolute;left:-26px;bottom:42px;background:var(--paper);border:1px solid var(--line);
+    padding:18px 22px;border-radius:14px;box-shadow:0 14px 34px -16px rgba(74,58,46,.35);}
+  .hero-badge b{display:block;font-family:var(--serif);font-size:36px;line-height:1;color:var(--wood);}
+  .hero-badge b small{font-size:16px;margin-left:2px;}
+  .hero-badge span{font-size:12.5px;font-weight:600;color:var(--ink-3);}
+  .hero-wrap{position:relative;}
+
+  /* ── 공통 섹션 ── */
+  section.block{padding:104px 0;}
+  section.block.alt{background:var(--bg-2);}
+  section.block.dark{background:var(--wood);color:#efe6d8;}
+  .sec-head{max-width:640px;margin-bottom:52px;}
+  .sec-head h2{font-family:var(--serif);font-weight:600;font-size:36px;line-height:1.38;letter-spacing:-1px;color:var(--wood);margin-top:12px;}
+  .dark .sec-head h2{color:#fbf6ee;}
+  .sec-head p{margin-top:16px;color:var(--ink-2);font-size:16.5px;}
+  .dark .sec-head p{color:#cfc2ae;}
+  .num{font-family:var(--serif);color:var(--brass);font-size:13px;font-weight:700;letter-spacing:.1em;}
+
+  /* 소개 */
+  .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start;}
+  .quote{font-family:var(--serif);font-size:26px;line-height:1.6;color:var(--wood);letter-spacing:-.6px;
+    border-left:2px solid var(--brass);padding-left:24px;}
+  .quote small{display:block;margin-top:18px;font-family:var(--sans);font-size:14px;color:var(--ink-3);letter-spacing:0;}
+  .about-txt p{color:var(--ink-2);margin-bottom:16px;}
+  .about-txt p strong{color:var(--ink);font-weight:700;}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:32px;border-top:1px solid var(--line);}
+  .stats div{padding:22px 0 0;}
+  .stats b{display:block;font-family:var(--serif);font-size:32px;color:var(--wood);line-height:1.1;}
+  .stats b small{font-size:15px;margin-left:2px;}
+  .stats span{font-size:13px;color:var(--ink-3);font-weight:600;}
+
+  .principles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:72px;}
+  .pr{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:28px 24px 26px;}
+  .pr .num{display:block;margin-bottom:16px;}
+  .pr h3{font-size:18px;font-weight:700;color:var(--wood);letter-spacing:-.5px;margin-bottom:8px;}
+  .pr p{font-size:14.5px;color:var(--ink-2);line-height:1.65;}
+
+  /* 시공사례 */
+  .cases{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .case{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;}
+  .case-img{position:relative;aspect-ratio:4/5;background:var(--bg-2);overflow:hidden;}
+  .case-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s;}
+  .case:hover .case-img img{transform:scale(1.04);}
+  .case-img .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:linear-gradient(160deg,#ece3d5,#dccbb1);color:var(--wood);text-align:center;padding:20px;}
+  .case-img .ph b{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.35;}
+  .case-img .ph span{margin-top:10px;font-size:11px;font-weight:700;letter-spacing:.24em;color:var(--brass);}
+  .tag{position:absolute;top:14px;left:14px;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px;
+    background:rgba(255,252,247,.94);color:var(--wood);border:1px solid var(--line);}
+  .tag.live{background:var(--wood);color:#f6eedf;border-color:var(--wood);}
+  .case-body{padding:20px 20px 22px;flex:1;display:flex;flex-direction:column;}
+  .case-body .loc{font-size:12.5px;font-weight:600;color:var(--brass);letter-spacing:.02em;}
+  .case-body h3{font-size:18px;font-weight:700;color:var(--wood);letter-spacing:-.5px;margin:4px 0 8px;}
+  .case-body p{font-size:14px;color:var(--ink-2);line-height:1.6;}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:14px;}
+  .chips span{font-size:12px;font-weight:600;color:var(--ink-2);background:var(--bg);border:1px solid var(--line);padding:3px 9px;border-radius:999px;}
+  .cases-note{margin-top:24px;font-size:13.5px;color:var(--ink-3);}
+
+  /* 무료 도구 */
+  .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .tool{position:relative;display:flex;flex-direction:column;padding:32px 28px 28px;border-radius:18px;
+    background:rgba(255,255,255,.04);border:1px solid rgba(201,166,107,.32);transition:background .25s,transform .25s,border-color .25s;}
+  .tool:hover{background:rgba(255,255,255,.08);transform:translateY(-3px);border-color:var(--brass-2);}
+  .tool .ico{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+    background:rgba(201,166,107,.16);color:var(--brass-2);margin-bottom:22px;}
+  .tool .ico svg{width:26px;height:26px;}
+  .tool .free{position:absolute;top:28px;right:26px;font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--brass-2);}
+  .tool h3{font-family:var(--serif);font-size:22px;font-weight:600;color:#fbf6ee;letter-spacing:-.5px;}
+  .tool p{margin-top:10px;font-size:14.5px;color:#cfc2ae;line-height:1.65;flex:1;}
+  .tool .go{margin-top:24px;font-size:14px;font-weight:700;color:var(--brass-2);display:flex;align-items:center;gap:6px;}
+  .tool .go svg{width:16px;height:16px;transition:transform .2s;}
+  .tool:hover .go svg{transform:translateX(4px);}
+
+  /* 상담 과정 */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s;border-top:1px solid var(--line);}
+  .step{padding:28px 24px 0 0;position:relative;}
+  .step::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--brass);}
+  .step .num{display:block;margin-bottom:8px;}
+  .step h3{font-size:17px;font-weight:700;color:var(--wood);margin-bottom:6px;letter-spacing:-.4px;}
+  .step p{font-size:14px;color:var(--ink-2);line-height:1.6;}
+
+  /* 오시는 길 */
+  .visit{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch;}
+  .info-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:34px 32px;}
+  .info-row{display:grid;grid-template-columns:88px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);font-size:15px;}
+  .info-row:last-of-type{border-bottom:0;}
+  .info-row dt{color:var(--ink-3);font-weight:600;font-size:13.5px;padding-top:1px;}
+  .info-row dd{color:var(--ink);font-weight:600;}
+  .info-row dd a{border-bottom:1px solid var(--brass-2);}
+  .map-btns{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap;}
+  .map-btns a{flex:1;min-width:140px;text-align:center;font-size:14px;font-weight:700;padding:12px 14px;border-radius:12px;
+    border:1px solid var(--line);background:var(--bg);color:var(--wood);}
+  .map-btns a:hover{border-color:var(--brass);}
+  .contact-card{border-radius:18px;padding:40px 36px;background:var(--wood);color:#efe6d8;display:flex;flex-direction:column;
+    background-image:radial-gradient(circle at 100% 0%,rgba(201,166,107,.22),transparent 55%);}
+  .contact-card h3{font-family:var(--serif);font-size:28px;font-weight:600;line-height:1.4;color:#fbf6ee;letter-spacing:-.8px;}
+  .contact-card p{margin-top:12px;color:#cfc2ae;font-size:15px;}
+  .tel-big{display:block;margin:28px 0 26px;font-family:var(--serif);font-size:38px;font-weight:600;color:var(--brass-2);letter-spacing:-.5px;}
+  .contact-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;}
+  .contact-btns a{display:flex;align-items:center;justify-content:center;gap:8px;padding:16px;border-radius:14px;font-size:15.5px;font-weight:700;}
+  .contact-btns .c-tel{background:var(--brass-2);color:#2a1f14;}
+  .contact-btns .c-sms{background:transparent;color:#fbf6ee;border:1px solid rgba(251,246,238,.4);}
+  .contact-btns svg{width:18px;height:18px;}
+
+  footer{padding:44px 0 48px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3);}
+  .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end;}
+  .foot b{font-family:var(--serif);font-size:18px;color:var(--wood);}
+  .foot p{margin-top:8px;line-height:1.8;}
+
+  /* 모바일 하단 고정 버튼 */
+  .mbar{display:none;}
+
+  /* 스크롤 등장 */
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease;}
+  .rv.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none;}html{scroll-behavior:auto;}}
+
+  /* ── 태블릿 ── */
+  @media (max-width:1020px){
+    .principles{grid-template-columns:repeat(2,1fr);}
+    .cases{grid-template-columns:repeat(2,1fr);}
+    .steps{grid-template-columns:repeat(2,1fr);row-gap:32px;}
+  }
+  /* ── 모바일 ── */
+  @media (max-width:820px){
+    body{font-size:15.5px;padding-bottom:76px;}
+    .wrap{padding:0 20px;}
+    .menu,.nav-call{display:none;}
+    .burger{display:block;}
+    header.open .menu{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;
+      background:var(--bg);border-bottom:1px solid var(--line);padding:6px 20px 14px;box-shadow:0 18px 30px -20px rgba(74,58,46,.4);}
+    header.open .menu a{padding:15px 2px;font-size:16.5px;border-bottom:1px solid var(--line);}
+    header.open .menu a:last-child{border-bottom:0;}
+    header.open .menu a::after{display:none;}
+    .hero{padding:44px 0 64px;}
+    .hero-grid{grid-template-columns:1fr;gap:40px;}
+    .hero h1{font-size:33px;letter-spacing:-1.2px;margin:14px 0 16px;}
+    .hero p.lead{font-size:16px;}
+    .hero-cta .btn{flex:1;padding:15px 14px;}
+    .hero-art{aspect-ratio:5/4;border-radius:160px 160px 14px 14px;max-width:460px;width:100%;margin:0 auto;}
+    .hero-badge{left:12px;bottom:16px;padding:13px 16px;}
+    .hero-badge b{font-size:28px;}
+    section.block{padding:72px 0;}
+    .sec-head{margin-bottom:36px;}
+    .sec-head h2{font-size:27px;}
+    .sec-head p{font-size:15.5px;}
+    .about{grid-template-columns:1fr;gap:34px;}
+    .quote{font-size:21px;padding-left:18px;}
+    .stats b{font-size:26px;}
+    .principles{grid-template-columns:1fr;gap:12px;margin-top:48px;}
+    .pr{padding:22px 20px;display:grid;grid-template-columns:34px 1fr;column-gap:8px;}
+    .pr .num{margin:3px 0 0;grid-row:span 2;}
+    .cases{grid-template-columns:1fr 1fr;gap:12px;}
+    .case-body{padding:14px 14px 16px;}
+    .case-body h3{font-size:15.5px;}
+    .case-body p{font-size:13px;}
+    .case-img .ph b{font-size:19px;}
+    .chips span{font-size:11px;padding:2px 7px;}
+    .tools{grid-template-columns:1fr;gap:12px;}
+    .tool{padding:24px 22px;display:grid;grid-template-columns:48px 1fr;column-gap:16px;align-items:start;}
+    .tool .ico{width:48px;height:48px;margin:0;grid-row:span 3;}
+    .tool .free{top:24px;right:20px;}
+    .tool h3{font-size:19px;padding-right:44px;}
+    .tool p{margin-top:6px;font-size:14px;}
+    .tool .go{margin-top:12px;}
+    .steps{grid-template-columns:1fr;border-top:0;border-left:1px solid var(--line);row-gap:26px;margin-left:4px;}
+    .step{padding:0 0 0 24px;}
+    .step::before{top:6px;left:-5px;}
+    .visit{grid-template-columns:1fr;gap:16px;}
+    .info-card{padding:24px 22px;}
+    .info-row{grid-template-columns:76px 1fr;font-size:14.5px;}
+    .contact-card{padding:30px 24px;}
+    .contact-card h3{font-size:23px;}
+    .tel-big{font-size:31px;margin:20px 0;}
+    footer{padding-bottom:28px;}
+    .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:70;
+      padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(246,241,232,.96);
+      backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);}
+    .mbar a{display:flex;align-items:center;justify-content:center;gap:7px;height:50px;border-radius:13px;font-size:15.5px;font-weight:700;}
+    .mbar .m-tel{background:var(--wood);color:var(--paper);}
+    .mbar .m-sms{background:var(--paper);color:var(--wood);border:1px solid var(--wood);}
+    .mbar svg{width:18px;height:18px;}
+  }
+  @media (max-width:380px){
+    .cases{grid-template-columns:1fr;}
+    .hero h1{font-size:29px;}
+  }
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="메종플러스 처음으로"><b>메종플러스</b><span>MAISON PLUS</span></a>
+    <nav class="menu" id="menu">
+      <a href="#about">메종플러스 소개</a>
+      <a href="#works">시공사례</a>
+      <a href="#tools">무료 도구</a>
+      <a href="#visit">오시는 길·상담</a>
+    </nav>
+    <a href="tel:01044203007" class="nav-call">010-4420-3007</a>
+    <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ① 첫 화면 -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="rv">
+        <div class="eyebrow">Daejeon Apartment Interior</div>
+        <h1>오래 살 집이니까,<br>보이지 않는 곳부터 <em>정직하게.</em></h1>
+        <p class="lead">대전 아파트 리모델링 메종플러스입니다. 현장 경험 30년 대표님이 상담부터 마감 점검까지 모든 현장을 총괄합니다.</p>
+        <div class="hero-cta">
+          <a href="tel:01044203007" class="btn solid">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>
+            무료 전화 상담
+          </a>
+          <a href="quote.html" class="btn ghost">1분 간편 견적 보기</a>
+        </div>
+      </div>
+      <div class="hero-wrap rv">
+        <div class="hero-art" aria-hidden="true">
+          <!-- 아치형 창과 거실 라인 드로잉 -->
+          <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="lt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8ea" stop-opacity=".95"/><stop offset="1" stop-color="#f3e3c6" stop-opacity=".6"/></linearGradient>
+              <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0" stop-opacity=".55"/><stop offset="1" stop-color="#fffaf0" stop-opacity="0"/></linearGradient>
+            </defs>
+            <path d="M130 360V170a70 70 0 01140 0v190z" fill="url(#lt)"/>
+            <path d="M130 360V170a70 70 0 01140 0v190" fill="none" stroke="#8a6a44" stroke-width="2"/>
+            <line x1="200" y1="100" x2="200" y2="360" stroke="#8a6a44" stroke-width="1.2" opacity=".6"/>
+            <line x1="130" y1="250" x2="270" y2="250" stroke="#8a6a44" stroke-width="1.2" opacity=".6"/>
+            <path d="M270 360L400 500H160L130 360z" fill="url(#beam)"/>
+            <rect x="0" y="360" width="400" height="140" fill="#b89470" opacity=".55"/>
+            <g stroke="#7a5c3c" stroke-width="1" opacity=".35">
+              <line x1="0" y1="392" x2="400" y2="392"/><line x1="0" y1="428" x2="400" y2="428"/><line x1="0" y1="468" x2="400" y2="468"/>
+            </g>
+            <!-- 소파 -->
+            <rect x="34" y="330" width="150" height="54" rx="10" fill="#efe4d1"/>
+            <rect x="34" y="312" width="150" height="34" rx="12" fill="#f6eddd"/>
+            <rect x="44" y="384" width="6" height="12" fill="#5a4330"/><rect x="168" y="384" width="6" height="12" fill="#5a4330"/>
+            <!-- 스탠드 -->
+            <line x1="330" y1="250" x2="330" y2="394" stroke="#4a3a2e" stroke-width="2.2"/>
+            <path d="M306 250h48l-10-34h-28z" fill="#4a3a2e"/>
+            <ellipse cx="330" cy="396" rx="16" ry="4" fill="#4a3a2e"/>
+            <!-- 화분 -->
+            <path d="M226 398h36l-5 26h-26z" fill="#6c5442"/>
+            <path d="M244 398c-14-26-30-34-38-56M244 398c4-30 16-44 30-60M244 398c-2-26 0-48-6-70" stroke="#5e6b4a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="hero-badge"><b>30<small>년</small></b><span>현장 경험</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② 메종플러스 소개 -->
+  <section class="block alt" id="about">
+    <div class="wrap">
+      <div class="about">
+        <div class="rv">
+          <div class="eyebrow">About Maison Plus</div>
+          <p class="quote" style="margin-top:22px">“집은 사진보다<br>사는 동안 증명됩니다.”<small>메종플러스 김성수 대표</small></p>
+        </div>
+        <div class="about-txt rv">
+          <p>메종플러스는 대전에서 아파트 리모델링을 해 온 인테리어 회사입니다. <strong>현장 경험 30년</strong> 동안 지켜 온 원칙은 하나입니다. 마감재 뒤에 가려지는 설비·방수·전기를 먼저 제대로 챙기는 것입니다.</p>
+          <p>대표님이 모든 현장을 총괄하며, 공정마다 숙련된 전문 작업자에게 작업을 지시하고 결과를 확인합니다. 철거부터 마감까지 한 사람이 책임지고 흐름을 잡기 때문에 공정 사이에서 빠지는 일이 적습니다.</p>
+          <p>견적은 항목별로 나눠 드리고, 공사 중에는 현장 공유 페이지로 날짜별 진행 사진과 자재를 함께 보여 드립니다.</p>
+          <div class="stats">
+            <div><b>30<small>년</small></b><span>현장 경험</span></div>
+            <div><b>대전</b><span>아파트 리모델링</span></div>
+            <div><b>1<small>:1</small></b><span>대표님 현장 총괄</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="principles">
+        <div class="pr rv"><span class="num">01</span><h3>항목별 정직한 견적</h3><p>공사 범위와 자재를 항목마다 나눠 적고, 빠진 것이 무엇인지 먼저 말씀드립니다.</p></div>
+        <div class="pr rv"><span class="num">02</span><h3>보이지 않는 곳부터</h3><p>설비·방수·전기처럼 마감 뒤로 숨는 공정을 먼저 꼼꼼히 확인합니다.</p></div>
+        <div class="pr rv"><span class="num">03</span><h3>대표님 현장 총괄</h3><p>공정마다 작업자에게 지시하고 결과를 확인해, 한 사람이 끝까지 흐름을 책임집니다.</p></div>
+        <div class="pr rv"><span class="num">04</span><h3>매일 공유하는 현장</h3><p>현장일지·자재·일정을 고객 전용 페이지로 날짜별로 보여 드립니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ 대표 시공사례 -->
+  <section class="block" id="works">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="eyebrow">Selected Works</div>
+        <h2>대전의 집들과 함께해 온<br>대표 시공사례</h2>
+        <p>평형과 생활 방식에 맞춰 공간을 다시 짭니다. 현장 사진은 차례로 정리해 올리고 있습니다.</p>
+      </div>
+      <div class="cases" id="cases"></div>
+      <p class="cases-note rv">사례별 상세 사진과 공사 범위는 상담 때 실제 현장 기록으로 보여 드립니다.</p>
+    </div>
+  </section>
+
+  <!-- ④ 고객용 무료 도구 -->
+  <section class="block dark" id="tools">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="eyebrow">Free Tools</div>
+        <h2>상담 전에 먼저 써 보세요,<br>고객용 무료 도구</h2>
+        <p>가입 없이 휴대폰에서 바로 열립니다. 견적이 처음이어도, 다른 곳 견적을 받으셨어도 도움이 됩니다.</p>
+      </div>
+      <div class="tools">
+        <a class="tool rv" href="quote.html">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h8"/></svg></span>
+          <span class="free">FREE</span>
+          <h3>1분 간편 견적기</h3>
+          <p>평형과 공사 등급만 고르면 예상 공사비를 바로 확인할 수 있습니다.</p>
+          <span class="go">견적 보러 가기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="tool rv" href="estimate-check.html">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+          <span class="free">FREE</span>
+          <h3>견적서 안전 점검표</h3>
+          <p>받으신 견적서에서 빠지기 쉬운 10가지 항목을 계약 전에 점검해 보세요.</p>
+          <span class="go">점검 시작하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="tool rv" href="manual.html">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 11l8-7 8 7v9a1 1 0 01-1 1H5a1 1 0 01-1-1z"/><path d="M9 21v-6h6v6"/></svg></span>
+          <span class="free">FREE</span>
+          <h3>우리 집 설명서</h3>
+          <p>공사에 쓴 자재와 관리 방법을 공간별로 모아 두는 우리 집 안내서입니다.</p>
+          <span class="go">설명서 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 상담 진행 순서 -->
+  <section class="block alt">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="eyebrow">Process</div>
+        <h2>상담부터 입주까지</h2>
+      </div>
+      <div class="steps">
+        <div class="step rv"><span class="num">STEP 01</span><h3>전화·문자 상담</h3><p>평형, 원하시는 공사 범위, 일정을 편하게 말씀해 주세요.</p></div>
+        <div class="step rv"><span class="num">STEP 02</span><h3>현장 실측</h3><p>대표님이 집을 직접 보고 설비·구조 상태를 확인합니다.</p></div>
+        <div class="step rv"><span class="num">STEP 03</span><h3>항목별 견적·계약</h3><p>공사 항목과 자재를 나눠 적은 견적서로 함께 조정합니다.</p></div>
+        <div class="step rv"><span class="num">STEP 04</span><h3>공사·현장 공유</h3><p>대표님이 현장을 총괄하고, 진행 사진은 매일 공유해 드립니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑤ 오시는 길·상담 -->
+  <section class="block" id="visit">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="eyebrow">Visit &amp; Contact</div>
+        <h2>오시는 길과 무료 상담</h2>
+        <p>방문 상담은 현장 일정이 있어 미리 전화나 문자로 시간을 맞춰 주시면 좋습니다.</p>
+      </div>
+      <div class="visit">
+        <div class="info-card rv">
+          <dl>
+            <div class="info-row"><dt>상호</dt><dd>메종플러스</dd></div>
+            <div class="info-row"><dt>대표</dt><dd>김성수</dd></div>
+            <div class="info-row"><dt>주소</dt><dd>대전 중구 유천로 95-1</dd></div>
+            <div class="info-row"><dt>연락처</dt><dd><a href="tel:01044203007">010-4420-3007</a></dd></div>
+            <div class="info-row"><dt>사업자번호</dt><dd>305-17-39368</dd></div>
+          </dl>
+          <div class="map-btns">
+            <a href="https://map.naver.com/p/search/%EB%8C%80%EC%A0%84%20%EC%A4%91%EA%B5%AC%20%EC%9C%A0%EC%B2%9C%EB%A1%9C%2095-1" target="_blank" rel="noopener">네이버 지도로 보기</a>
+            <a href="https://map.kakao.com/?q=%EB%8C%80%EC%A0%84%20%EC%A4%91%EA%B5%AC%20%EC%9C%A0%EC%B2%9C%EB%A1%9C%2095-1" target="_blank" rel="noopener">카카오맵으로 보기</a>
+          </div>
+        </div>
+        <div class="contact-card rv">
+          <div class="eyebrow" style="color:var(--brass-2)">Free Consultation</div>
+          <h3 style="margin-top:12px">상담은 무료입니다.<br>편하게 연락 주세요.</h3>
+          <p>통화가 어려우시면 문자로 평형과 원하시는 공사를 남겨 주세요. 확인하는 대로 연락드립니다.</p>
+          <a href="tel:01044203007" class="tel-big">010-4420-3007</a>
+          <div class="contact-btns">
+            <a href="tel:01044203007" class="c-tel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>전화 상담</a>
+            <a href="sms:01044203007" class="c-sms js-sms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h16v11H9l-5 4z"/></svg>문자 상담</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <b>메종플러스</b>
+      <p>대표 김성수 · 사업자등록번호 305-17-39368<br>대전 중구 유천로 95-1 · 010-4420-3007</p>
+    </div>
+    <p>© <span id="yr">2026</span> Maison Plus. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a href="tel:01044203007" class="m-tel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>전화 상담</a>
+  <a href="sms:01044203007" class="m-sms js-sms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h16v11H9l-5 4z"/></svg>문자 상담</a>
+</div>
+
+<script>
+/* ───────── 시공사례: 여기만 고치면 됩니다 ─────────
+   name: 단지 이름 / loc: 지역 / size: 평형 / desc: 한 줄 설명
+   chips: 공사 항목 / img: images/ 사진 경로(없으면 비워 두면 이름 카드로 표시)
+   tag: 사진 위 표시 / live: true면 '공사 진행 중' 강조색                       */
+const CASES = [
+  { name:"한빛아파트", loc:"대전 유성구 어은동", size:"31평",
+    desc:"욕실 2곳·주방·조명·필름까지 집 전체를 새로 짜는 전체 리모델링입니다.",
+    chips:["전체 리모델링","욕실 2곳","주방","조명"],
+    img:"images/hanbit_day09_01.jpg", alt:"한빛아파트 거실 욕실 세면기와 골드 프레임 거울, 유리 파티션",
+    tag:"2026 진행 중", live:true },
+  { name:"버드내아파트", loc:"대전 중구 태평동", size:"",
+    desc:"메종플러스가 맡은 대전 아파트 리모델링 현장입니다. 상세 사진은 정리 중입니다.",
+    chips:["아파트 리모델링"], img:"", tag:"시공 완료" },
+  { name:"꿈나무아파트", loc:"대전", size:"",
+    desc:"메종플러스가 맡은 대전 아파트 리모델링 현장입니다. 상세 사진은 정리 중입니다.",
+    chips:["아파트 리모델링"], img:"", tag:"시공 완료" },
+  { name:"초록마을아파트", loc:"대전", size:"",
+    desc:"메종플러스가 맡은 대전 아파트 리모델링 현장입니다. 상세 사진은 정리 중입니다.",
+    chips:["아파트 리모델링"], img:"", tag:"시공 완료" }
+];
+
+(function(){
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  document.getElementById("cases").innerHTML = CASES.map(c => `
+    <article class="case rv">
+      <div class="case-img">
+        ${c.img ? `<img src="${esc(c.img)}" alt="${esc(c.alt||c.name)}" loading="lazy">`
+                : `<div class="ph"><b>${esc(c.name)}</b><span>MAISON PLUS</span></div>`}
+        ${c.tag ? `<span class="tag${c.live?" live":""}">${esc(c.tag)}</span>` : ""}
+      </div>
+      <div class="case-body">
+        <div class="loc">${esc(c.loc)}${c.size?" · "+esc(c.size):""}</div>
+        <h3>${esc(c.name)}${c.size?" "+esc(c.size):""}</h3>
+        <p>${esc(c.desc)}</p>
+        <div class="chips">${(c.chips||[]).map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+      </div>
+    </article>`).join("");
+
+  // 상단 메뉴
+  const hdr = document.getElementById("hdr"), burger = document.getElementById("burger");
+  burger.addEventListener("click", () => {
+    const open = hdr.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open);
+  });
+  document.querySelectorAll("#menu a").forEach(a => a.addEventListener("click", () => {
+    hdr.classList.remove("open"); burger.setAttribute("aria-expanded", false);
+  }));
+  const onScroll = () => hdr.classList.toggle("scrolled", window.scrollY > 8);
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  // 문자 상담: 기본 문구 채우기 (아이폰은 &body, 그 외는 ?body)
+  const body = "[메종플러스 상담 문의]\n아파트/평형: \n원하시는 공사: \n희망 일정: ";
+  const sep = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "&" : "?";
+  document.querySelectorAll(".js-sms").forEach(a => a.setAttribute("href", "sms:01044203007" + sep + "body=" + encodeURIComponent(body)));
+
+  // 스크롤 등장 효과
+  const els = document.querySelectorAll(".rv");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
+    els.forEach(el => io.observe(el));
+  } else els.forEach(el => el.classList.add("in"));
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
