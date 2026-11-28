@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f8f5ee">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>견적서 안전 점검표 · 추가금 피하는 10가지 확인 · 메종플러스</title>
+<meta name="description" content="계약 전, 받으신 인테리어 견적서에서 빠진 항목이 없는지 1분 만에 확인하는 점검표입니다.">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<style>
+  :root{
+    --ivory:#f8f5ee; --paper:#fffdf9; --card:#ffffff;
+    --navy:#16305c; --navy-2:#1e3a8a; --navy-deep:#0e1c33;
+    --gold:#a97a24; --gold-soft:#f2e5cb;
+    --green:#1c6b4d; --green-bg:#eef6f1; --green-line:#bcdccb;
+    --red:#ad4436; --red-bg:#fbf0ee; --red-line:#ecc7c0;
+    --amber:#96631a; --amber-bg:#fdf5e6; --amber-line:#eddcb8;
+    --line:#e7e0d2; --line-2:#efe9dd;
+    --ink:#182333; --ink-2:#4d5866; --ink-3:#8b8b85;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;
+    font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+  body{background:var(--ivory);color:var(--ink);line-height:1.5;font-size:15px;
+    max-width:430px;margin:0 auto;padding-bottom:96px;
+    word-break:keep-all;overflow-wrap:break-word;}
+
+  /* ── 상단 바 ── */
+  header{position:sticky;top:0;z-index:50;background:rgba(248,245,238,.96);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);}
+  .h-row{padding:9px 14px 8px;display:flex;align-items:center;gap:9px;}
+  .brand-logo{width:32px;height:32px;flex:none;border-radius:9px;
+    background:linear-gradient(140deg,#16305c,#264b86);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;
+    letter-spacing:-.5px;box-shadow:0 2px 6px rgba(22,48,92,.22);}
+  .brand-txt{min-width:0;flex:1;}
+  .brand-title{font-size:13.5px;font-weight:800;letter-spacing:-.5px;line-height:1.25;color:var(--navy);}
+  .brand-sub{font-size:10px;font-weight:600;color:var(--ink-3);letter-spacing:-.2px;line-height:1.3;margin-top:1px;}
+  .h-chip{flex:none;font-size:10px;font-weight:800;color:var(--gold);
+    border:1px solid #dfc9a4;background:var(--gold-soft);
+    padding:4px 7px;border-radius:20px;letter-spacing:-.3px;}
+
+  /* 진행 줄 (누르면 결과로 이동) */
+  .h-prog{display:block;width:100%;border:none;background:transparent;cursor:pointer;
+    padding:0 14px 8px;text-align:left;}
+  .p-meta{display:flex;align-items:center;justify-content:space-between;
+    font-size:10.5px;font-weight:700;color:var(--ink-2);letter-spacing:-.3px;margin-bottom:4px;}
+  .p-meta .p-go{color:var(--navy-2);font-weight:800;}
+  .p-bar{height:5px;border-radius:3px;background:#e8e1d3;overflow:hidden;}
+  .p-fill{height:100%;width:0%;border-radius:3px;
+    background:linear-gradient(90deg,#1c6b4d,#2f8a66);transition:width .25s ease;}
+
+  /* ── 히어로 ── */
+  .hero{padding:20px 18px 18px;background:
+      radial-gradient(120% 90% at 100% 0%, #fffbef 0%, rgba(255,251,239,0) 60%),
+      linear-gradient(180deg,#fbf8f1,#f8f5ee);
+    border-bottom:1px solid var(--line);}
+  .hero-badge{display:inline-flex;align-items:center;gap:5px;background:#fff;
+    border:1px solid #e3d3b3;color:var(--gold);font-size:10.5px;font-weight:800;
+    padding:4px 10px;border-radius:20px;letter-spacing:-.2px;margin-bottom:12px;}
+  .hero h1{font-size:22px;font-weight:800;letter-spacing:-1.1px;line-height:1.32;color:var(--navy);}
+  .hero h1 em{font-style:normal;color:var(--gold);}
+  .hero p{margin-top:9px;font-size:13px;color:var(--ink-2);letter-spacing:-.35px;line-height:1.6;}
+  .hero .rule{width:34px;height:3px;border-radius:2px;background:var(--gold);margin:14px 0 10px;}
+  .hero .how{font-size:11.5px;color:var(--ink-3);font-weight:600;letter-spacing:-.3px;line-height:1.55;}
+
+  /* ── 본문 ── */
+  main{padding:14px 14px 0;}
+
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;
+    gap:8px;margin:4px 2px 10px;}
+  .sec-head h2{font-size:15px;font-weight:800;letter-spacing:-.6px;color:var(--ink);}
+  .sec-head .sec-note{font-size:10.5px;font-weight:600;color:var(--ink-3);letter-spacing:-.3px;}
+
+  .item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 13px 12px;margin-bottom:10px;
+    box-shadow:0 1px 3px rgba(24,35,51,.045);transition:border-color .18s, box-shadow .18s;}
+  .item.answered-ok{border-color:var(--green-line);}
+  .item.answered-no{border-color:var(--red-line);}
+  .item.answered-dk{border-color:var(--amber-line);}
+  .it-top{display:flex;gap:9px;align-items:flex-start;}
+  .it-num{flex:none;width:22px;height:22px;border-radius:7px;background:#f2ece0;
+    color:var(--navy);font-size:11.5px;font-weight:800;display:flex;
+    align-items:center;justify-content:center;margin-top:1px;letter-spacing:-.3px;}
+  .it-body{min-width:0;flex:1;}
+  .it-title{font-size:14.5px;font-weight:800;letter-spacing:-.55px;line-height:1.38;color:var(--ink);}
+  .it-chk{margin-top:4px;font-size:11.5px;font-weight:600;color:var(--ink-3);
+    letter-spacing:-.3px;line-height:1.5;}
+  .it-chk b{color:var(--ink-2);font-weight:700;}
+
+  .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:11px;}
+  .opt{min-height:46px;border-radius:11px;border:1.5px solid var(--line);
+    background:#fcfbf7;color:var(--ink-2);cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    padding:5px 2px;transition:.15s;font-family:inherit;}
+  .opt .o-main{font-size:12.5px;font-weight:800;letter-spacing:-.5px;line-height:1.2;}
+  .opt .o-sub{font-size:9.5px;font-weight:700;color:var(--ink-3);letter-spacing:-.2px;line-height:1.2;}
+  .opt:active{transform:scale(.975);}
+  .opt[aria-pressed="true"]{border-width:1.5px;}
+  .opt.ok[aria-pressed="true"]{background:var(--green-bg);border-color:var(--green);color:var(--green);}
+  .opt.ok[aria-pressed="true"] .o-sub{color:#3f8168;}
+  .opt.no[aria-pressed="true"]{background:var(--red-bg);border-color:var(--red);color:var(--red);}
+  .opt.no[aria-pressed="true"] .o-sub{color:#b96a5e;}
+  .opt.dk[aria-pressed="true"]{background:var(--amber-bg);border-color:#c79a45;color:var(--amber);}
+  .opt.dk[aria-pressed="true"] .o-sub{color:#a97f37;}
+
+  /* ── 진단 결과 ── */
+  .result{margin-top:6px;border-radius:20px;padding:18px 16px 16px;color:#fff;
+    background:linear-gradient(160deg,#0e1c33 0%,#152a4a 58%,#1c3a68 100%);
+    border:1px solid #1e2f4d;box-shadow:0 12px 30px rgba(14,28,51,.24);
+    scroll-margin-top:96px;}
+  .res-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;}
+  .res-top .r-lbl{font-size:10.5px;font-weight:800;color:#9fb6d8;letter-spacing:.5px;}
+  .res-top .r-live{font-size:9.5px;font-weight:700;color:#f0c97b;
+    background:rgba(169,122,36,.22);border:1px solid rgba(240,201,123,.4);
+    padding:3px 8px;border-radius:20px;letter-spacing:-.2px;white-space:nowrap;}
+
+  .gauge{display:flex;align-items:baseline;gap:8px;}
+  .g-count{font-size:15px;font-weight:800;letter-spacing:-.6px;color:#fff;font-variant-numeric:tabular-nums;}
+  .g-count .n-ok{color:#7fd0ab;}
+  .g-count .n-bad{color:#f3b6a9;}
+  .g-count .sep{color:#5f7899;font-weight:600;margin:0 2px;}
+  .grade{margin-top:9px;font-size:20px;font-weight:800;letter-spacing:-1px;line-height:1.3;
+    display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+  .grade .g-dot{width:9px;height:9px;border-radius:50%;flex:none;background:#7f93ae;}
+  .grade[data-tone="good"]{color:#8ee0ba;}
+  .grade[data-tone="good"] .g-dot{background:#5cc795;box-shadow:0 0 0 4px rgba(92,199,149,.18);}
+  .grade[data-tone="mid"]{color:#f4cd86;}
+  .grade[data-tone="mid"] .g-dot{background:#e8b45a;box-shadow:0 0 0 4px rgba(232,180,90,.18);}
+  .grade[data-tone="high"]{color:#ffb3a5;}
+  .grade[data-tone="high"] .g-dot{background:#e8836f;box-shadow:0 0 0 4px rgba(232,131,111,.2);}
+  .g-desc{margin-top:7px;font-size:11.5px;font-weight:600;color:#bfd0e6;letter-spacing:-.3px;line-height:1.55;}
+
+  .res-meter{margin-top:14px;height:7px;border-radius:4px;background:rgba(255,255,255,.13);overflow:hidden;
+    display:flex;}
+  .res-meter i{display:block;height:100%;transition:width .25s ease;}
+  .res-meter .m-ok{background:#4fbd8d;}
+  .res-meter .m-dk{background:#d7a44e;}
+  .res-meter .m-no{background:#d5766a;}
+  .legend{display:flex;gap:12px;margin-top:7px;font-size:9.5px;font-weight:700;color:#9fb6d8;letter-spacing:-.2px;}
+  .legend span{display:flex;align-items:center;gap:4px;}
+  .legend i{width:7px;height:7px;border-radius:2px;display:block;}
+  .legend .l-ok{background:#4fbd8d;} .legend .l-dk{background:#d7a44e;} .legend .l-no{background:#d5766a;}
+
+  .res-body{margin-top:15px;border-top:1px solid rgba(255,255,255,.13);padding-top:13px;}
+  .res-empty{font-size:12px;font-weight:600;color:#a9bcd4;letter-spacing:-.3px;line-height:1.6;}
+  .risk-group + .risk-group{margin-top:14px;}
+  .rg-head{display:flex;align-items:center;gap:6px;margin-bottom:8px;}
+  .rg-tag{font-size:9.5px;font-weight:800;padding:3px 8px;border-radius:6px;letter-spacing:-.2px;}
+  .rg-tag.no{color:#ffd0c6;background:rgba(213,118,106,.25);border:1px solid rgba(213,118,106,.5);}
+  .rg-tag.dk{color:#f8dfae;background:rgba(215,164,78,.22);border:1px solid rgba(215,164,78,.45);}
+  .rg-count{font-size:10px;font-weight:700;color:#8fa5c0;letter-spacing:-.2px;}
+
+  .risk{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);
+    border-radius:12px;padding:11px 11px 10px;margin-bottom:8px;}
+  .risk:last-child{margin-bottom:0;}
+  .risk-t{font-size:12.5px;font-weight:800;letter-spacing:-.4px;color:#fff;line-height:1.4;
+    display:flex;gap:6px;}
+  .risk-t .rt-num{flex:none;color:#8fa5c0;font-variant-numeric:tabular-nums;}
+  .risk-w{margin-top:6px;font-size:11.5px;font-weight:500;color:#c3d3e6;letter-spacing:-.25px;line-height:1.62;}
+  .risk-a{margin-top:8px;font-size:11.5px;font-weight:600;color:#e8d6ac;letter-spacing:-.25px;
+    line-height:1.6;border-left:2px solid #a97a24;padding-left:8px;}
+  .risk-a b{color:#fff;font-weight:800;}
+
+  .res-actions{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:15px;}
+  .btn-copy{min-height:52px;border:none;border-radius:13px;cursor:pointer;font-family:inherit;
+    background:linear-gradient(135deg,#f0c97b,#d9a53f);color:#231703;
+    font-size:14.5px;font-weight:800;letter-spacing:-.5px;
+    box-shadow:0 5px 14px rgba(169,122,36,.32);transition:.15s;}
+  .btn-copy:active{transform:scale(.985);}
+  .btn-reset{min-height:52px;width:62px;border-radius:13px;cursor:pointer;font-family:inherit;
+    background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);
+    color:#dbe6f3;font-size:11px;font-weight:700;letter-spacing:-.3px;}
+
+  /* ── 상담 ── */
+  .cta{margin-top:16px;background:var(--paper);border:1px solid var(--line);
+    border-radius:var(--radius);padding:18px 16px 16px;}
+  .cta .c-lbl{font-size:10.5px;font-weight:800;color:var(--gold);letter-spacing:.4px;}
+  .cta h3{margin-top:7px;font-size:16px;font-weight:800;letter-spacing:-.7px;
+    line-height:1.45;color:var(--navy);}
+  .cta p{margin-top:7px;font-size:12px;font-weight:500;color:var(--ink-2);
+    letter-spacing:-.3px;line-height:1.65;}
+  .cta-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;}
+  .c-btn{min-height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    gap:6px;text-decoration:none;font-size:13.5px;font-weight:800;letter-spacing:-.4px;
+    border:1.5px solid transparent;transition:.15s;}
+  .c-btn:active{transform:scale(.985);}
+  .c-btn.tel{background:var(--navy);color:#fff;box-shadow:0 3px 10px rgba(22,48,92,.24);}
+  .c-btn.sms{background:#fff;color:var(--navy);border-color:#c8d2e2;}
+
+  .foot{padding:16px 4px 20px;text-align:center;}
+  .foot .biz-name{font-size:11.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.3px;}
+  .foot p{font-size:10.5px;font-weight:500;color:var(--ink-3);line-height:1.7;letter-spacing:-.2px;margin-top:3px;}
+  .foot .note{margin-top:10px;font-size:10px;color:#a3a096;line-height:1.65;}
+
+  /* ── 하단 고정 ── */
+  .dock{position:fixed;bottom:0;left:0;right:0;z-index:60;max-width:430px;margin:0 auto;
+    background:rgba(255,253,249,.98);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(24,35,51,.08);
+    padding:9px 14px calc(9px + env(safe-area-inset-bottom));
+    display:flex;align-items:center;gap:10px;}
+  .dock-txt{flex:1;min-width:0;}
+  .dock-lbl{font-size:9.5px;font-weight:700;color:var(--ink-3);letter-spacing:-.2px;}
+  .dock-val{font-size:15px;font-weight:800;color:var(--navy);letter-spacing:-.6px;line-height:1.3;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .dock-btn{flex:none;min-height:46px;padding:0 16px;border-radius:12px;border:none;cursor:pointer;
+    font-family:inherit;background:linear-gradient(135deg,#16305c,#254b8a);color:#fff;
+    font-size:13px;font-weight:800;letter-spacing:-.4px;
+    box-shadow:0 3px 10px rgba(22,48,92,.26);}
+  .dock-btn:active{transform:scale(.98);}
+
+  .toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));
+    transform:translate(-50%,14px);z-index:90;background:rgba(18,28,45,.95);color:#fff;
+    font-size:12.5px;font-weight:700;padding:10px 18px;border-radius:24px;letter-spacing:-.3px;
+    opacity:0;pointer-events:none;transition:.22s;white-space:nowrap;
+    box-shadow:0 8px 20px rgba(0,0,0,.28);max-width:88vw;}
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  @media (max-width:359px){
+    .hero h1{font-size:20px;}
+    .opt .o-main{font-size:11.5px;}
+    .grade{font-size:18px;}
+    .cta-btns{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="h-row">
+    <div class="brand-logo" aria-hidden="true">메</div>
+    <div class="brand-txt">
+      <div class="brand-title">메종플러스 · 견적서 안전 점검</div>
+      <div class="brand-sub">대전·충청 아파트 리모델링 · 현장 경험 30년</div>
+    </div>
+    <span class="h-chip">계약 전 1분</span>
+  </div>
+  <button class="h-prog" id="progBtn" type="button" aria-label="점검 결과로 이동">
+    <div class="p-meta">
+      <span id="progText">안전 0개 · 위험·미확인 10개</span>
+      <span class="p-go" id="progGo">결과 보기 ↓</span>
+    </div>
+    <div class="p-bar"><div class="p-fill" id="progFill"></div></div>
+  </button>
+</header>
+
+<section class="hero">
+  <span class="hero-badge">● 계약서 사인 전에 딱 1분</span>
+  <h1>현장 경험 30년 인테리어 대표가<br>알려주는 <em>견적서 안전 점검표</em></h1>
+  <div class="rule"></div>
+  <p>계약 전, 지금 받으신 견적서에서<br>빠진 항목이 없는지 1분 만에 확인해 보세요.</p>
+  <p class="how">10개 항목에 <b>포함됨 · 빠져 있음 · 잘 모르겠음</b> 중 하나만 눌러 주시면,<br>어디서 추가금이 생길 수 있는지 바로 짚어 드립니다.</p>
+</section>
+
+<main>
+  <div class="sec-head">
+    <h2>견적서 점검 10항목</h2>
+    <span class="sec-note">견적서를 옆에 두고 보세요</span>
+  </div>
+
+  <div id="items"></div>
+
+  <!-- 실시간 진단 결과 -->
+  <section class="result" id="result" aria-live="polite">
+    <div class="res-top">
+      <span class="r-lbl">실시간 진단 결과</span>
+      <span class="r-live">누르는 즉시 반영</span>
+    </div>
+
+    <div class="g-count">
+      <span>안전 <span class="n-ok" id="cntOk">0</span>개</span>
+      <span class="sep">/</span>
+      <span>위험·미확인 <span class="n-bad" id="cntBad">10</span>개</span>
+    </div>
+
+    <div class="grade" data-tone="idle" id="gradeLine">
+      <span class="g-dot" aria-hidden="true"></span>
+      <span id="gradeLabel">점검 시작 전</span>
+    </div>
+    <div class="g-desc" id="gradeDesc">위 항목 10개를 하나씩 눌러 주세요. 30초면 충분합니다.</div>
+
+    <div class="res-meter" aria-hidden="true">
+      <i class="m-ok" id="mOk" style="width:0%"></i>
+      <i class="m-dk" id="mDk" style="width:0%"></i>
+      <i class="m-no" id="mNo" style="width:0%"></i>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <span><i class="l-ok"></i>포함됨</span>
+      <span><i class="l-dk"></i>잘 모르겠음</span>
+      <span><i class="l-no"></i>빠져 있음</span>
+    </div>
+
+    <div class="res-body" id="resBody">
+      <div class="res-empty" id="resEmpty">
+        아직 점검 전입니다. 견적서에 항목이 적혀 있으면 <b>포함됨</b>, 없거나 찾기 어려우면 <b>빠져 있음</b>을 눌러 주세요.
+      </div>
+      <div id="riskWrap"></div>
+    </div>
+
+    <div class="res-actions">
+      <button class="btn-copy" id="btnCopy" type="button">점검 결과 복사하기</button>
+      <button class="btn-reset" id="btnReset" type="button">다시<br>하기</button>
+    </div>
+  </section>
+
+  <!-- 상담 -->
+  <section class="cta">
+    <div class="c-lbl">상담 안내</div>
+    <h3>대전·충청권 아파트 리모델링,<br>빠진 항목까지 확인한 견적 비교</h3>
+    <p>점검표에서 걸린 항목이 있으면, 받으신 견적서를 그대로 보내 주세요. 같은 공사라도 무엇이 빠졌는지에 따라 총액이 달라집니다. 현장을 한 번 봐 드리고, 빠진 항목까지 담은 견적으로 비교해 드리겠습니다.</p>
+    <div class="cta-btns">
+      <a class="c-btn tel" href="tel:01044203007">전화 상담 010-4420-3007</a>
+      <a class="c-btn sms" href="sms:01044203007" id="smsLink">문자 상담</a>
+    </div>
+  </section>
+
+  <div class="foot">
+    <div class="biz-name">메종플러스</div>
+    <p>대표 김성수 · 대전 중구 유천로 95-1</p>
+    <p>사업자등록번호 305-17-39368 · 010-4420-3007</p>
+    <p class="note">이 점검표는 일반적인 안내입니다. 실제 포함 범위와 금액은 현장 상태와 계약 내용에 따라 달라질 수 있습니다.</p>
+  </div>
+</main>
+
+<div class="dock">
+  <div class="dock-txt">
+    <div class="dock-lbl">지금 점검 결과</div>
+    <div class="dock-val" id="dockVal">아직 점검 전</div>
+  </div>
+  <button class="dock-btn" id="dockBtn" type="button">결과 복사</button>
+</div>
+
+<div class="toast" id="toast" role="status">복사되었습니다</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ── 점검 항목 (제목 / 견적서에서 찾을 것 / 왜 추가금이 생기나 / 이렇게 물어보세요) ── */
+  var ITEMS = [
+    {
+      t: "철거 및 폐기물 처리비",
+      chk: "차량 반출·양중까지 포함인지",
+      why: "철거비는 적혀 있는데 폐기물 처리비가 따로 없으면, 공사 막바지에 \"폐기물 차량비\"로 청구되는 경우가 많습니다. 철거한 자재는 그냥 없어지지 않습니다. 차량으로 반출하고, 계단이나 엘리베이터로 내리는 양중 작업이 붙습니다.",
+      ask: "\"철거·폐기물 반출·양중까지 이 금액에 포함\"이라고 견적서에 한 줄 넣어 달라고 하세요."
+    },
+    {
+      t: "엘리베이터 보양·관리실 예치금·행위허가 대행",
+      chk: "보양비·예치금·허가 대행비가 있는지",
+      why: "아파트 공사는 관리사무소를 거쳐야 합니다. 엘리베이터·복도 보양, 예치금, 행위허가 대행비가 견적에 없으면 나중에 \"관리실에서 요구해서\" 별도로 붙습니다. 금액은 단지마다 다르지만, 적으면 몇십만 원이 가볍게 나갑니다.",
+      ask: "\"관리사무소 보양·예치금·행위허가 대행 포함\"인지 확인하고, 관리실에서 안내받은 금액을 견적서에 미리 적어 달라고 하세요."
+    },
+    {
+      t: "창호(샷시) 사다리차·크레인 양중비, 외부 실리콘 마감",
+      chk: "양중비와 외부 코킹이 포함인지",
+      why: "창호 견적에 창틀 값만 들어가고 사다리차·크레인비와 외부 실리콘 마감이 빠지는 경우가 흔합니다. 창호는 무겁고 커서 밖에서 들어 올려야 하고, 외부 마감이 성기면 비가 새서 나중에 누수 보수까지 붙습니다.",
+      ask: "\"창호는 양중비·외부 실리콘 마감까지 포함\"이라는 문구를 꼭 넣어 달라고 하세요."
+    },
+    {
+      t: "노후 배관·분배기·방수·누수 보수 기준",
+      chk: "배관 교체 범위, 방수 높이가 정해졌는지",
+      why: "20년 넘은 아파트는 배관과 분배기가 상해 있습니다. 견적에 이 항목이 없으면 \"열어 보니 부식이 심하다\"며 추가되는 일이 생깁니다. 방수도 어디까지 올리는지(욕실 벽 1.5m인지 1.8m인지)에 따라 금액과 하자 위험이 달라집니다.",
+      ask: "\"배관·분배기 교체 포함 여부\"와 \"방수 높이 기준\"을 숫자로 적어 달라고 하세요."
+    },
+    {
+      t: "전기 증설·분전함 교체·전선 인입 기준",
+      chk: "증설 횟수와 분전함 교체가 적혀 있는지",
+      why: "인덕션·에어컨·건조기·식기세척기를 쓰면 전기 용량이 모자랍니다. \"전기 공사 별도\"로 되어 있으면 증설할 때마다 추가금이 붙습니다. 오래된 아파트는 분전함 교체와 전선 인입까지 함께 봐야 합니다.",
+      ask: "\"전기 증설 몇 회 포함, 분전함 교체 포함\"인지 횟수와 범위를 적어 달라고 하세요."
+    },
+    {
+      t: "바닥 수평 몰탈(샌딩)·벽면 단열 보강",
+      chk: "수평 작업과 단열 보강이 들어 있는지",
+      why: "오래된 아파트는 바닥이 기울어 있습니다. 수평 몰탈과 샌딩이 빠지면 마루가 들뜨고 문이 걸리는 하자가 생깁니다. 외벽 쪽 단열 보강도 \"별도\"인 경우가 많아, 겨울에 결로로 이어집니다.",
+      ask: "\"바닥 수평 몰탈 포함, 외벽 쪽 단열 보강 포함\"이라고 적어 달라고 하세요."
+    },
+    {
+      t: "부가세(VAT) 포함/별도 및 결제 조건",
+      chk: "VAT 포함 여부와 지급 일정이 보이는지",
+      why: "3,000만 원 견적에 부가세 별도면 300만 원이 더 붙습니다. \"포함\"인지 \"별도\"인지 한 글자 차이로 체감 금액이 크게 달라집니다. 결제 시기도 애매하면 공정이 끝나기 전에 돈이 먼저 나갑니다.",
+      ask: "\"총액 VAT 포함 여부\"와 \"계약금·중도금·잔금 지급 일정\"을 문서에 남겨 달라고 하세요."
+    },
+    {
+      t: "자재 등급·정확한 모델명/규격 표기",
+      chk: "마루 두께, 타일 크기, 실크/합지가 적혀 있는지",
+      why: "\"강마루\"라고만 써 있으면 얇은 자재가 들어와도 확인이 어렵습니다. 마루 두께, 타일 크기(600각인지 300각인지), 벽지가 실크인지 합지인지에 따라 금액 차이가 큽니다. 자재는 나중에 바꾸기 가장 어려운 부분입니다.",
+      ask: "자재마다 \"브랜드 + 모델명 + 규격\"을 적어 달라고 하고, 시공 전에 샘플을 직접 확인하세요."
+    },
+    {
+      t: "변경·추가 공정 사전 합의 및 단가 기준",
+      chk: "추가 공사 단가표가 붙어 있는지",
+      why: "공사 중에 생기는 추가금이 가장 부담스럽습니다. \"이건 해야 합니다\"로 시작해서 그때 부르는 값으로 정해지면, 비교할 기준이 없습니다. 단가표가 있으면 서로 편합니다.",
+      ask: "\"추가 공사는 서면 합의 후 진행, 항목별 단가표 첨부\"를 계약서에 넣어 달라고 하세요."
+    },
+    {
+      t: "준공 후 하자보수(A/S) 기간 및 보증 기준",
+      chk: "A/S 기간과 하자 범위가 적혀 있는지",
+      why: "준공 후 누수·마루 들뜸·도배 뜯김이 생겼을 때, \"그건 자재 문제\"로 미뤄지면 보수비가 고객 몫이 됩니다. 기간과 연락할 곳이 문서에 없으면 나중에 힘들어집니다.",
+      ask: "\"하자보수 기간(예: 1년, 누수 2년)과 연락처\"를 계약서에 적어 달라고 하세요."
+    }
+  ];
+
+  var LABEL = { ok:"포함됨", no:"빠져 있음", dk:"잘 모르겠음" };
+  var state = [];                 // null | "ok" | "no" | "dk"
+  for (var i = 0; i < ITEMS.length; i++) state.push(null);
+
+  var $ = function(id){ return document.getElementById(id); };
+  var itemsEl = $("items");
+  var toastEl = $("toast");
+  var toastTimer = null;
+
+  /* ── 항목 렌더 ── */
+  function buildItems(){
+    var html = "";
+    for (var i = 0; i < ITEMS.length; i++){
+      var it = ITEMS[i], n = i + 1;
+      html +=
+        '<article class="item" data-i="' + i + '">' +
+          '<div class="it-top">' +
+            '<span class="it-num">' + n + '</span>' +
+            '<div class="it-body">' +
+              '<h3 class="it-title">' + it.t + '</h3>' +
+              '<p class="it-chk">견적서에서 확인: <b>' + it.chk + '</b></p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="opts" role="group" aria-label="' + n + '번 ' + it.t + ' 점검">' +
+            '<button class="opt ok" type="button" data-v="ok" aria-pressed="false">' +
+              '<span class="o-main">포함됨</span><span class="o-sub">안전</span></button>' +
+            '<button class="opt no" type="button" data-v="no" aria-pressed="false">' +
+              '<span class="o-main">빠져 있음</span><span class="o-sub">주의</span></button>' +
+            '<button class="opt dk" type="button" data-v="dk" aria-pressed="false">' +
+              '<span class="o-main">잘 모르겠음</span><span class="o-sub">확인 필요</span></button>' +
+          '</div>' +
+        '</article>';
+    }
+    itemsEl.innerHTML = html;
+  }
+
+  /* ── 저장 (앱 안 브라우저에서 막혀도 조용히 넘어감) ── */
+  var STORE_KEY = "mp_estimate_check_v1";
+  function save(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function load(){
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var arr = JSON.parse(raw);
+      if (!arr || arr.length !== ITEMS.length) return;
+      for (var i = 0; i < ITEMS.length; i++){
+        var v = arr[i];
+        if (v === "ok" || v === "no" || v === "dk") state[i] = v;
+      }
+    } catch (e) {}
+  }
+
+  function counts(){
+    var ok = 0, no = 0, dk = 0, none = 0;
+    for (var i = 0; i < state.length; i++){
+      if (state[i] === "ok") ok++;
+      else if (state[i] === "no") no++;
+      else if (state[i] === "dk") dk++;
+      else none++;
+    }
+    return { ok:ok, no:no, dk:dk, none:none, bad: no + dk + none };
+  }
+
+  function gradeOf(c){
+    if (c.ok + c.no + c.dk === 0){
+      return { tone:"idle", label:"점검 시작 전",
+        desc:"위 항목 10개를 하나씩 눌러 주세요. 30초면 충분합니다." };
+    }
+    if (c.no >= 3){
+      return { tone:"high", label:"추가금 폭탄 위험 높음",
+        desc:"빠진 항목이 " + c.no + "개입니다. 이대로 계약하면 공사 중에 돈이 더 나갈 자리가 여러 곳입니다. 계약 전에 꼭 다시 확인하세요." };
+    }
+    if (c.no >= 1){
+      return { tone:"mid", label:"꼭 짚고 넘어가야 할 부분 있음",
+        desc:"빠진 항목 " + c.no + "개" + (c.dk ? " · 애매한 항목 " + c.dk + "개" : "") + "입니다. 이 항목만 채워 넣어도 공사 중 다툼이 크게 줄어듭니다." };
+    }
+    if (c.dk + c.none >= 4){
+      return { tone:"mid", label:"꼭 짚고 넘어가야 할 부분 있음",
+        desc:"빠진 항목은 없지만, 아직 확인하지 못한 항목이 " + (c.dk + c.none) + "개입니다. 견적서에서 해당 문구를 찾아 확정해 두시는 게 좋습니다." };
+    }
+    if (c.dk + c.none >= 1){
+      return { tone:"good", label:"탄탄한 견적서",
+        desc:"10개 중 안전 " + c.ok + "개입니다. 애매한 " + (c.dk + c.none) + "개만 한 번 더 확인하면 계약하셔도 좋습니다." };
+    }
+    return { tone:"good", label:"탄탄한 견적서",
+      desc:"10개 항목이 모두 견적서에 들어 있습니다. 드물게 이렇게 꼼꼼한 견적서가 나옵니다. 계약서에 그대로 옮겨 적어 두세요." };
+  }
+
+  /* ── 결과 카드 갱신 ── */
+  function render(){
+    var c = counts(), g = gradeOf(c), total = ITEMS.length;
+    var pct = Math.round((c.ok / total) * 100);
+
+    $("cntOk").textContent = c.ok;
+    $("cntBad").textContent = c.bad;
+    $("progText").textContent = "안전 " + c.ok + "개 · 위험·미확인 " + c.bad + "개";
+    $("progFill").style.width = pct + "%";
+
+    var gl = $("gradeLine");
+    gl.setAttribute("data-tone", g.tone);
+    $("gradeLabel").textContent = g.label;
+    $("gradeDesc").textContent = g.desc;
+
+    $("mOk").style.width = ((c.ok / total) * 100) + "%";
+    $("mDk").style.width = (((c.dk + c.none) / total) * 100) + "%";
+    $("mNo").style.width = ((c.no / total) * 100) + "%";
+
+    var dockVal;
+    if (c.ok + c.no + c.dk === 0) dockVal = "아직 점검 전";
+    else dockVal = g.label + " · 안전 " + c.ok + "/" + total;
+    $("dockVal").textContent = dockVal;
+
+    /* 항목별 카드 테두리 */
+    var cards = itemsEl.children;
+    for (var i = 0; i < cards.length; i++){
+      var card = cards[i];
+      var v = state[i];
+      card.className = "item" + (v ? " answered-" + v : "");
+      var btns = card.querySelectorAll(".opt");
+      for (var j = 0; j < btns.length; j++){
+        var on = btns[j].getAttribute("data-v") === v;
+        btns[j].setAttribute("aria-pressed", on ? "true" : "false");
+      }
+    }
+
+    /* 위험·미확인 상세 */
+    var noList = [], dkList = [];
+    for (var k = 0; k < ITEMS.length; k++){
+      if (state[k] === "no") noList.push(k);
+      else if (state[k] === "dk") dkList.push(k);
+    }
+    var empty = $("resEmpty"), wrap = $("riskWrap");
+    if (!noList.length && !dkList.length){
+      empty.style.display = "block";
+      empty.innerHTML = (c.ok === ITEMS.length)
+        ? "10개 항목 모두 <b>포함됨</b>으로 확인됐습니다. 계약서에 같은 내용이 적혀 있는지만 마지막으로 대조해 보세요."
+        : "아직 점검 전입니다. 견적서에 항목이 적혀 있으면 <b>포함됨</b>, 없거나 찾기 어려우면 <b>빠져 있음</b>을 눌러 주세요.";
+      wrap.innerHTML = "";
+    } else {
+      empty.style.display = "none";
+      var h = "";
+      if (noList.length){
+        h += '<div class="risk-group"><div class="rg-head">' +
+             '<span class="rg-tag no">빠져 있음</span>' +
+             '<span class="rg-count">' + noList.length + '개 · 공사 중 추가금 위험</span></div>';
+        h += groupHtml(noList);
+        h += '</div>';
+      }
+      if (dkList.length){
+        h += '<div class="risk-group"><div class="rg-head">' +
+             '<span class="rg-tag dk">잘 모르겠음</span>' +
+             '<span class="rg-count">' + dkList.length + '개 · 견적서에서 찾아 확정</span></div>';
+        h += groupHtml(dkList);
+        h += '</div>';
+      }
+      wrap.innerHTML = h;
+    }
+  }
+
+  function groupHtml(list){
+    var h = "";
+    for (var i = 0; i < list.length; i++){
+      var idx = list[i], it = ITEMS[idx];
+      h += '<div class="risk">' +
+             '<div class="risk-t"><span class="rt-num">' + (idx + 1) + '.</span><span>' + it.t + '</span></div>' +
+             '<p class="risk-w">' + it.why + '</p>' +
+             '<p class="risk-a"><b>이렇게 물어보세요</b> — ' + it.ask + '</p>' +
+           '</div>';
+    }
+    return h;
+  }
+
+  /* ── 요약 문구 ── */
+  function today(){
+    var d = new Date();
+    return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일";
+  }
+
+  function summaryText(){
+    var c = counts(), g = gradeOf(c);
+    var L = [];
+    L.push("[견적서 안전 점검 결과]");
+    L.push(today() + " · 10개 중 안전 " + c.ok + "개 / 위험·미확인 " + c.bad + "개");
+    if (c.ok + c.no + c.dk === 0){
+      L.push("아직 점검 전입니다.");
+      L.push("");
+      L.push("메종플러스 김성수 · 010-4420-3007");
+      L.push("대전 중구 유천로 95-1");
+      return L.join("\n");
+    }
+    L.push("종합: " + g.label);
+    L.push("");
+
+    var noList = [], dkList = [];
+    for (var i = 0; i < ITEMS.length; i++){
+      if (state[i] === "no") noList.push(i);
+      else if (state[i] === "dk") dkList.push(i);
+    }
+    if (noList.length){
+      L.push("■ 빠져 있음 (" + noList.length + ")");
+      for (var a = 0; a < noList.length; a++) L.push((noList[a] + 1) + ". " + ITEMS[noList[a]].t);
+      L.push("");
+    }
+    if (dkList.length){
+      L.push("■ 잘 모르겠음 (" + dkList.length + ")");
+      for (var b = 0; b < dkList.length; b++) L.push((dkList[b] + 1) + ". " + ITEMS[dkList[b]].t);
+      L.push("");
+    }
+    if (c.ok){
+      L.push("■ 포함됨 (" + c.ok + ")");
+      var okNames = [];
+      for (var z = 0; z < ITEMS.length; z++) if (state[z] === "ok") okNames.push((z + 1) + ". " + ITEMS[z].t);
+      L.push(okNames.join("\n"));
+      L.push("");
+    }
+    L.push("이 견적서로 상담하고 싶습니다.");
+    L.push("메종플러스 김성수 · 010-4420-3007");
+    L.push("대전 중구 유천로 95-1");
+    return L.join("\n");
+  }
+
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2000);
+  }
+
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "-9999px";
+    ta.style.fontSize = "12pt";
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      ok = document.execCommand("copy");
+    } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copySummary(){
+    var text = summaryText();
+    var done = function(){ showToast("점검 결과를 복사했습니다"); };
+    var fail = function(){ showToast("복사가 안 되면 화면을 길게 눌러 복사해 주세요"); };
+
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){
+        if (fallbackCopy(text)) done(); else fail();
+      });
+    } else {
+      if (fallbackCopy(text)) done(); else fail();
+    }
+  }
+
+  /* ── 이벤트 ── */
+  itemsEl.addEventListener("click", function(ev){
+    var btn = ev.target.closest ? ev.target.closest(".opt") : null;
+    if (!btn || !itemsEl.contains(btn)) return;
+    var card = btn.closest(".item");
+    if (!card) return;
+    var idx = parseInt(card.getAttribute("data-i"), 10);
+    var v = btn.getAttribute("data-v");
+    state[idx] = (state[idx] === v) ? null : v;
+    save();
+    render();
+  });
+
+  $("btnCopy").addEventListener("click", copySummary);
+  $("dockBtn").addEventListener("click", copySummary);
+  $("btnReset").addEventListener("click", function(){
+    for (var i = 0; i < state.length; i++) state[i] = null;
+    save();
+    render();
+    showToast("처음부터 다시 시작합니다");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  $("progBtn").addEventListener("click", function(){
+    var r = $("result");
+    if (r && r.scrollIntoView) r.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  document.getElementById("smsLink").addEventListener("click", function(){
+    var body = summaryText();
+    this.setAttribute("href", "sms:01044203007?body=" + encodeURIComponent(body));
+  });
+
+  buildItems();
+  load();
+  render();
+})();
+</script>
+</body>
+</html>
