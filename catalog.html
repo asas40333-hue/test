@@ -14,7 +14,7 @@
   <!-- PWA: 홈화면 아이콘 설치 -->
   <link rel="manifest" href="./manifest-catalog.json">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <meta name="theme-color" content="#1e3a8a">
+  <meta name="theme-color" content="#1f3a5f">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="자재도감">
@@ -215,6 +215,85 @@
       opacity: 0; pointer-events: none; transition: opacity 0.3s;
     }
     .toast.show { opacity: 1; }
+
+    /* ==========================================================
+       디자인 다듬기 (2026-11-29, 대표님 요청)
+       - 현장 페이지와 같은 아이보리·네이비·골드 색감으로 통일
+       - 휴대폰에서 읽기 쉽게 작은 글씨를 키우고 대비를 높임
+       - 자재 내용·사진·TV 쇼룸·PDF·카톡 기능은 그대로, 보이는 모양만 바꿉니다.
+         되돌리려면 이 블록만 지우면 됩니다.
+       ========================================================== */
+    :root {
+      --primary: #1f3a5f; --primary-light: #3b6ea5; --accent: #b8925a;
+      --bg: #f6f3ee; --border: #e7e1d7; --radius-md: 18px;
+      --shadow-sm: 0 2px 4px rgba(31,58,95,0.04), 0 8px 24px rgba(31,58,95,0.06);
+      --shadow-md: 0 12px 30px rgba(31,58,95,0.14);
+    }
+    * { font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+    body { background-color: var(--bg); color: #1c2433; letter-spacing: -0.2px; }
+
+    header { background: rgba(255,255,255,0.94); border-bottom-color: var(--border); }
+    .brand-logo { background: linear-gradient(150deg, #1f3a5f, #3a5f8f); border-radius: 11px; box-shadow: inset 0 0 0 1px rgba(232,200,150,0.45); color: #f3dcb3; }
+    .brand-title { color: #1f3a5f; font-size: 18px; }
+    .brand-sub { color: #b8925a; font-size: 12.5px; font-weight: 700; }
+    .btn-tv-mode { background: #1f3a5f; color: #f3dcb3; border-color: rgba(232,200,150,0.6); font-size: 13px; padding: 8px 13px; }
+    .btn-tv-mode:hover { background: #2b4c78; }
+
+    .hero { background: linear-gradient(150deg, #1f3a5f 0%, #2b4c78 60%, #3a5f8f 100%); padding: 26px 22px 24px; position: relative; overflow: hidden; }
+    .hero::after { content: ""; position: absolute; right: -50px; top: -50px; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, rgba(232,200,150,0.22), rgba(232,200,150,0)); pointer-events: none; }
+    .hero-tag { background: rgba(232,200,150,0.18); border-color: rgba(232,200,150,0.5); color: #f3dcb3; font-size: 12.5px; padding: 4px 10px; border-radius: 20px; }
+    .hero h1 { font-size: 22px; letter-spacing: -0.6px; }
+    .hero p { font-size: 14.5px; color: #dbe4f0; line-height: 1.6; }
+
+    .filter-section { background: rgba(255,255,255,0.96); border-bottom-color: var(--border); }
+    .search-input { background: #faf8f4; border-color: var(--border); border-radius: 14px; font-size: 16px; padding: 12px 14px 12px 40px; }
+    .search-input:focus { border-color: #b8925a; background: #fff; }
+    .search-icon { top: 13px; left: 14px; }
+    .pill { font-size: 14.5px; padding: 8px 15px; background: #fff; color: #4b5563; border-color: var(--border); }
+    .pill.active { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 4px 10px rgba(31,58,95,0.25); }
+
+    .count-text { font-size: 14.5px; color: #374151; }
+    .count-text span { color: #b8925a; }
+    .mode-buttons { background: #ece6dc; border-radius: 12px; padding: 3px; }
+    .mode-btn { font-size: 13px; padding: 8px 10px; border-radius: 9px; color: #4b5563; }
+    .mode-btn.active { color: var(--primary); }
+
+    .material-card { border-radius: var(--radius-md); border-color: var(--border); margin-bottom: 20px; }
+    .card-photo-wrapper { border-bottom-color: #f1ece4; }
+    .photo-zoom-hint { background: rgba(31,58,95,0.78); font-size: 12.5px; padding: 6px 10px; border-radius: 20px; }
+    .card-head { padding: 16px 18px 18px; }
+    .badge-cat { background: #f1ece4; color: #374151; font-size: 12.5px; padding: 3px 9px; border-radius: 20px; }
+    .badge-grade { font-size: 12.5px; padding: 3px 9px; border-radius: 20px; }
+    .badge-grade.standard { background: #e6edf6; color: #1f3a5f; }
+    .badge-grade.premium { background: #f6ecdc; color: #8a6431; }
+    .brand-name { font-size: 13px; color: #5b6575; }
+    .card-meta { flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+    .badge-group { flex-wrap: wrap; }
+    .badge-cat, .badge-grade { white-space: nowrap; }
+    .badge-group > * { white-space: nowrap; }
+    .mat-name { font-size: 18.5px; color: #1c2433; letter-spacing: -0.5px; word-break: keep-all; }
+    .mat-space { font-size: 14px; color: #3b6ea5; }
+
+    .comment-box { background: #f3f6fa; border-left-color: #1f3a5f; padding: 11px 14px; border-radius: 0 12px 12px 0; }
+    .comment-title { font-size: 12.5px; color: #1f3a5f; }
+    .comment-text { font-size: 15px; line-height: 1.6; color: #1c2433; }
+    .specs-grid { background: #faf8f4; border: 1px solid #f1ece4; border-radius: 12px; padding: 12px 14px; gap: 10px; }
+    .spec-label { font-size: 12.5px; display: block; margin-bottom: 2px; }
+    .spec-val { font-size: 14px; color: #1c2433; }
+    .point-box { background: #fbf5ea; border-color: #f0e2c8; border-radius: 12px; font-size: 14px; line-height: 1.6; color: #7a5528; padding: 10px 14px; }
+
+    .table-container { border-radius: var(--radius-md); border-color: var(--border); }
+    table { font-size: 14px; }
+    th { background: #faf8f4; color: #374151; }
+    td { border-bottom-color: #f1ece4; }
+
+    .bottom-bar { border-top-color: var(--border); padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); }
+    .btn-action { font-size: 15px; padding: 14px 8px; border-radius: 14px; }
+    .btn-tv { background: #1f3a5f; color: #f3dcb3; }
+    .btn-pdf { background: #f1ece4; color: #1c2433; }
+    .modal-title { font-size: 19px; }
+    .modal-content { border-radius: 20px; }
+    .toast { background: rgba(31,58,95,0.94); font-size: 14.5px; }
   </style>
 </head>
 <body class="mode-photo">
