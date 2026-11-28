@@ -58,6 +58,9 @@
   .search input{width:100%;height:46px;border:1.5px solid var(--line);border-radius:12px;background:#fff;
     padding:0 40px 0 40px;font-size:16px;color:var(--ink);outline:none;letter-spacing:-.3px;}
   .search input:focus{border-color:var(--navy-2);}
+  /* Chrome·Edge가 type=search에 기본으로 그리는 지우기(×) 아이콘을 숨겨 커스텀 × 버튼 하나만 보이게 한다 */
+  .search input::-webkit-search-cancel-button,
+  .search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none;}
   .search .ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--ink-3);}
   .search .clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:none;
     background:transparent;font-size:20px;color:var(--ink-3);cursor:pointer;display:none;}
