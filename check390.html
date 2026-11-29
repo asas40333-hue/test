@@ -14,6 +14,9 @@
 </head>
 <body>
 <div class="bar">390 × 844 · room-3d.html</div>
-<iframe src="./room-3d.html" allow="fullscreen"></iframe>
+<iframe id="f" allow="fullscreen"></iframe>
+<script>
+  document.getElementById('f').src = './room-3d.html?t=' + Date.now();
+</script>
 </body>
 </html>
