@@ -117,7 +117,7 @@
   #loader{position:fixed;inset:0;z-index:40;display:grid;place-items:center;
     background:radial-gradient(120% 90% at 50% 40%,#1a2432 0%,#0b0f15 70%);
     transition:opacity .6s;color:#e9e2d5}
-  #loader.off{opacity:0;pointer-events:none}
+  #loader.off{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .6s, visibility 0s .6s}
   .ldin{text-align:center;padding:0 24px}
   .sp{width:34px;height:34px;margin:0 auto 16px;border-radius:50%;
     border:2px solid rgba(201,164,104,.22);border-top-color:#c9a468;animation:spin 1s linear infinite}
