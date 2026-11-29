@@ -274,7 +274,7 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const MAXA = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0xcfdee6, 0.0095);
+scene.fog = new THREE.FogExp2(0xcfdee6, 0.0062);
 
 const camera = new THREE.PerspectiveCamera(66, 1, 0.05, 700);
 camera.up.set(0, 1, 0);
@@ -432,19 +432,32 @@ function fabricTexture() {
   return tex(c, 3, 3);
 }
 
-/* 러그 */
+/* 라운드 러그 */
 function rugTexture() {
   const W = 1024, H = 820, { c, g } = cv(W, H);
-  g.fillStyle = '#c8bfae'; g.fillRect(0, 0, W, H);
-  for (let i = 0; i < 14000; i++) {
-    g.fillStyle = `rgba(${rnd(120, 175)},${rnd(110, 160)},${rnd(95, 140)},${rnd(0.03, 0.10)})`;
-    g.fillRect(rnd(0, W), rnd(0, H), 2.6, 2.6);
+  g.fillStyle = '#cbbfa9'; g.fillRect(0, 0, W, H);
+  // 직조 느낌
+  for (let x = 0; x < W; x += 3) {
+    g.fillStyle = `rgba(${rnd(150, 190) | 0},${rnd(138, 172) | 0},${rnd(112, 145) | 0},${rnd(0.04, 0.12)})`;
+    g.fillRect(x, 0, 1.6, H);
   }
-  g.strokeStyle = 'rgba(150,132,104,.55)'; g.lineWidth = 14; g.strokeRect(30, 30, W - 60, H - 60);
-  g.strokeStyle = 'rgba(120,104,80,.35)'; g.lineWidth = 3; g.strokeRect(52, 52, W - 104, H - 104);
-  g.strokeStyle = 'rgba(150,134,108,.30)'; g.lineWidth = 2;
-  for (let x = 90; x < W - 60; x += 62) { g.beginPath(); g.moveTo(x, 60); g.lineTo(x, H - 60); g.stroke(); }
-  for (let y = 90; y < H - 60; y += 62) { g.beginPath(); g.moveTo(60, y); g.lineTo(W - 60, y); g.stroke(); }
+  for (let y = 0; y < H; y += 3) {
+    g.fillStyle = `rgba(${rnd(250, 255) | 0},${rnd(244, 252) | 0},${rnd(232, 244) | 0},${rnd(0.03, 0.09)})`;
+    g.fillRect(0, y, W, 1.4);
+  }
+  for (let i = 0; i < 22000; i++) {
+    g.fillStyle = `rgba(${rnd(110, 190) | 0},${rnd(100, 175) | 0},${rnd(85, 150) | 0},${rnd(0.02, 0.08)})`;
+    g.fillRect(rnd(0, W), rnd(0, H), 2.2, 2.2);
+  }
+  // 가는 테두리 두 줄
+  g.strokeStyle = 'rgba(150,132,104,.34)'; g.lineWidth = 9; g.strokeRect(28, 28, W - 56, H - 56);
+  g.strokeStyle = 'rgba(168,150,120,.22)'; g.lineWidth = 2.5; g.strokeRect(46, 46, W - 92, H - 92);
+  // 은은한 다이아몬드 결
+  g.strokeStyle = 'rgba(160,144,116,.14)'; g.lineWidth = 2;
+  for (let i = -H; i < W + H; i += 96) {
+    g.beginPath(); g.moveTo(i, 0); g.lineTo(i + H, H); g.stroke();
+    g.beginPath(); g.moveTo(i, H); g.lineTo(i + H, 0); g.stroke();
+  }
   return tex(c, 1, 1);
 }
 
@@ -606,9 +619,10 @@ const mat = {
   wood: new THREE.MeshStandardMaterial({ map: T.wood, roughness: 0.42, metalness: 0.02 }),
   tile: new THREE.MeshStandardMaterial({ map: T.tile, roughness: 0.16, metalness: 0.03 }),
   stone: new THREE.MeshStandardMaterial({ map: T.stone, roughness: 0.62, metalness: 0.02 }),
-  slat: new THREE.MeshStandardMaterial({ map: T.walnut, roughness: 0.44, metalness: 0.04, color: 0xb59a86 }),
+  slat: new THREE.MeshStandardMaterial({ map: T.walnut, roughness: 0.44, metalness: 0.04, color: 0xc7ae99 }),
+  fanblade: new THREE.MeshStandardMaterial({ map: T.walnut, roughness: 0.4, metalness: 0.05, color: 0xe0c6ab }),
   walnut: new THREE.MeshStandardMaterial({ map: T.walnut, roughness: 0.46, metalness: 0.03 }),
-  fabric: new THREE.MeshStandardMaterial({ map: T.fabric, roughness: 0.94, metalness: 0 }),
+  fabric: new THREE.MeshStandardMaterial({ map: T.fabric, color: 0xd6cbb8, roughness: 0.95, metalness: 0 }),
   fabricDeep: new THREE.MeshStandardMaterial({ map: T.fabric, color: 0x9a9184, roughness: 0.94 }),
   rug: new THREE.MeshStandardMaterial({ map: T.rug, roughness: 0.96, metalness: 0 }),
   linen: new THREE.MeshStandardMaterial({ map: T.linen, roughness: 0.92, transparent: true, opacity: 0.62, side: THREE.DoubleSide, depthWrite: false }),
@@ -885,9 +899,9 @@ function buildOutside() {
 
   // 근경 아파트 (발코니 너머)
   const near = [
-    [-17, -30, 9, 15, 9],
-    [2.5, -36, 10, 19, 10],
-    [17, -27, 8, 12, 8]
+    [-22, -58, 14, 17, 14],
+    [3, -66, 16, 22, 16],
+    [24, -52, 12, 14, 12]
   ];
   near.forEach(([x, z, w, h, d]) => {
     const bm = new THREE.MeshStandardMaterial({ map: FAC.map, emissiveMap: FAC.glow, emissive: 0xffc98a, emissiveIntensity: 0 });
@@ -900,16 +914,11 @@ function buildOutside() {
 
   // 원경 스카이라인
   const cityMat = new THREE.MeshBasicMaterial({ map: T.cityDay, transparent: true, depthWrite: false, fog: true });
-  const city = new THREE.Mesh(new THREE.PlaneGeometry(240, 40), cityMat);
-  city.position.set(0, 10, -78);
+  const city = new THREE.Mesh(new THREE.PlaneGeometry(360, 56), cityMat);
+  city.position.set(0, 14, -125);
   scene.add(city);
   cityMesh = city;
 
-  // 먼 수림 띠
-  const hedge = new THREE.Mesh(new THREE.PlaneGeometry(200, 8),
-    new THREE.MeshBasicMaterial({ color: 0x6b7d63, transparent: true, opacity: 0.8, depthWrite: false }));
-  hedge.position.set(0, -4.0, -55);
-  scene.add(hedge);
 }
 let skyMat, cityMesh;
 const nearBuildings = [];
@@ -981,19 +990,19 @@ function buildTableAndLamp() {
     st.rotation.z = rnd(-0.22, 0.22); st.rotation.x = rnd(-0.18, 0.18);
   }
 
-  // 스탠드 조명 (소파 옆)
-  const lx = -1.16, lz = 1.92;
-  add(room, CY(0.15, 0.15, 0.025, 32), mat.darkMetal, [lx, 0.013, lz]);
-  add(room, CY(0.013, 0.013, 1.40, 12), mat.darkMetal, [lx, 0.71, lz]);
-  const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.23, 0.28, 28, 1, true), mat.glowWarm);
-  shade.position.set(lx, 1.52, lz);
+  // 스탠드 조명 (소파 뒤쪽)
+  const lx = -1.24, lz = 1.98;
+  add(room, CY(0.13, 0.13, 0.022, 32), mat.darkMetal, [lx, 0.011, lz]);
+  add(room, CY(0.012, 0.012, 1.38, 12), mat.darkMetal, [lx, 0.70, lz]);
+  const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.19, 0.24, 28, 1, true), mat.glowWarm);
+  shade.position.set(lx, 1.48, lz);
   shade.material.side = THREE.DoubleSide;
   room.add(shade);
   lampBulb = new THREE.PointLight(0xffb673, 0, 3.4, 2);
-  lampBulb.position.set(lx, 1.50, lz);
+  lampBulb.position.set(lx, 1.46, lz);
   room.add(lampBulb);
   lampShadeMat = mat.glowWarm;
-  contact(lx, lz, 0.55, 0.55, 0.35);
+  contact(lx, lz, 0.5, 0.5, 0.32);
 }
 let lampBulb, lampShadeMat;
 
@@ -1144,7 +1153,7 @@ function buildFan() {
   fanBlades.position.set(0, -0.015, 0);
   for (let i = 0; i < 3; i++) {
     const a = (i / 3) * Math.PI * 2;
-    const blade = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.014, 0.155), mat.walnut);
+    const blade = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.014, 0.155), mat.fanblade);
     blade.position.set(Math.cos(a) * 0.40, 0, Math.sin(a) * 0.40);
     blade.rotation.y = -a;
     blade.rotation.x = 0.10;
@@ -1222,21 +1231,21 @@ tvLight.position.set(2.4, 1.5, 0.4); room.add(tvLight);
 
 const MODES = {
   day: {
-    skyTop: '#4f93cc', skyBot: '#dfeaf0', fog: '#d5e3ea', exposure: 1.0,
-    sunI: 3.4, sunC: '#fff1d8', hemiC: '#cfe3f5', hemiG: '#b9a68d', hemiI: 0.62, ambI: 0.13,
-    fillI: 0.55, coveI: 0, fanI: 0, lampI: 0, hallI: 0.8, tvI: 0.6,
-    led: 0.18, lampGlow: 0.06, fanGlow: 0.12, city: 'day', nearGlow: 0
+    skyTop: '#4a8ecb', skyBot: '#e2ecf1', fog: '#d9e6ec', exposure: 1.08,
+    sunI: 3.6, sunC: '#fff2dc', hemiC: '#d6e8f8', hemiG: '#c0ad94', hemiI: 1.05, ambI: 0.3,
+    fillI: 0.8, coveI: 0, fanI: 0, lampI: 0, hallI: 0.8, tvI: 0.6,
+    led: 0.0, lampGlow: 0.03, fanGlow: 0.08, city: 'day', nearGlow: 0
   },
   warm: {
-    skyTop: '#1f2f49', skyBot: '#c08b60', fog: '#4f4450', exposure: 1.12,
-    sunI: 0.35, sunC: '#ffb27a', hemiC: '#4d6183', hemiG: '#2a231c', hemiI: 0.16, ambI: 0.05,
-    fillI: 0.06, coveI: 26, fanI: 10, lampI: 16, hallI: 8, tvI: 1.6,
+    skyTop: '#1c2b45', skyBot: '#c08b60', fog: '#4f4450', exposure: 1.16,
+    sunI: 0.35, sunC: '#ffb27a', hemiC: '#4d6183', hemiG: '#2a231c', hemiI: 0.22, ambI: 0.07,
+    fillI: 0.08, coveI: 26, fanI: 10, lampI: 16, hallI: 8, tvI: 1.6,
     led: 2.8, lampGlow: 2.6, fanGlow: 1.4, city: 'dusk', nearGlow: 1.1
   },
   cool: {
-    skyTop: '#a8bbc9', skyBot: '#eef2f4', fog: '#dfe7ea', exposure: 0.94,
-    sunI: 1.7, sunC: '#eef4ff', hemiC: '#dbe7f2', hemiG: '#b8b3aa', hemiI: 0.66, ambI: 0.19,
-    fillI: 0.52, coveI: 8, fanI: 5, lampI: 5, hallI: 2.5, tvI: 0.9,
+    skyTop: '#a8bbc9', skyBot: '#eef2f4', fog: '#dfe7ea', exposure: 0.98,
+    sunI: 1.8, sunC: '#eef4ff', hemiC: '#dfeaf4', hemiG: '#c4bfb5', hemiI: 1.0, ambI: 0.34,
+    fillI: 0.72, coveI: 8, fanI: 5, lampI: 5, hallI: 2.5, tvI: 0.9,
     led: 1.5, lampGlow: 1.2, fanGlow: 0.9, city: 'day', nearGlow: 0
   }
 };
@@ -1274,14 +1283,14 @@ function applyLight(name, animate) {
 /* ============================================================
    7. 카메라 · 조작
    ============================================================ */
-const cam = { pos: new THREE.Vector3(-2.45, 1.62, 2.18), yaw: 0.86, pitch: -0.11 };
+const cam = { pos: new THREE.Vector3(-2.58, 1.66, 0.95), yaw: 1.02, pitch: -0.10 };
 let viewFov = 70;        // 프리셋별 기준 화각(세로)
 let fovNow = 70;         // 현재 화각
 let fovScale = 1;        // 확대/축소 배율(핀치·휠)
 let aspectFov = 1;       // 세로 화면 보정
 let tween = null;    
 const VIEWS = {
-  all: { pos: [-2.45, 1.62, 2.18], tgt: [1.25, 1.10, -1.15], fov: 70 },
+  all: { pos: [-2.58, 1.66, 0.95], tgt: [1.55, 1.02, -1.45], fov: 72 },
   sofa: { pos: [-0.86, 1.16, 0.30], tgt: [3.2, 1.36, 0.42], fov: 62 },
   window: { pos: [-0.30, 1.58, -1.15], tgt: [0.05, 1.30, -9.0], fov: 66 },
   ceiling: { pos: [0.35, 1.55, 1.35], tgt: [0.05, 2.72, 0.30], fov: 64 }
@@ -1321,7 +1330,7 @@ let walking = false;
 const BLOCK = [
   { x1: -1.36, x2: -0.30, z1: -0.91, z2: 1.61 },   // 소파
   { x1: 0.32, x2: 1.38, z1: -0.20, z2: 0.84 },     // 테이블
-  { x1: -1.34, x2: -0.98, z1: 1.74, z2: 2.12 },    // 스탠드
+  { x1: -1.40, x2: -1.06, z1: 1.82, z2: 2.14 },    // 스탠드
   { x1: 2.30, x2: 3.10, z1: -0.95, z2: 1.75 },     // TV 콘솔
   { x1: -3.10, x2: -2.66, z1: -0.55, z2: 1.25 },   // 서쪽 콘솔
   { x1: 2.12, x2: 2.78, z1: -2.50, z2: -1.80 },    // 화분(창가)
