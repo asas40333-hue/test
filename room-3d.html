@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#101720">
+<meta name="format-detection" content="telephone=no">
+<title>메종플러스 · 3D 시안 체험｜30평대 거실</title>
+<style>
+  :root{
+    --ink:#f3eee5; --muted:#a9a396; --gold:#c9a468; --gold-soft:rgba(201,164,104,.18);
+    --panel:rgba(16,20,26,.84); --line:rgba(255,255,255,.10);
+    --panelH:230px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden;background:#0a0d12;color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+    -webkit-font-smoothing:antialiased;overscroll-behavior:none}
+  #stage{position:fixed;inset:0;background:radial-gradient(120% 90% at 50% 10%,#243244 0%,#141b25 45%,#080b10 100%)}
+  #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none;cursor:grab}
+  #c.drag{cursor:grabbing}
+
+  /* ---------- 상단 미니 헤더 ---------- */
+  .top{position:fixed;left:0;right:0;top:0;z-index:14;display:flex;align-items:center;gap:10px;
+    padding:calc(env(safe-area-inset-top) + 10px) 14px 16px;pointer-events:none;
+    background:linear-gradient(180deg,rgba(7,10,14,.80) 0%,rgba(7,10,14,.42) 58%,rgba(7,10,14,0) 100%)}
+  .mark{width:34px;height:34px;border-radius:10px;flex:0 0 auto;display:grid;place-items:center;
+    background:linear-gradient(150deg,#2c3550,#141a26);border:1px solid rgba(201,164,104,.55);
+    font-weight:800;font-size:11.5px;letter-spacing:.2px;color:#e8d6ae;
+    box-shadow:0 4px 14px rgba(0,0,0,.45)}
+  .ttl{min-width:0}
+  .ttl b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.35px;line-height:1.25;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  .ttl b em{font-style:normal;color:var(--gold);font-weight:800}
+  .ttl span{display:block;font-size:10.5px;color:var(--muted);letter-spacing:-.1px;margin-top:3px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top .spacer{flex:1 1 auto}
+  .icon-btn{pointer-events:auto;flex:0 0 auto;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+    background:rgba(255,255,255,.06);color:#e2dacb;font-size:13px;display:grid;place-items:center;
+    cursor:pointer;font-family:inherit;line-height:1}
+  .icon-btn:active{background:rgba(255,255,255,.16)}
+
+  /* ---------- 안내 / 토스트 ---------- */
+  #hint{position:fixed;left:50%;transform:translateX(-50%);z-index:11;
+    bottom:calc(var(--panelH) + 16px + env(safe-area-inset-bottom));
+    font-size:11px;color:#d3cdc1;background:rgba(10,14,19,.66);border:1px solid var(--line);
+    padding:6px 12px;border-radius:20px;white-space:nowrap;transition:opacity .7s;pointer-events:none;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+  #hint.off{opacity:0}
+  #toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 60px);transform:translate(-50%,-6px);
+    z-index:16;font-size:11.5px;font-weight:700;color:#f7efdd;background:rgba(28,36,50,.94);
+    border:1px solid rgba(201,164,104,.45);padding:7px 14px;border-radius:20px;opacity:0;
+    transition:opacity .22s,transform .22s;pointer-events:none;white-space:nowrap;
+    box-shadow:0 8px 24px rgba(0,0,0,.5)}
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- 하단 컨트롤 패널 ---------- */
+  #panel{position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:20;width:100%;max-width:620px;
+    background:var(--panel);border:1px solid var(--line);border-bottom:none;
+    border-radius:20px 20px 0 0;box-shadow:0 -16px 46px rgba(0,0,0,.55);
+    backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);
+    padding:0 10px calc(env(safe-area-inset-bottom) + 10px);
+    transition:transform .34s cubic-bezier(.22,.9,.28,1)}
+  #panel::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;border-radius:20px 20px 0 0;
+    background:linear-gradient(90deg,transparent,rgba(201,164,104,.65),transparent)}
+  #panel.min{transform:translateX(-50%) translateY(calc(100% - 30px))}
+  .grab{height:22px;display:grid;place-items:center;cursor:pointer}
+  .grab i{display:block;width:40px;height:4px;border-radius:3px;background:rgba(255,255,255,.24)}
+
+  .views{display:flex;gap:6px;overflow-x:auto;padding:0 2px 8px;scrollbar-width:none}
+  .views::-webkit-scrollbar{display:none}
+  .pill{flex:0 0 auto;appearance:none;font-family:inherit;cursor:pointer;white-space:nowrap;
+    font-size:11.5px;font-weight:700;letter-spacing:-.35px;color:#c9c2b5;
+    background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);
+    border-radius:999px;padding:7px 12px;transition:background .18s,color .18s,border-color .18s}
+  .pill.on{color:#1a1b16;background:linear-gradient(150deg,#e2ceA4,#c9a468);border-color:rgba(255,255,255,.28);
+    box-shadow:0 3px 12px rgba(201,164,104,.25)}
+  .pill:active{transform:scale(.98)}
+
+  .grp{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:8px;margin:0 2px 7px}
+  .grp .lbl{font-size:10.5px;font-weight:800;color:#8d8778;letter-spacing:-.2px;white-space:nowrap}
+  .seg{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding:1px}
+  .seg::-webkit-scrollbar{display:none}
+  .seg button{flex:1 0 auto;appearance:none;font-family:inherit;cursor:pointer;white-space:nowrap;
+    font-size:11px;font-weight:700;letter-spacing:-.4px;color:#b6b0a3;
+    background:rgba(255,255,255,.045);border:1px solid transparent;border-radius:9px;
+    padding:8px 8px;transition:background .18s,color .18s,border-color .18s}
+  .seg button.on{color:#fdf8ec;background:linear-gradient(160deg,rgba(201,164,104,.26),rgba(201,164,104,.10));
+    border-color:rgba(201,164,104,.52);box-shadow:inset 0 0 0 1px rgba(201,164,104,.12)}
+
+  .tools{display:flex;gap:6px;margin:2px 2px 0}
+  .tbtn{flex:1 1 0;appearance:none;font-family:inherit;cursor:pointer;white-space:nowrap;
+    font-size:11px;font-weight:700;letter-spacing:-.4px;color:#b6b0a3;
+    background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:10px;
+    padding:9px 4px;transition:background .18s,color .18s,border-color .18s}
+  .tbtn.on{color:#fdf8ec;background:rgba(120,158,110,.20);border-color:rgba(150,196,140,.45)}
+  .tbtn.fanon{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.08)}
+
+  /* ---------- 걷기 패드 ---------- */
+  #pad{position:fixed;left:14px;z-index:19;display:none;
+    bottom:calc(var(--panelH) + 14px + env(safe-area-inset-bottom));
+    grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);gap:5px;
+    grid-template-areas:". up ." "left mid right" ". down .";
+    touch-action:none}
+  #pad.on{display:grid}
+  .pbtn{appearance:none;font-family:inherit;cursor:pointer;border-radius:12px;border:1px solid rgba(255,255,255,.14);
+    background:rgba(18,24,32,.66);color:#e6dfd1;font-size:13px;display:grid;place-items:center;
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);user-select:none;
+    box-shadow:0 4px 14px rgba(0,0,0,.35)}
+  .pbtn:active,.pbtn.hold{background:rgba(201,164,104,.30);border-color:rgba(201,164,104,.6);color:#fff}
+  .pbtn[data-k="f"]{grid-area:up} .pbtn[data-k="l"]{grid-area:left}
+  .pbtn[data-k="r"]{grid-area:right} .pbtn[data-k="b"]{grid-area:down}
+  .pbtn[data-k="c"]{grid-area:mid;font-size:10px;color:#9c9587;background:rgba(18,24,32,.5)}
+
+  /* ---------- 로딩 ---------- */
+  #loader{position:fixed;inset:0;z-index:40;display:grid;place-items:center;
+    background:radial-gradient(120% 90% at 50% 40%,#1a2432 0%,#0b0f15 70%);
+    transition:opacity .6s;color:#e9e2d5}
+  #loader.off{opacity:0;pointer-events:none}
+  .ldin{text-align:center;padding:0 24px}
+  .sp{width:34px;height:34px;margin:0 auto 16px;border-radius:50%;
+    border:2px solid rgba(201,164,104,.22);border-top-color:#c9a468;animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #loader b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.3px}
+  #loader p{margin:7px 0 0;font-size:11.5px;color:#9c9486;line-height:1.6}
+  #fatal{display:none;margin-top:14px;font-size:11.5px;color:#ffb4a0;line-height:1.6;max-width:320px}
+  .noanim #hint{transition:none}
+
+  @media (max-width:400px){
+    .ttl b{font-size:12.5px}
+    .ttl span{font-size:10px}
+    .grp{grid-template-columns:40px minmax(0,1fr);gap:6px}
+    .seg button{font-size:10.5px;padding:8px 6px}
+    .pill{font-size:11px;padding:7px 10px}
+  }
+  @media (min-width:900px){
+    #panel{max-width:660px;border-radius:22px 22px 0 0}
+    #pad{left:auto;right:22px}
+  }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<canvas id="c"></canvas>
+
+<header class="top">
+  <div class="mark">M+</div>
+  <div class="ttl">
+    <b>메종플러스 <em>·</em> 3D 시안 체험</b>
+    <span>30평대 아파트 거실 · 드래그로 둘러보기</span>
+  </div>
+  <div class="spacer"></div>
+  <button class="icon-btn" id="btnFull" aria-label="전체 화면">⤢</button>
+</header>
+
+<div id="toast"></div>
+<div id="hint">한 손가락으로 둘러보기 · 두 손가락으로 확대</div>
+
+<div id="pad" aria-label="걷기 패드">
+  <button class="pbtn" data-k="f" aria-label="앞으로">▲</button>
+  <button class="pbtn" data-k="l" aria-label="왼쪽">◀</button>
+  <button class="pbtn" data-k="c" aria-label="멈춤">멈춤</button>
+  <button class="pbtn" data-k="r" aria-label="오른쪽">▶</button>
+  <button class="pbtn" data-k="b" aria-label="뒤로">▼</button>
+</div>
+
+<section id="panel">
+  <div class="grab" id="grab"><i></i></div>
+  <div class="views" id="views">
+    <button class="pill on" data-view="all">거실 전체</button>
+    <button class="pill" data-view="sofa">소파에서 TV 보기</button>
+    <button class="pill" data-view="window">창가 뷰</button>
+    <button class="pill" data-view="ceiling">천장·조명 보기</button>
+  </div>
+
+  <div class="grp">
+    <span class="lbl">바닥재</span>
+    <div class="seg" data-group="floor">
+      <button class="on" data-val="wood">내추럴 원목 마루</button>
+      <button data-val="tile">라이트 그레이 포세린 타일</button>
+    </div>
+  </div>
+  <div class="grp">
+    <span class="lbl">아트월</span>
+    <div class="seg" data-group="artwall">
+      <button class="on" data-val="stone">베이지 스톤</button>
+      <button data-val="slat">월넛 템바보드</button>
+    </div>
+  </div>
+  <div class="grp">
+    <span class="lbl">조명</span>
+    <div class="seg" data-group="light">
+      <button class="on" data-val="day">낮 햇살</button>
+      <button data-val="warm">따뜻한 간접등</button>
+      <button data-val="cool">밝은 주백색</button>
+    </div>
+  </div>
+
+  <div class="tools">
+    <button class="tbtn" id="btnWalk">🚶 가상 산책</button>
+    <button class="tbtn on" id="btnFan">🌀 실링팬 회전</button>
+    <button class="tbtn" id="btnHome">⌂ 처음 시점</button>
+  </div>
+</section>
+
+<div id="loader">
+  <div class="ldin">
+    <div class="sp"></div>
+    <b>30평대 거실을 짓고 있습니다</b>
+    <p>조명과 자재를 실제 시공처럼 맞추는 중…</p>
+    <div id="fatal"></div>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script>
+  window.__room = { errors: [], frames: 0, ready: false };
+  window.addEventListener('error', function (e) {
+    window.__room.errors.push(String(e.message) + ' @' + String(e.filename) + ':' + String(e.lineno));
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    window.__room.errors.push('rejection: ' + String(e.reason));
+  });
+  // three.js(CDN) 로딩 실패 안내
+  setTimeout(function () {
+    if (!window.__room.ready) {
+      var f = document.getElementById('fatal');
+      if (f) {
+        f.style.display = 'block';
+        f.textContent = '3D 라이브러리(three.js)를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 새로고침해 주세요.';
+      }
+    }
+  }, 14000);
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+/* ============================================================
+   0. 기본 설정
+   ============================================================ */
+const R = { w: 6.2, d: 5.4, h: 2.75 };     // 거실 폭(x) · 깊이(z) · 벽 높이
+const SOFFIT = 2.55;                        // 우물천장 테두리(소피트) 아래면
+const RECESS = { x: 2.25, z: 1.85 };        // 우물천장 안쪽(중앙 오목) 범위
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeIO = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+const canvas = document.getElementById('c');
+const panel = document.getElementById('panel');
+const padEl = document.getElementById('pad');
+const toastEl = document.getElementById('toast');
+const hintEl = document.getElementById('hint');
+const loader = document.getElementById('loader');
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const MAXA = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0xcfdee6, 0.0095);
+
+const camera = new THREE.PerspectiveCamera(66, 1, 0.05, 700);
+camera.up.set(0, 1, 0);
+
+/* ============================================================
+   1. 절차적 텍스처 (외부 이미지 없이 canvas로 생성)
+   ============================================================ */
+function cv(w, h) {
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  return { c, g: c.getContext('2d') };
+}
+function tex(c, rx = 1, ry = 1, srgb = true) {
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(rx, ry);
+  t.anisotropy = MAXA;
+  if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+  t.needsUpdate = true;
+  return t;
+}
+
+/* 내추럴 원목 마루 : canvas 2.4m × 2.4m (8장 폭 0.3m, 세로 결) */
+function woodTexture() {
+  const S = 1024, { c, g } = cv(S, S);
+  g.fillStyle = '#b5875a'; g.fillRect(0, 0, S, S);
+  const planks = 8, pw = S / planks;
+  for (let i = 0; i < planks; i++) {
+    const x0 = i * pw;
+    const l = 50 + rnd(-4, 5);
+    g.fillStyle = `hsl(${rnd(26, 33)}, ${rnd(36, 47)}%, ${l}%)`;
+    g.fillRect(x0, 0, pw, S);
+    for (let k = 0; k < 34; k++) {
+      g.strokeStyle = `hsla(${rnd(23, 31)}, 48%, ${l - rnd(6, 20)}%, ${rnd(0.05, 0.17)})`;
+      g.lineWidth = rnd(0.6, 2.2);
+      let x = x0 + rnd(4, pw - 4);
+      g.beginPath(); g.moveTo(x, 0);
+      for (let y = 0; y <= S; y += 16) { x += rnd(-0.9, 0.9); g.lineTo(x, y); }
+      g.stroke();
+    }
+    // 옹이
+    if (Math.random() < 0.45) {
+      const kx = x0 + rnd(14, pw - 14), ky = rnd(60, S - 60);
+      for (let r = 9; r > 0; r -= 2.5) {
+        g.strokeStyle = `rgba(96,62,32,${0.06 + r * 0.014})`;
+        g.lineWidth = 1.4;
+        g.beginPath(); g.ellipse(kx, ky, r, r * 1.7, 0, 0, Math.PI * 2); g.stroke();
+      }
+    }
+    // 이음매
+    const jy = Math.floor(rnd(0, S));
+    g.fillStyle = 'rgba(62,40,22,.42)'; g.fillRect(x0, jy, pw, 2.4);
+    g.fillStyle = 'rgba(58,36,18,.52)'; g.fillRect(x0, 0, 1.8, S);
+  }
+  for (let i = 0; i < 5000; i++) {
+    g.fillStyle = `rgba(255,255,255,${rnd(0.01, 0.045)})`;
+    g.fillRect(rnd(0, S), rnd(0, S), 1.6, 1.6);
+  }
+  return tex(c, R.w / 2.4, R.d / 2.4);
+}
+
+/* 라이트 그레이 포세린 타일 : canvas 1.8m × 1.8m (900mm 2장) */
+function tileTexture() {
+  const S = 1024, { c, g } = cv(S, S);
+  g.fillStyle = '#c9ccce'; g.fillRect(0, 0, S, S);
+  const n = 2, t = S / n;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    const x = i * t, y = j * t;
+    g.fillStyle = `hsl(${rnd(205, 214)}, ${rnd(3, 7)}%, ${rnd(83, 87)}%)`;
+    g.fillRect(x + 2, y + 2, t - 4, t - 4);
+    for (let k = 0; k < 5; k++) {
+      const gx = x + rnd(0, t), gy = y + rnd(0, t), gr = rnd(30, 120);
+      const rad = g.createRadialGradient(gx, gy, 0, gx, gy, gr);
+      rad.addColorStop(0, `rgba(196,201,205,${rnd(0.05, 0.16)})`);
+      rad.addColorStop(1, 'rgba(196,201,205,0)');
+      g.fillStyle = rad; g.fillRect(x, y, t, t);
+    }
+    for (let k = 0; k < 8; k++) {
+      g.strokeStyle = `rgba(150,158,164,${rnd(0.05, 0.15)})`;
+      g.lineWidth = rnd(0.7, 2.6);
+      g.beginPath();
+      let px = x + rnd(0, t), py = y + rnd(0, t);
+      g.moveTo(px, py);
+      for (let s = 0; s < 6; s++) { px += rnd(-46, 60); py += rnd(-50, 56); g.lineTo(px, py); }
+      g.stroke();
+    }
+  }
+  g.strokeStyle = '#bcc0c3'; g.lineWidth = 3;
+  for (let i = 0; i <= n; i++) {
+    g.beginPath(); g.moveTo(i * t, 0); g.lineTo(i * t, S); g.stroke();
+    g.beginPath(); g.moveTo(0, i * t); g.lineTo(S, i * t); g.stroke();
+  }
+  return tex(c, R.w / 1.8, R.d / 1.8);
+}
+
+/* 베이지 스톤 : canvas 2.4m × 1.6m (1200×800 슬래브) */
+function stoneTexture() {
+  const S = 1024, { c, g } = cv(S, S);
+  g.fillStyle = '#bfae95'; g.fillRect(0, 0, S, S);
+  const cols = 2, rows = 2, tw = S / cols, th = S / rows;
+  for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+    const x = i * tw, y = j * th;
+    g.fillStyle = `hsl(${rnd(33, 38)}, ${rnd(15, 22)}%, ${rnd(76, 80)}%)`;
+    g.fillRect(x + 2, y + 2, tw - 4, th - 4);
+    for (let k = 0; k < 26; k++) {
+      const bx = x + rnd(0, tw), by = y + rnd(0, th), br = rnd(20, 110);
+      const rad = g.createRadialGradient(bx, by, 0, bx, by, br);
+      rad.addColorStop(0, `rgba(${rnd(190, 215)},${rnd(178, 200)},${rnd(152, 176)},${rnd(0.05, 0.16)})`);
+      rad.addColorStop(1, 'rgba(210,198,176,0)');
+      g.fillStyle = rad; g.fillRect(x, y, tw, th);
+    }
+    for (let k = 0; k < 7; k++) {
+      g.strokeStyle = `rgba(168,152,128,${rnd(0.06, 0.16)})`;
+      g.lineWidth = rnd(0.6, 2.4);
+      g.beginPath();
+      let px = x, py = y + rnd(0, th);
+      g.moveTo(px, py);
+      while (px < x + tw) { px += rnd(28, 70); py += rnd(-12, 12); g.lineTo(px, py); }
+      g.stroke();
+    }
+  }
+  g.strokeStyle = '#ae9c83'; g.lineWidth = 3;
+  for (let i = 0; i <= cols; i++) { g.beginPath(); g.moveTo(i * tw, 0); g.lineTo(i * tw, S); g.stroke(); }
+  for (let j = 0; j <= rows; j++) { g.beginPath(); g.moveTo(0, j * th); g.lineTo(S, j * th); g.stroke(); }
+  return tex(c, 4.5 / 2.4, R.h / 1.6);
+}
+
+/* 월넛 원목 (텐바보드·콘솔) */
+function walnutTexture() {
+  const S = 512, { c, g } = cv(S, S);
+  g.fillStyle = '#4a3122'; g.fillRect(0, 0, S, S);
+  for (let k = 0; k < 160; k++) {
+    g.strokeStyle = `hsla(${rnd(18, 30)}, ${rnd(24, 40)}%, ${rnd(14, 34)}%, ${rnd(0.06, 0.22)})`;
+    g.lineWidth = rnd(0.6, 2.6);
+    let x = rnd(0, S);
+    g.beginPath(); g.moveTo(x, 0);
+    for (let y = 0; y <= S; y += 18) { x += rnd(-1.1, 1.1); g.lineTo(x, y); }
+    g.stroke();
+  }
+  return tex(c, 1, 1);
+}
+
+/* 패브릭 (소파) */
+function fabricTexture() {
+  const S = 256, { c, g } = cv(S, S);
+  g.fillStyle = '#d8d0c1'; g.fillRect(0, 0, S, S);
+  for (let i = 0; i < S; i += 3) {
+    g.fillStyle = `rgba(255,255,255,${rnd(0.05, 0.13)})`; g.fillRect(i, 0, 1, S);
+    g.fillStyle = `rgba(120,110,95,${rnd(0.04, 0.10)})`; g.fillRect(0, i, S, 1);
+  }
+  for (let i = 0; i < 2600; i++) {
+    g.fillStyle = `rgba(255,255,255,${rnd(0.02, 0.08)})`;
+    g.fillRect(rnd(0, S), rnd(0, S), 1.4, 1.4);
+  }
+  return tex(c, 3, 3);
+}
+
+/* 러그 */
+function rugTexture() {
+  const W = 1024, H = 820, { c, g } = cv(W, H);
+  g.fillStyle = '#c8bfae'; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 14000; i++) {
+    g.fillStyle = `rgba(${rnd(120, 175)},${rnd(110, 160)},${rnd(95, 140)},${rnd(0.03, 0.10)})`;
+    g.fillRect(rnd(0, W), rnd(0, H), 2.6, 2.6);
+  }
+  g.strokeStyle = 'rgba(150,132,104,.55)'; g.lineWidth = 14; g.strokeRect(30, 30, W - 60, H - 60);
+  g.strokeStyle = 'rgba(120,104,80,.35)'; g.lineWidth = 3; g.strokeRect(52, 52, W - 104, H - 104);
+  g.strokeStyle = 'rgba(150,134,108,.30)'; g.lineWidth = 2;
+  for (let x = 90; x < W - 60; x += 62) { g.beginPath(); g.moveTo(x, 60); g.lineTo(x, H - 60); g.stroke(); }
+  for (let y = 90; y < H - 60; y += 62) { g.beginPath(); g.moveTo(60, y); g.lineTo(W - 60, y); g.stroke(); }
+  return tex(c, 1, 1);
+}
+
+/* 시어 커튼 */
+function linenTexture() {
+  const S = 256, { c, g } = cv(S, S);
+  g.fillStyle = '#f0eade'; g.fillRect(0, 0, S, S);
+  for (let x = 0; x < S; x += 4) {
+    g.fillStyle = `rgba(255,255,255,${rnd(0.10, 0.26)})`; g.fillRect(x, 0, 1.6, S);
+    g.fillStyle = `rgba(150,140,120,${rnd(0.02, 0.06)})`; g.fillRect(x + 2, 0, 1, S);
+  }
+  return tex(c, 2, 2);
+}
+
+/* TV 화면 */
+function screenTexture() {
+  const W = 1024, H = 576, { c, g } = cv(W, H);
+  const grd = g.createLinearGradient(0, 0, W, H);
+  grd.addColorStop(0, '#0d131c'); grd.addColorStop(0.55, '#152130'); grd.addColorStop(1, '#0a0f16');
+  g.fillStyle = grd; g.fillRect(0, 0, W, H);
+  // 은은한 실내 반사
+  const r1 = g.createRadialGradient(W * 0.28, H * 0.34, 0, W * 0.28, H * 0.34, W * 0.5);
+  r1.addColorStop(0, 'rgba(190,205,225,.16)'); r1.addColorStop(1, 'rgba(190,205,225,0)');
+  g.fillStyle = r1; g.fillRect(0, 0, W, H);
+  g.strokeStyle = 'rgba(201,164,104,.55)'; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(64, H - 96); g.lineTo(148, H - 96); g.stroke();
+  g.fillStyle = 'rgba(240,232,216,.92)';
+  g.font = '600 26px -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  g.fillText('MAISON PLUS', 64, H - 60);
+  g.fillStyle = 'rgba(220,212,196,.55)';
+  g.font = '400 19px -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  g.fillText('30평대 거실 3D 시안', 64, H - 32);
+  return tex(c, 1, 1);
+}
+
+/* 액자 아트 (2종) */
+function artTexture(kind) {
+  const W = 512, H = 640, { c, g } = cv(W, H);
+  if (kind === 'warm') {
+    g.fillStyle = '#efe7da'; g.fillRect(0, 0, W, H);
+    const cols = ['#d9b79a', '#c98f6d', '#8d6a52', '#e6d3bd', '#b8836a'];
+    for (let i = 0; i < 16; i++) {
+      g.fillStyle = cols[i % cols.length];
+      g.globalAlpha = rnd(0.25, 0.7);
+      g.beginPath();
+      const x = rnd(-40, W), y = rnd(-40, H);
+      g.ellipse(x, y, rnd(60, 210), rnd(40, 150), rnd(-0.6, 0.6), 0, Math.PI * 2);
+      g.fill();
+    }
+    g.globalAlpha = 1;
+    g.strokeStyle = 'rgba(90,70,55,.5)'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(80, 470); g.bezierCurveTo(200, 400, 300, 520, 440, 430); g.stroke();
+  } else {
+    g.fillStyle = '#e9e4d8'; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 22; i++) {
+      g.strokeStyle = `rgba(${rnd(28, 60)},${rnd(42, 72)},${rnd(60, 96)},${rnd(0.20, 0.66)})`;
+      g.lineWidth = rnd(2, 16);
+      g.beginPath();
+      let x = rnd(20, W - 20), y = rnd(60, H - 60);
+      g.moveTo(x, y);
+      for (let s = 0; s < 4; s++) { x += rnd(-90, 100); y += rnd(-120, 120); g.lineTo(x, y); }
+      g.stroke();
+    }
+    g.fillStyle = 'rgba(160,130,86,.55)';
+    g.beginPath(); g.arc(W * 0.68, H * 0.33, 46, 0, Math.PI * 2); g.fill();
+  }
+  return tex(c, 1, 1);
+}
+
+/* 도시 스카이라인 (낮 / 해질녘) */
+function cityTexture(dusk) {
+  const W = 2048, H = 512, { c, g } = cv(W, H);
+  let x = -40;
+  while (x < W) {
+    const w = rnd(70, 170), h = rnd(110, 430), y = H - h;
+    const base = dusk
+      ? `hsl(${rnd(214, 232)}, ${rnd(10, 20)}%, ${rnd(9, 16)}%)`
+      : `hsl(${rnd(198, 214)}, ${rnd(5, 12)}%, ${rnd(58, 74)}%)`;
+    g.fillStyle = base;
+    g.fillRect(x, y, w, h);
+    // 옥상
+    g.fillStyle = dusk ? 'rgba(0,0,0,.35)' : 'rgba(255,255,255,.10)';
+    g.fillRect(x, y, w, 5);
+    // 창문
+    const cols = Math.max(2, Math.floor(w / 26)), rows = Math.max(3, Math.floor(h / 26));
+    for (let ci = 0; ci < cols; ci++) for (let ri = 0; ri < rows; ri++) {
+      if (Math.random() < (dusk ? 0.34 : 0.12)) {
+        g.fillStyle = dusk ? `rgba(255,${rnd(190, 226) | 0},${rnd(120, 170) | 0},.92)` : 'rgba(90,110,128,.30)';
+        g.fillRect(x + 8 + ci * (w - 16) / cols, y + 14 + ri * (h - 22) / rows, 7, 9);
+      }
+    }
+    x += w + rnd(6, 22);
+  }
+  // 지평선 안개
+  const hz = g.createLinearGradient(0, H - 110, 0, H);
+  hz.addColorStop(0, dusk ? 'rgba(90,70,70,0)' : 'rgba(225,235,240,0)');
+  hz.addColorStop(1, dusk ? 'rgba(70,52,52,.85)' : 'rgba(226,236,241,.9)');
+  g.fillStyle = hz; g.fillRect(0, H - 110, W, 110);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = MAXA;
+  return t;
+}
+
+/* 근경 아파트 외벽 + 창문 발광 마스크 */
+function facadeTextures() {
+  const S = 512, { c, g } = cv(S, S);
+  const { c: c2, g: g2 } = cv(S, S);
+  g.fillStyle = '#9aa1a7'; g.fillRect(0, 0, S, S);
+  g2.fillStyle = '#000'; g2.fillRect(0, 0, S, S);
+  const rows = 11, cols = 6;
+  for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) {
+    const x = 20 + k * 82, y = 16 + r * 45, w = 52, h = 26;
+    g.fillStyle = '#3f4a55'; g.fillRect(x, y, w, h);
+    g.fillStyle = 'rgba(255,255,255,.14)'; g.fillRect(x, y, w, 3);
+    if (Math.random() < 0.45) { g2.fillStyle = `rgba(255,${(rnd(190, 225)) | 0},${(rnd(130, 175)) | 0},1)`; g2.fillRect(x, y, w, h); }
+  }
+  for (let r = 0; r <= rows; r++) { g.fillStyle = 'rgba(120,127,133,.55)'; g.fillRect(0, 12 + r * 45 + 30, S, 3); }
+  return { map: tex(c, 1, 1), glow: tex(c2, 1, 1) };
+}
+
+/* 부드러운 접지 그림자 */
+function contactTexture() {
+  const S = 256, { c, g } = cv(S, S);
+  const rad = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+  rad.addColorStop(0, 'rgba(0,0,0,.42)');
+  rad.addColorStop(0.55, 'rgba(0,0,0,.20)');
+  rad.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = rad; g.fillRect(0, 0, S, S);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+/* ============================================================
+   2. 재질
+   ============================================================ */
+const T = {
+  wood: woodTexture(),
+  tile: tileTexture(),
+  stone: stoneTexture(),
+  walnut: walnutTexture(),
+  fabric: fabricTexture(),
+  rug: rugTexture(),
+  linen: linenTexture(),
+  screen: screenTexture(),
+  artWarm: artTexture('warm'),
+  artInk: artTexture('ink'),
+  cityDay: cityTexture(false),
+  cityDusk: cityTexture(true),
+  contact: contactTexture()
+};
+const FAC = facadeTextures();
+
+const mat = {
+  wall: new THREE.MeshStandardMaterial({ color: 0xf0eae1, roughness: 0.96, metalness: 0 }),
+  ceil: new THREE.MeshStandardMaterial({ color: 0xf8f5f0, roughness: 0.98, metalness: 0 }),
+  trim: new THREE.MeshStandardMaterial({ color: 0xf6f2ea, roughness: 0.55, metalness: 0.02 }),
+  wood: new THREE.MeshStandardMaterial({ map: T.wood, roughness: 0.42, metalness: 0.02 }),
+  tile: new THREE.MeshStandardMaterial({ map: T.tile, roughness: 0.16, metalness: 0.03 }),
+  stone: new THREE.MeshStandardMaterial({ map: T.stone, roughness: 0.62, metalness: 0.02 }),
+  slat: new THREE.MeshStandardMaterial({ map: T.walnut, roughness: 0.44, metalness: 0.04, color: 0xb59a86 }),
+  walnut: new THREE.MeshStandardMaterial({ map: T.walnut, roughness: 0.46, metalness: 0.03 }),
+  fabric: new THREE.MeshStandardMaterial({ map: T.fabric, roughness: 0.94, metalness: 0 }),
+  fabricDeep: new THREE.MeshStandardMaterial({ map: T.fabric, color: 0x9a9184, roughness: 0.94 }),
+  rug: new THREE.MeshStandardMaterial({ map: T.rug, roughness: 0.96, metalness: 0 }),
+  linen: new THREE.MeshStandardMaterial({ map: T.linen, roughness: 0.92, transparent: true, opacity: 0.62, side: THREE.DoubleSide, depthWrite: false }),
+  metal: new THREE.MeshStandardMaterial({ color: 0x51565c, roughness: 0.32, metalness: 0.9 }),
+  darkMetal: new THREE.MeshStandardMaterial({ color: 0x2a2d32, roughness: 0.4, metalness: 0.75 }),
+  black: new THREE.MeshStandardMaterial({ color: 0x14161a, roughness: 0.45, metalness: 0.35 }),
+  glass: new THREE.MeshPhysicalMaterial({ color: 0xd8eaf4, roughness: 0.05, metalness: 0, transparent: true, opacity: 0.14, side: THREE.DoubleSide, depthWrite: false }),
+  screen: new THREE.MeshStandardMaterial({ map: T.screen, emissiveMap: T.screen, emissive: 0xffffff, emissiveIntensity: 0.55, roughness: 0.12, metalness: 0.25 }),
+  ceramic: new THREE.MeshStandardMaterial({ color: 0xece6db, roughness: 0.35, metalness: 0.02 }),
+  terracotta: new THREE.MeshStandardMaterial({ color: 0xb5714f, roughness: 0.72 }),
+  navyCushion: new THREE.MeshStandardMaterial({ map: T.fabric, color: 0x2f4260, roughness: 0.95 }),
+  creamCushion: new THREE.MeshStandardMaterial({ map: T.fabric, color: 0xe7dcc7, roughness: 0.95 }),
+  terracottaCushion: new THREE.MeshStandardMaterial({ map: T.fabric, color: 0xc07d5d, roughness: 0.95 }),
+  leaf: new THREE.MeshStandardMaterial({ color: 0x3f6b46, roughness: 0.82, metalness: 0 }),
+  leaf2: new THREE.MeshStandardMaterial({ color: 0x4f7d4f, roughness: 0.86, metalness: 0 }),
+  soil: new THREE.MeshStandardMaterial({ color: 0x3b2f24, roughness: 1 }),
+  glowWarm: new THREE.MeshStandardMaterial({ color: 0xffd9a8, emissive: 0xffb264, emissiveIntensity: 0.2, roughness: 0.5 }),
+  glowStrip: new THREE.MeshStandardMaterial({ color: 0xffe9cf, emissive: 0xffcf9a, emissiveIntensity: 0.2, roughness: 0.6 }),
+  downlight: new THREE.MeshStandardMaterial({ color: 0xfff3e0, emissive: 0xfff0d8, emissiveIntensity: 0.2, roughness: 0.5 }),
+  mirror: new THREE.MeshStandardMaterial({ color: 0xc8d2d8, roughness: 0.08, metalness: 0.95 }),
+  gold: new THREE.MeshStandardMaterial({ color: 0xc9a468, roughness: 0.34, metalness: 0.85 })
+};
+
+/* 환경맵(금속 반사용) */
+try {
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
+  mat.metal.envMap = envRT.texture; mat.metal.envMapIntensity = 0.9;
+  mat.darkMetal.envMap = envRT.texture; mat.darkMetal.envMapIntensity = 0.7;
+  mat.mirror.envMap = envRT.texture; mat.mirror.envMapIntensity = 1.0;
+  mat.gold.envMap = envRT.texture; mat.gold.envMapIntensity = 0.8;
+  mat.tile.envMap = envRT.texture; mat.tile.envMapIntensity = 0.32;
+  mat.screen.envMap = envRT.texture; mat.screen.envMapIntensity = 0.5;
+  mat.black.envMap = envRT.texture; mat.black.envMapIntensity = 0.4;
+} catch (e) { /* 환경맵 없이도 동작 */ }
+
+/* ============================================================
+   3. 지오메트리 헬퍼
+   ============================================================ */
+function add(parent, geo, material, pos = [0, 0, 0], rot = [0, 0, 0], cast = true, recv = true) {
+  const m = new THREE.Mesh(geo, material);
+  m.position.set(pos[0], pos[1], pos[2]);
+  m.rotation.set(rot[0], rot[1], rot[2]);
+  m.castShadow = cast;
+  m.receiveShadow = recv;
+  parent.add(m);
+  return m;
+}
+const B = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+const RB = (w, h, d, r = 0.04) => new RoundedBoxGeometry(w, h, d, 3, r);
+const CY = (rt, rb, h, s = 24) => new THREE.CylinderGeometry(rt, rb, h, s);
+
+const room = new THREE.Group();
+scene.add(room);
+
+/* 접지 그림자 */
+function contact(x, z, w, d, op = 0.55) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({
+    map: T.contact, transparent: true, opacity: op, depthWrite: false, color: 0x000000
+  }));
+  m.rotation.x = -Math.PI / 2;
+  m.position.set(x, 0.012, z);
+  m.renderOrder = 1;
+  room.add(m);
+  return m;
+}
+
+/* ============================================================
+   4. 방 구조 (벽·천장·창)
+   ============================================================ */
+let floorMesh, ledStrips = [], curtainGroup;
+
+function buildShell() {
+  // 바닥
+  floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(R.w, R.d), mat.wood);
+  floorMesh.rotation.x = -Math.PI / 2;
+  floorMesh.receiveShadow = true;
+  room.add(floorMesh);
+
+  // 천장 (우물천장 안쪽 상판)
+  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(R.w, R.d), mat.ceil);
+  ceil.rotation.x = Math.PI / 2;
+  ceil.position.y = R.h;
+  room.add(ceil);
+
+  // 천장 테두리(소피트) — 안쪽이 0.20m 파인 우물천장
+  const sw = 0.85;
+  add(room, B(R.w, R.h - SOFFIT, sw), mat.ceil, [0, (R.h + SOFFIT) / 2, -(R.d / 2 - sw / 2)]);
+  add(room, B(R.w, R.h - SOFFIT, sw), mat.ceil, [0, (R.h + SOFFIT) / 2, (R.d / 2 - sw / 2)]);
+  add(room, B(sw, R.h - SOFFIT, RECESS.z * 2), mat.ceil, [-(R.w / 2 - sw / 2), (R.h + SOFFIT) / 2, 0]);
+  add(room, B(sw, R.h - SOFFIT, RECESS.z * 2), mat.ceil, [(R.w / 2 - sw / 2), (R.h + SOFFIT) / 2, 0]);
+
+  // 간접조명 LED 스트립 (우물천장 안쪽 모서리)
+  const stripY = SOFFIT + 0.045;
+  ledStrips.push(add(room, B(RECESS.x * 2 - 0.06, 0.022, 0.022), mat.glowStrip, [0, stripY, -RECESS.z + 0.012], [0, 0, 0], false, false));
+  ledStrips.push(add(room, B(RECESS.x * 2 - 0.06, 0.022, 0.022), mat.glowStrip, [0, stripY, RECESS.z - 0.012], [0, 0, 0], false, false));
+  ledStrips.push(add(room, B(0.022, 0.022, RECESS.z * 2 - 0.06), mat.glowStrip, [-RECESS.x + 0.012, stripY, 0], [0, 0, 0], false, false));
+  ledStrips.push(add(room, B(0.022, 0.022, RECESS.z * 2 - 0.06), mat.glowStrip, [RECESS.x - 0.012, stripY, 0], [0, 0, 0], false, false));
+
+  // 벽 (두께 0.14, 안쪽 면이 ±3.1 / ±2.7)
+  const t = 0.14;
+  // 동쪽 벽 (TV 아트월)
+  add(room, B(t, R.h, R.d + t * 2), mat.wall, [R.w / 2 + t / 2, R.h / 2, 0]);
+  // 서쪽 벽
+  add(room, B(t, R.h, R.d + t * 2), mat.wall, [-R.w / 2 - t / 2, R.h / 2, 0]);
+
+  // 북쪽(창문) 벽 — 큰 개구부: x -2.55~1.55, y 0.05~2.42
+  const opL = -2.55, opR = 1.55, opT = 2.42;
+  const zN = -R.d / 2 - t / 2;
+  add(room, B(opL - (-R.w / 2), R.h, t), mat.wall, [(-R.w / 2 + opL) / 2, R.h / 2, zN]);      // 왼쪽
+  add(room, B(R.w / 2 - opR, R.h, t), mat.wall, [(opR + R.w / 2) / 2, R.h / 2, zN]);          // 오른쪽
+  add(room, B(opR - opL, R.h - opT, t), mat.wall, [(opL + opR) / 2, (opT + R.h) / 2, zN]);    // 위
+
+  // 남쪽 벽 — 문 개구부 x 1.35~2.35, y 0~2.10
+  const dL = 1.35, dR = 2.35, dT = 2.10;
+  const zS = R.d / 2 + t / 2;
+  add(room, B((dL - (-R.w / 2)), R.h, t), mat.wall, [(-R.w / 2 + dL) / 2, R.h / 2, zS]);
+  add(room, B(R.w / 2 - dR, R.h, t), mat.wall, [(dR + R.w / 2) / 2, R.h / 2, zS]);
+  add(room, B(dR - dL, R.h - dT, t), mat.wall, [(dL + dR) / 2, (dT + R.h) / 2, zS]);
+
+  // 걸레받이(굽도리)
+  const bb = (w, d, x, z) => add(room, B(w, 0.085, d), mat.trim, [x, 0.0425, z], [0, 0, 0], false, true);
+  bb(0.022, R.d, -R.w / 2 + 0.011, 0);
+  bb(0.022, R.d, R.w / 2 - 0.011, 0);
+  bb(R.w, 0.022, 0, R.d / 2 - 0.011);
+  bb(opL + R.w / 2, 0.022, (-R.w / 2 + opL) / 2, -R.d / 2 + 0.011);
+  bb(R.w / 2 - opR, 0.022, (opR + R.w / 2) / 2, -R.d / 2 + 0.011);
+
+  buildWindow(opL, opR, opT);
+  buildBalcony();
+  buildHallway(dL, dR, dT);
+  buildOutside();
+}
+
+/* 창문 + 발코니 미닫이 유리문 */
+function buildWindow(x0, x1, top) {
+  const z = -R.d / 2 - 0.02;
+  const w = x1 - x0, cx = (x0 + x1) / 2, ft = 0.055;
+
+  // 창틀
+  add(room, B(w, 0.07, 0.11), mat.darkMetal, [cx, 0.05, z]);
+  add(room, B(w, 0.06, 0.10), mat.darkMetal, [cx, top - 0.02, z]);
+  add(room, B(ft, top, 0.10), mat.darkMetal, [x0 + ft / 2, (top) / 2, z]);
+  add(room, B(ft, top, 0.10), mat.darkMetal, [x1 - ft / 2, (top) / 2, z]);
+  // 중간 기둥(4연동)
+  const xs = [-1.48, -0.41, 0.66];
+  xs.forEach(mx => add(room, B(0.05, top - 0.02, 0.09), mat.darkMetal, [mx, top / 2, z]));
+  // 유리
+  const panes = [[x0 + ft, -1.48 - 0.025], [-1.48 + 0.025, -0.41 - 0.025], [-0.41 + 0.025, 0.66 - 0.025], [0.66 + 0.025, x1 - ft]];
+  panes.forEach(([a, b]) => {
+    add(room, new THREE.PlaneGeometry(b - a, top - 0.16), mat.glass,
+      [(a + b) / 2, (top - 0.16) / 2 + 0.08, z], [0, 0, 0], false, false);
+  });
+  // 손잡이
+  add(room, B(0.03, 0.30, 0.035), mat.metal, [-0.44, 1.10, z + 0.06]);
+  add(room, B(0.03, 0.30, 0.035), mat.metal, [0.63, 1.10, z + 0.06]);
+  // 창대(실내 쪽)
+  add(room, B(w, 0.045, 0.16), mat.trim, [cx, 0.028, -R.d / 2 + 0.08]);
+
+  // 커튼 (양옆 시어)
+  curtainGroup = new THREE.Group();
+  const rail = add(curtainGroup, B(w + 0.5, 0.035, 0.05), mat.darkMetal, [cx, SOFFIT - 0.03, -R.d / 2 + 0.16]);
+  rail.castShadow = false;
+  [[-1, x0 + 0.30], [1, x1 - 0.30]].forEach(([dir, px]) => {
+    const g = new THREE.PlaneGeometry(0.62, SOFFIT - 0.18, 14, 6);
+    const pos = g.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const u = pos.getX(i) / 0.62 + 0.5;
+      pos.setZ(i, Math.sin(u * Math.PI * 5) * 0.045);
+    }
+    g.computeVertexNormals();
+    const m = new THREE.Mesh(g, mat.linen);
+    m.position.set(px, (SOFFIT - 0.18) / 2 + 0.02, -R.d / 2 + 0.17);
+    m.rotation.y = 0.06 * dir;
+    m.castShadow = false; m.receiveShadow = false;
+    curtainGroup.add(m);
+  });
+  room.add(curtainGroup);
+}
+
+/* 발코니 (실외 바닥·난간·화분) */
+function buildBalcony() {
+  const g = new THREE.Group();
+  const bz0 = -R.d / 2 - 0.04, bz1 = -R.d / 2 - 1.75;
+  const bw = R.w - 0.2;
+  // 바닥
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(bw, Math.abs(bz1 - bz0)), mat.tile);
+  fl.rotation.x = -Math.PI / 2;
+  fl.position.set(0, -0.02, (bz0 + bz1) / 2);
+  fl.receiveShadow = true;
+  g.add(fl);
+  // 측벽
+  add(g, B(0.12, R.h, Math.abs(bz1 - bz0)), mat.wall, [-bw / 2, R.h / 2, (bz0 + bz1) / 2], [0, 0, 0], true, true);
+  add(g, B(0.12, R.h, Math.abs(bz1 - bz0)), mat.wall, [bw / 2, R.h / 2, (bz0 + bz1) / 2], [0, 0, 0], true, true);
+  // 난간 유리 + 손잡이
+  const rh = 1.05;
+  for (let i = 0; i < 4; i++) {
+    const pw = bw / 4 - 0.06, px = -bw / 2 + (i + 0.5) * (bw / 4);
+    add(g, new THREE.PlaneGeometry(pw, rh - 0.12), mat.glass, [px, rh / 2, bz1 + 0.02], [0, 0, 0], false, false);
+    add(g, B(0.04, rh - 0.1, 0.04), mat.metal, [px - pw / 2 - 0.03, (rh - 0.1) / 2, bz1 + 0.02]);
+  }
+  add(g, B(bw, 0.05, 0.09), mat.metal, [0, rh, bz1 + 0.02]);
+  add(g, B(bw, 0.12, 0.06), mat.metal, [0, 0.06, bz1 + 0.02]);
+  // 화분 2개
+  [[-2.0, 0.30], [1.75, 0.26]].forEach(([px, s]) => {
+    add(g, CY(s * 0.8, s, 0.36, 20), mat.terracotta, [px, 0.18, bz1 + 0.42]);
+    const bush = new THREE.Mesh(new THREE.IcosahedronGeometry(s * 0.95, 1), mat.leaf2);
+    bush.position.set(px, 0.58, bz1 + 0.42);
+    bush.scale.set(1, 0.85, 1);
+    bush.castShadow = true;
+    g.add(bush);
+  });
+  room.add(g);
+}
+
+/* 복도 (남쪽 문 너머) */
+function buildHallway(x0, x1, top) {
+  const g = new THREE.Group();
+  const cz = R.d / 2 + 0.07, depth = 1.7, w = x1 - x0;
+  const cx = (x0 + x1) / 2;
+  // 바닥·천장·벽
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(w, depth), mat.wood);
+  fl.rotation.x = -Math.PI / 2; fl.position.set(cx, 0.001, cz + depth / 2); fl.receiveShadow = true;
+  g.add(fl);
+  add(g, B(w, 0.1, depth), mat.ceil, [cx, top - 0.05, cz + depth / 2]);
+  add(g, B(0.1, top, depth), mat.wall, [x0 + 0.05, top / 2, cz + depth / 2]);
+  add(g, B(0.1, top, depth), mat.wall, [x1 - 0.05, top / 2, cz + depth / 2]);
+  add(g, B(w, top, 0.12), mat.wall, [cx, top / 2, cz + depth]);
+  // 문틀
+  add(g, B(0.06, top, 0.18), mat.walnut, [x0 + 0.03, top / 2, cz]);
+  add(g, B(0.06, top, 0.18), mat.walnut, [x1 - 0.03, top / 2, cz]);
+  add(g, B(w, 0.06, 0.18), mat.walnut, [cx, top, cz]);
+  // 복도 벽걸이 조명
+  add(g, B(0.16, 0.24, 0.05), mat.gold, [cx, 1.85, cz + depth - 0.1]);
+  const hLight = new THREE.PointLight(0xffc98a, 3, 3.4, 2);
+  hLight.position.set(cx, 1.85, cz + depth - 0.35);
+  g.add(hLight);
+  hallwayLight = hLight;
+  room.add(g);
+}
+let hallwayLight;
+
+/* 바깥 풍경 */
+function buildOutside() {
+  // 하늘 (그라데이션 돔)
+  const skyGeo = new THREE.SphereGeometry(220, 32, 16);
+  skyMat = new THREE.ShaderMaterial({
+    uniforms: {
+      top: { value: new THREE.Color('#4f93cc') },
+      bot: { value: new THREE.Color('#dfeaf0') }
+    },
+    vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: [
+      'uniform vec3 top; uniform vec3 bot; varying vec3 vP;',
+      'void main(){',
+      '  float h = normalize(vP).y;',
+      '  float t = pow(clamp(h, 0.0, 1.0), 0.55);',
+      '  gl_FragColor = vec4(mix(bot, top, t), 1.0);',
+      '  #include <tonemapping_fragment>',
+      '  #include <colorspace_fragment>',
+      '}'
+    ].join('\n'),
+    side: THREE.BackSide, depthWrite: false, fog: false
+  });
+  const sky = new THREE.Mesh(skyGeo, skyMat);
+  scene.add(sky);
+
+  // 지면
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400),
+    new THREE.MeshStandardMaterial({ color: 0x7d8a72, roughness: 1 }));
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = -6.5;
+  scene.add(ground);
+
+  // 근경 아파트 (발코니 너머)
+  const near = [
+    [-17, -30, 9, 15, 9],
+    [2.5, -36, 10, 19, 10],
+    [17, -27, 8, 12, 8]
+  ];
+  near.forEach(([x, z, w, h, d]) => {
+    const bm = new THREE.MeshStandardMaterial({ map: FAC.map, emissiveMap: FAC.glow, emissive: 0xffc98a, emissiveIntensity: 0 });
+    const b = new THREE.Mesh(B(w, h, d), bm);
+    b.position.set(x, h / 2 - 6.5, z);
+    b.castShadow = false; b.receiveShadow = false;
+    scene.add(b);
+    nearBuildings.push(bm);
+  });
+
+  // 원경 스카이라인
+  const cityMat = new THREE.MeshBasicMaterial({ map: T.cityDay, transparent: true, depthWrite: false, fog: true });
+  const city = new THREE.Mesh(new THREE.PlaneGeometry(240, 40), cityMat);
+  city.position.set(0, 10, -78);
+  scene.add(city);
+  cityMesh = city;
+
+  // 먼 수림 띠
+  const hedge = new THREE.Mesh(new THREE.PlaneGeometry(200, 8),
+    new THREE.MeshBasicMaterial({ color: 0x6b7d63, transparent: true, opacity: 0.8, depthWrite: false }));
+  hedge.position.set(0, -4.0, -55);
+  scene.add(hedge);
+}
+let skyMat, cityMesh;
+const nearBuildings = [];
+
+/* ============================================================
+   5. 가구 · 마감
+   ============================================================ */
+function buildFloorFinish() {
+  // 러그
+  const rug = new THREE.Mesh(new THREE.PlaneGeometry(3.5, 2.85), mat.rug);
+  rug.rotation.x = -Math.PI / 2;
+  rug.position.set(0.5, 0.008, 0.32);
+  rug.receiveShadow = true;
+  room.add(rug);
+  contact(0.5, 0.32, 3.9, 3.2, 0.22);
+}
+
+function buildSofa() {
+  const g = new THREE.Group();
+  const fab = mat.fabric;
+  const x0 = -1.30, x1 = -0.35, z0 = -0.85, z1 = 1.55;
+  const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+  // 다리
+  [[x0 + 0.08, z0 + 0.12], [x0 + 0.08, z1 - 0.12], [x1 - 0.08, z0 + 0.12], [x1 - 0.08, z1 - 0.12]].forEach(([lx, lz]) => {
+    add(g, CY(0.022, 0.026, 0.12, 12), mat.walnut, [lx, 0.06, lz]);
+  });
+  // 하부
+  add(g, RB(0.95, 0.26, 2.34, 0.05), fab, [cx, 0.19, cz]);
+  // 좌방석 3
+  [-0.35, 0.35, 1.05].forEach(z => add(g, RB(0.86, 0.19, 0.64, 0.06), fab, [-0.78, 0.40, z]));
+  // 등받이 틀
+  add(g, RB(0.18, 0.62, 2.34, 0.05), fab, [-1.21, 0.60, cz]);
+  // 등방석 3
+  [-0.35, 0.35, 1.05].forEach(z => {
+    const c = add(g, RB(0.19, 0.44, 0.62, 0.07), fab, [-1.04, 0.72, z]);
+    c.rotation.z = 0.10;
+  });
+  // 팔걸이
+  add(g, RB(0.95, 0.30, 0.16, 0.06), fab, [cx, 0.45, z0 + 0.08]);
+  add(g, RB(0.95, 0.30, 0.16, 0.06), fab, [cx, 0.45, z1 - 0.08]);
+  // 쿠션
+  const pil = (m, z, ry, rz) => {
+    const p = add(g, RB(0.15, 0.46, 0.46, 0.07), m, [-0.93, 0.70, z]);
+    p.rotation.set(0, ry * 0.3, rz);
+  };
+  pil(mat.terracottaCushion, -0.62, 0.32, 0.16);
+  pil(mat.creamCushion, 0.30, -0.16, -0.12);
+  pil(mat.navyCushion, 1.02, 0.22, 0.14);
+  room.add(g);
+  contact(cx, cz, 1.5, 2.9, 0.5);
+}
+
+function buildTableAndLamp() {
+  const tx = 0.85, tz = 0.32;
+  // 원형 거실 테이블
+  add(room, CY(0.52, 0.52, 0.05, 48), mat.wood, [tx, 0.355, tz]);
+  add(room, CY(0.15, 0.19, 0.30, 28), mat.walnut, [tx, 0.18, tz]);
+  add(room, CY(0.30, 0.30, 0.025, 40), mat.walnut, [tx, 0.013, tz]);
+  contact(tx, tz, 1.25, 1.25, 0.4);
+
+  // 테이블 위 소품
+  add(room, B(0.26, 0.035, 0.19), mat.creamCushion, [tx - 0.14, 0.398, tz - 0.10], [0, 0.25, 0]);
+  add(room, B(0.24, 0.03, 0.17), mat.navyCushion, [tx - 0.14, 0.43, tz - 0.09], [0, 0.12, 0]);
+  add(room, CY(0.115, 0.075, 0.075, 26), mat.ceramic, [tx + 0.18, 0.418, tz + 0.12]);
+  // 가지 화병
+  add(room, CY(0.045, 0.062, 0.20, 22), mat.ceramic, [tx + 0.10, 0.48, tz - 0.26]);
+  for (let i = 0; i < 3; i++) {
+    const st = add(room, CY(0.006, 0.004, 0.34, 6), mat.walnut, [tx + 0.10 + rnd(-0.03, 0.03), 0.70, tz - 0.26 + rnd(-0.03, 0.03)]);
+    st.rotation.z = rnd(-0.22, 0.22); st.rotation.x = rnd(-0.18, 0.18);
+  }
+
+  // 스탠드 조명 (소파 옆)
+  const lx = -1.16, lz = 1.92;
+  add(room, CY(0.15, 0.15, 0.025, 32), mat.darkMetal, [lx, 0.013, lz]);
+  add(room, CY(0.013, 0.013, 1.40, 12), mat.darkMetal, [lx, 0.71, lz]);
+  const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.23, 0.28, 28, 1, true), mat.glowWarm);
+  shade.position.set(lx, 1.52, lz);
+  shade.material.side = THREE.DoubleSide;
+  room.add(shade);
+  lampBulb = new THREE.PointLight(0xffb673, 0, 3.4, 2);
+  lampBulb.position.set(lx, 1.50, lz);
+  room.add(lampBulb);
+  lampShadeMat = mat.glowWarm;
+  contact(lx, lz, 0.55, 0.55, 0.35);
+}
+let lampBulb, lampShadeMat;
+
+function buildPlants() {
+  const tree = (x, z, s, m1, m2) => {
+    const g = new THREE.Group();
+    add(g, CY(0.19 * s, 0.24 * s, 0.42 * s, 22), mat.terracotta, [x, 0.21 * s, z]);
+    add(g, CY(0.215 * s, 0.215 * s, 0.02, 22), mat.soil, [x, 0.42 * s, z]);
+    add(g, CY(0.022 * s, 0.03 * s, 0.75 * s, 10), mat.walnut, [x, 0.75 * s, z]);
+    for (let i = 0; i < 7; i++) {
+      const a = (i / 7) * Math.PI * 2 + rnd(-0.3, 0.3);
+      const rr = rnd(0.12, 0.30) * s;
+      const blob = new THREE.Mesh(new THREE.IcosahedronGeometry(rnd(0.17, 0.26) * s, 1), i % 2 ? m1 : m2);
+      blob.position.set(x + Math.cos(a) * rr, (1.02 + rnd(-0.08, 0.30)) * s, z + Math.sin(a) * rr);
+      blob.scale.set(1.15, 0.78, 1.15);
+      blob.castShadow = true;
+      g.add(blob);
+    }
+    room.add(g);
+    contact(x, z, 0.9 * s, 0.9 * s, 0.38);
+  };
+  tree(2.42, -2.15, 1.0, mat.leaf, mat.leaf2);
+  tree(2.52, 2.18, 1.05, mat.leaf2, mat.leaf);
+  tree(-2.60, -2.18, 0.82, mat.leaf, mat.leaf2);
+}
+
+/* TV 아트월 (베이지 스톤 / 월넛 텐바보드) */
+let artStone, artSlat, tvScreenMat;
+function buildArtWall() {
+  const zw = 4.5, zc = 0.40, H = R.h;
+  const xFace = R.w / 2;               // 3.1
+  artStone = new THREE.Group();
+  const slab = new THREE.Mesh(new THREE.PlaneGeometry(zw, H), mat.stone);
+  slab.rotation.y = -Math.PI / 2;
+  slab.position.set(xFace - 0.001, H / 2, zc);
+  slab.receiveShadow = true;
+  artStone.add(slab);
+  // 상단 마감 금속선
+  add(artStone, B(0.03, 0.025, zw), mat.gold, [xFace - 0.015, H - 0.02, zc], [0, 0, 0], false, false);
+  room.add(artStone);
+
+  // 월넛 텐바보드 (슬랫 95개 인스턴싱)
+  artSlat = new THREE.Group();
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(zw, H), mat.black);
+  back.rotation.y = -Math.PI / 2;
+  back.position.set(xFace - 0.005, H / 2, zc);
+  back.receiveShadow = true;
+  artSlat.add(back);
+  const pitch = 0.047, sw = 0.035, sd = 0.05, count = Math.floor(zw / pitch);
+  const slatGeo = new THREE.BoxGeometry(sd, H - 0.02, sw);
+  const inst = new THREE.InstancedMesh(slatGeo, mat.slat, count);
+  const m4 = new THREE.Matrix4();
+  for (let i = 0; i < count; i++) {
+    const z = zc - zw / 2 + pitch / 2 + i * pitch;
+    m4.makeTranslation(xFace - 0.03, H / 2, z);
+    inst.setMatrixAt(i, m4);
+  }
+  inst.instanceMatrix.needsUpdate = true;
+  inst.castShadow = true; inst.receiveShadow = true;
+  artSlat.add(inst);
+  artSlat.visible = false;
+  room.add(artSlat);
+
+  // TV
+  const tvW = 1.92, tvH = 1.10, tvY = 1.52, tvZ = zc;
+  add(room, RB(0.04, tvH, tvW, 0.012), mat.black, [xFace - 0.085, tvY, tvZ], [0, 0, 0], true, true);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(tvW - 0.04, tvH - 0.04), mat.screen);
+  scr.rotation.y = -Math.PI / 2;
+  scr.position.set(xFace - 0.107, tvY, tvZ);
+  room.add(scr);
+  tvScreenMat = mat.screen;
+
+  // 플로팅 TV 콘솔
+  add(room, RB(0.44, 0.40, 2.40, 0.02), mat.walnut, [xFace - 0.24, 0.42, zc]);
+  add(room, B(0.36, 0.006, 2.24), mat.black, [xFace - 0.235, 0.62, zc], [0, 0, 0], false, false);
+  // 사운드바
+  add(room, RB(0.10, 0.085, 1.45, 0.03), mat.black, [xFace - 0.26, 0.665, zc]);
+  // 콘솔 위 소품
+  add(room, CY(0.055, 0.075, 0.20, 20), mat.ceramic, [xFace - 0.24, 0.72, zc - 0.95]);
+  add(room, B(0.16, 0.22, 0.02), mat.walnut, [xFace - 0.30, 0.73, zc + 0.95], [0, 0.2, 0]);
+  add(room, B(0.15, 0.10, 0.15), mat.creamCushion, [xFace - 0.26, 0.67, zc + 0.62]);
+  contact(xFace - 0.3, zc, 0.9, 2.7, 0.32);
+}
+
+/* 벽걸이 액자 (테두리 + 그림) */
+function picture(w, h, map, frameMat) {
+  const g = new THREE.Group();
+  const art = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+    new THREE.MeshStandardMaterial({ map, roughness: 0.9, metalness: 0 }));
+  art.position.z = 0.007;
+  g.add(art);
+  const b = 0.038, t = 0.03;
+  add(g, B(w + b * 2, b, t), frameMat, [0, h / 2 + b / 2, 0.004], [0, 0, 0], false, false);
+  add(g, B(w + b * 2, b, t), frameMat, [0, -h / 2 - b / 2, 0.004], [0, 0, 0], false, false);
+  add(g, B(b, h, t), frameMat, [-w / 2 - b / 2, 0, 0.004], [0, 0, 0], false, false);
+  add(g, B(b, h, t), frameMat, [w / 2 + b / 2, 0, 0.004], [0, 0, 0], false, false);
+  return g;
+}
+
+/* 서쪽 벽 콘솔 + 원형 거울 */
+function buildWestWall() {
+  const xw = -R.w / 2;
+  add(room, RB(0.34, 0.62, 1.60, 0.02), mat.walnut, [xw + 0.18, 0.31, 0.35]);
+  add(room, B(0.30, 0.006, 1.48), mat.black, [xw + 0.18, 0.615, 0.35], [0, 0, 0], false, false);
+  // 거울
+  const mir = new THREE.Mesh(new THREE.CircleGeometry(0.48, 48), mat.mirror);
+  mir.rotation.y = Math.PI / 2;
+  mir.position.set(xw + 0.015, 1.78, 0.35);
+  room.add(mir);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.49, 0.012, 8, 48), mat.gold);
+  ring.rotation.y = Math.PI / 2;
+  ring.position.set(xw + 0.016, 1.78, 0.35);
+  room.add(ring);
+  // 소품
+  add(room, CY(0.05, 0.07, 0.24, 20), mat.ceramic, [xw + 0.18, 0.735, 0.05]);
+  add(room, B(0.16, 0.05, 0.22), mat.navyCushion, [xw + 0.18, 0.64, 0.78], [0, 0.2, 0]);
+  // 액자
+  const p = picture(0.62, 0.78, T.artInk, mat.black);
+  p.position.set(xw + 0.001, 1.38, -1.45);
+  p.rotation.y = Math.PI / 2;
+  room.add(p);
+  contact(xw + 0.17, 0.35, 0.75, 1.85, 0.4);
+}
+
+/* 남쪽 벽 액자 */
+function buildSouthArt() {
+  const a = picture(0.78, 0.98, T.artWarm, mat.walnut);
+  a.position.set(-1.75, 1.55, R.d / 2 - 0.001);
+  a.rotation.y = Math.PI;
+  room.add(a);
+
+  const b = picture(0.56, 0.72, T.artInk, mat.black);
+  b.position.set(-0.72, 1.62, R.d / 2 - 0.001);
+  b.rotation.y = Math.PI;
+  room.add(b);
+}
+
+/* 실링팬 */
+let fanBlades;
+function buildFan() {
+  const fx = 0, fz = 0.35;
+  add(room, CY(0.016, 0.016, 0.34, 10), mat.darkMetal, [fx, R.h - 0.17, fz]);
+  add(room, CY(0.075, 0.075, 0.03, 24), mat.darkMetal, [fx, R.h - 0.34, fz]);
+  const hub = new THREE.Group();
+  hub.position.set(fx, R.h - 0.40, fz);
+  add(hub, CY(0.105, 0.095, 0.10, 28), mat.darkMetal, [0, 0, 0]);
+  fanBlades = new THREE.Group();
+  fanBlades.position.set(0, -0.015, 0);
+  for (let i = 0; i < 3; i++) {
+    const a = (i / 3) * Math.PI * 2;
+    const blade = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.014, 0.155), mat.walnut);
+    blade.position.set(Math.cos(a) * 0.40, 0, Math.sin(a) * 0.40);
+    blade.rotation.y = -a;
+    blade.rotation.x = 0.10;
+    blade.castShadow = true;
+    fanBlades.add(blade);
+  }
+  hub.add(fanBlades);
+  // LED 링
+  const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.115, 0.022, 28, 1, true), mat.downlight);
+  ring.position.set(0, -0.07, 0);
+  hub.add(ring);
+  room.add(hub);
+  fanLED = ring.material;
+}
+let fanLED;
+
+/* 우물천장 다운라이트 · AC 디퓨저 */
+function buildCeilingDetail() {
+  // 다운라이트 4개 (우물천장 테두리)
+  [[-2.68, 2.55, -1.15], [2.68, 2.55, -1.15], [-2.68, 2.55, 2.15], [2.68, 2.55, 2.15]].forEach(([x, y, z]) => {
+    const d = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.012, 20), mat.downlight);
+    d.position.set(x, y - 0.006, z);
+    d.castShadow = false;
+    room.add(d);
+    downlights.push(d);
+  });
+  // AC 라인 디퓨저
+  add(room, B(1.6, 0.05, 0.14), mat.trim, [-1.9, SOFFIT - 0.025, -R.d / 2 + 0.5], [0, 0, 0], false, false);
+  add(room, B(1.5, 0.012, 0.03), mat.darkMetal, [-1.9, SOFFIT - 0.052, -R.d / 2 + 0.5], [0, 0, 0], false, false);
+}
+const downlights = [];
+
+/* ============================================================
+   6. 조명
+   ============================================================ */
+const hemi = new THREE.HemisphereLight(0xcfe3f5, 0xb9a68d, 0.6);
+scene.add(hemi);
+const amb = new THREE.AmbientLight(0xffffff, 0.12);
+scene.add(amb);
+
+const sun = new THREE.DirectionalLight(0xfff1d8, 3.2);
+sun.position.set(4.2, 7.2, -9.0);
+sun.target.position.set(0.2, 0.7, 1.2);
+scene.add(sun.target);
+sun.castShadow = true;
+const SHADOW = matchMedia('(pointer: coarse)').matches ? 1024 : 2048;
+sun.shadow.mapSize.set(SHADOW, SHADOW);
+sun.shadow.camera.left = -8; sun.shadow.camera.right = 8;
+sun.shadow.camera.top = 8; sun.shadow.camera.bottom = -8;
+sun.shadow.camera.near = 0.5; sun.shadow.camera.far = 40;
+sun.shadow.bias = -0.0004;
+sun.shadow.normalBias = 0.022;
+sun.shadow.radius = 2.5;
+scene.add(sun);
+
+const fill = new THREE.DirectionalLight(0xdceaf6, 0.55);
+fill.position.set(-1, 3.2, -7);
+fill.target.position.set(0, 1, 0.5);
+scene.add(fill.target);
+scene.add(fill);
+
+// 간접조명 광원 2개
+const coveL = new THREE.PointLight(0xffcf9a, 0, 5.5, 2);
+coveL.position.set(-1.3, 2.64, 0.2); room.add(coveL);
+const coveR = new THREE.PointLight(0xffcf9a, 0, 5.5, 2);
+coveR.position.set(1.3, 2.64, 0.4); room.add(coveR);
+
+// 실링팬 LED 광원
+const fanLight = new THREE.PointLight(0xffe6c4, 0, 4.5, 2);
+fanLight.position.set(0, 2.36, 0.35); room.add(fanLight);
+
+// TV 화면 은은한 빛
+const tvLight = new THREE.PointLight(0x9fc0e0, 0.5, 3.2, 2);
+tvLight.position.set(2.4, 1.5, 0.4); room.add(tvLight);
+
+const MODES = {
+  day: {
+    skyTop: '#4f93cc', skyBot: '#dfeaf0', fog: '#d5e3ea', exposure: 1.0,
+    sunI: 3.4, sunC: '#fff1d8', hemiC: '#cfe3f5', hemiG: '#b9a68d', hemiI: 0.62, ambI: 0.13,
+    fillI: 0.55, coveI: 0, fanI: 0, lampI: 0, hallI: 0.8, tvI: 0.6,
+    led: 0.18, lampGlow: 0.06, fanGlow: 0.12, city: 'day', nearGlow: 0
+  },
+  warm: {
+    skyTop: '#1f2f49', skyBot: '#c08b60', fog: '#4f4450', exposure: 1.12,
+    sunI: 0.35, sunC: '#ffb27a', hemiC: '#4d6183', hemiG: '#2a231c', hemiI: 0.16, ambI: 0.05,
+    fillI: 0.06, coveI: 26, fanI: 10, lampI: 16, hallI: 8, tvI: 1.6,
+    led: 2.8, lampGlow: 2.6, fanGlow: 1.4, city: 'dusk', nearGlow: 1.1
+  },
+  cool: {
+    skyTop: '#a8bbc9', skyBot: '#eef2f4', fog: '#dfe7ea', exposure: 0.94,
+    sunI: 1.7, sunC: '#eef4ff', hemiC: '#dbe7f2', hemiG: '#b8b3aa', hemiI: 0.66, ambI: 0.19,
+    fillI: 0.52, coveI: 8, fanI: 5, lampI: 5, hallI: 2.5, tvI: 0.9,
+    led: 1.5, lampGlow: 1.2, fanGlow: 0.9, city: 'day', nearGlow: 0
+  }
+};
+let lightMode = 'day';
+
+function applyLight(name, animate) {
+  const m = MODES[name] || MODES.day;
+  lightMode = name;
+  if (skyMat) {
+    skyMat.uniforms.top.value.set(m.skyTop);
+    skyMat.uniforms.bot.value.set(m.skyBot);
+  }
+  scene.fog.color.set(m.fog);
+  renderer.toneMappingExposure = m.exposure;
+  sun.intensity = m.sunI;
+  sun.color.set(m.sunC);
+  hemi.color.set(m.hemiC); hemi.groundColor.set(m.hemiG); hemi.intensity = m.hemiI;
+  amb.intensity = m.ambI;
+  fill.intensity = m.fillI;
+  coveL.intensity = m.coveI * 0.5; coveR.intensity = m.coveI * 0.5;
+  fanLight.intensity = m.fanI;
+  if (lampBulb) lampBulb.intensity = m.lampI;
+  if (hallwayLight) hallwayLight.intensity = m.hallI;
+  tvLight.intensity = m.tvI;
+  mat.glowStrip.emissiveIntensity = m.led;
+  mat.glowWarm.emissiveIntensity = m.lampGlow;
+  mat.downlight.emissiveIntensity = m.fanGlow;
+  mat.screen.emissiveIntensity = name === 'warm' ? 0.9 : 0.55;
+  if (cityMesh) cityMesh.material.map = m.city === 'dusk' ? T.cityDusk : T.cityDay;
+  nearBuildings.forEach(b => { b.emissiveIntensity = m.nearGlow; });
+  // 패널 버튼 상태
+  document.querySelectorAll('[data-group="light"] button').forEach(b => b.classList.toggle('on', b.dataset.val === name));
+}
+
+/* ============================================================
+   7. 카메라 · 조작
+   ============================================================ */
+const cam = { pos: new THREE.Vector3(-2.45, 1.62, 2.18), yaw: 0.86, pitch: -0.11 };
+let viewFov = 70;        // 프리셋별 기준 화각(세로)
+let fovNow = 70;         // 현재 화각
+let fovScale = 1;        // 확대/축소 배율(핀치·휠)
+let aspectFov = 1;       // 세로 화면 보정
+let tween = null;    
+const VIEWS = {
+  all: { pos: [-2.45, 1.62, 2.18], tgt: [1.25, 1.10, -1.15], fov: 70 },
+  sofa: { pos: [-0.86, 1.16, 0.30], tgt: [3.2, 1.36, 0.42], fov: 62 },
+  window: { pos: [-0.30, 1.58, -1.15], tgt: [0.05, 1.30, -9.0], fov: 66 },
+  ceiling: { pos: [0.35, 1.55, 1.35], tgt: [0.05, 2.72, 0.30], fov: 64 }
+};
+let currentView = 'all';
+
+function lookFrom(p, t) {
+  const dx = t[0] - p[0], dy = t[1] - p[1], dz = t[2] - p[2];
+  const len = Math.hypot(dx, dy, dz) || 1;
+  return { yaw: Math.atan2(dx, -dz), pitch: Math.asin(clamp(dy / len, -1, 1)) };
+}
+function setView(name, dur = 1.15) {
+  const v = VIEWS[name]; if (!v) return;
+  const lf = lookFrom(v.pos, v.tgt);
+  let dy = lf.yaw - cam.yaw;
+  while (dy > Math.PI) dy -= Math.PI * 2;
+  while (dy < -Math.PI) dy += Math.PI * 2;
+  tween = {
+    t: 0, dur,
+    p0: cam.pos.clone(), p1: new THREE.Vector3(v.pos[0], v.pos[1], v.pos[2]),
+    y0: cam.yaw, y1: cam.yaw + dy,
+    a0: cam.pitch, a1: lf.pitch
+  };
+  viewFov = v.fov;
+  fovScale = 1;
+  currentView = name;
+  document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === name));
+  vel.set(0, 0, 0);
+}
+
+/* 걷기 */
+const walk = { x: cam.pos.x, z: cam.pos.z, speed: 1.85, bob: 0 };
+const vel = new THREE.Vector2(0, 0);
+const keys = {};
+let walking = false;
+
+const BLOCK = [
+  { x1: -1.36, x2: -0.30, z1: -0.91, z2: 1.61 },   // 소파
+  { x1: 0.32, x2: 1.38, z1: -0.20, z2: 0.84 },     // 테이블
+  { x1: -1.34, x2: -0.98, z1: 1.74, z2: 2.12 },    // 스탠드
+  { x1: 2.30, x2: 3.10, z1: -0.95, z2: 1.75 },     // TV 콘솔
+  { x1: -3.10, x2: -2.66, z1: -0.55, z2: 1.25 },   // 서쪽 콘솔
+  { x1: 2.12, x2: 2.78, z1: -2.50, z2: -1.80 },    // 화분(창가)
+  { x1: 2.20, x2: 2.88, z1: 1.86, z2: 2.52 },      // 화분(문가)
+  { x1: -2.92, x2: -2.32, z1: -2.50, z2: -1.86 }   // 화분(서쪽 창가)
+];
+function blocked(x, z) {
+  if (x < -2.72 || x > 2.72 || z < -2.36 || z > 2.36) return true;
+  for (const b of BLOCK) if (x > b.x1 && x < b.x2 && z > b.z1 && z < b.z2) return true;
+  return false;
+}
+
+function updateWalk(dt) {
+  let ix = 0, iz = 0;
+  if (keys.f) iz += 1;
+  if (keys.b) iz -= 1;
+  if (keys.l) ix -= 1;
+  if (keys.r) ix += 1;
+  const len = Math.hypot(ix, iz);
+  if (len > 0) { ix /= len; iz /= len; }
+  const target = new THREE.Vector2(ix, iz).multiplyScalar(len > 0 ? walk.speed : 0);
+  vel.lerp(target, Math.min(1, dt * 9));
+
+  if (vel.lengthSq() > 0.00002) {
+    const sy = Math.sin(cam.yaw), cy = Math.cos(cam.yaw);
+    // 전진 = 시선의 수평 방향
+    const dx = (vel.y * sy + vel.x * cy) * dt;
+    const dz = (vel.y * (-cy) + vel.x * sy) * dt;
+    const inside = blocked(walk.x, walk.z);
+    let nx = walk.x + dx, nz = walk.z + dz;
+    if (inside) { walk.x = clamp(nx, -2.72, 2.72); walk.z = clamp(nz, -2.36, 2.36); }
+    else {
+      if (!blocked(nx, walk.z)) walk.x = nx;
+      if (!blocked(walk.x, nz)) walk.z = nz;
+    }
+    walk.bob += dt * 9.5;
+    tween = null;
+  } else {
+    walk.bob += dt * 1.2;
+  }
+  // 시선 위치 반영 (프리셋 트윈 중에는 트윈이 우선)
+  if (!tween) {
+    cam.pos.x = walk.x;
+    cam.pos.z = walk.z;
+    cam.pos.y = 1.58 + (vel.lengthSq() > 0.02 ? Math.sin(walk.bob) * 0.012 : Math.sin(walk.bob * 0.6) * 0.004);
+  }
+}
+
+function desiredFov() {
+  return clamp(viewFov * aspectFov * fovScale, 26, 100);
+}
+function applyCamera(dt) {
+  camera.position.copy(cam.pos);
+  const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+  camera.lookAt(
+    cam.pos.x + Math.sin(cam.yaw) * cp,
+    cam.pos.y + sp,
+    cam.pos.z - Math.cos(cam.yaw) * cp
+  );
+  // 화각 부드럽게
+  const want = desiredFov();
+  fovNow += (want - fovNow) * Math.min(1, (dt || 0.016) * 8);
+  if (Math.abs(camera.fov - fovNow) > 0.02) {
+    camera.fov = fovNow;
+    camera.updateProjectionMatrix();
+  }
+}
+
+/* --- 포인터(드래그·핀치) --- */
+const pointers = new Map();
+let lastDist = 0;
+canvas.addEventListener('pointerdown', e => {
+  canvas.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  canvas.classList.add('drag');
+  if (pointers.size === 2) {
+    const [a, b] = [...pointers.values()];
+    lastDist = Math.hypot(a.x - b.x, a.y - b.y);
+  }
+  tween = null;
+  hideHint();
+});
+canvas.addEventListener('pointermove', e => {
+  const p = pointers.get(e.pointerId);
+  if (!p) return;
+  const dx = e.clientX - p.x, dy = e.clientY - p.y;
+  p.x = e.clientX; p.y = e.clientY;
+  if (pointers.size === 1) {
+    cam.yaw -= dx * 0.0042;
+    cam.pitch = clamp(cam.pitch + dy * 0.0034, -1.22, 1.22);
+    tween = null;
+  } else if (pointers.size === 2) {
+    const [a, b] = [...pointers.values()];
+    const d = Math.hypot(a.x - b.x, a.y - b.y);
+    if (lastDist > 0 && d > 0) {
+      fovScale = clamp(fovScale * (lastDist / d), 0.42, 1.85);
+    }
+    lastDist = d;
+  }
+});
+function endPointer(e) {
+  pointers.delete(e.pointerId);
+  if (pointers.size < 2) lastDist = 0;
+  if (pointers.size === 0) canvas.classList.remove('drag');
+}
+canvas.addEventListener('pointerup', endPointer);
+canvas.addEventListener('pointercancel', endPointer);
+canvas.addEventListener('lostpointercapture', endPointer);
+
+canvas.addEventListener('wheel', e => {
+  e.preventDefault();
+  fovScale = clamp(fovScale + e.deltaY * 0.0011, 0.42, 1.85);
+  hideHint();
+}, { passive: false });
+
+canvas.addEventListener('dblclick', () => { setView(currentView === 'all' ? 'sofa' : 'all'); });
+
+/* --- 키보드 --- */
+const KEYMAP = {
+  KeyW: 'f', ArrowUp: 'f', KeyS: 'b', ArrowDown: 'b',
+  KeyA: 'l', ArrowLeft: 'l', KeyD: 'r', ArrowRight: 'r'
+};
+addEventListener('keydown', e => {
+  const k = KEYMAP[e.code];
+  if (k) { keys[k] = true; e.preventDefault(); hideHint(); }
+});
+addEventListener('keyup', e => {
+  const k = KEYMAP[e.code];
+  if (k) { keys[k] = false; e.preventDefault(); }
+});
+
+/* --- 걷기 패드 --- */
+padEl.querySelectorAll('.pbtn').forEach(btn => {
+  const k = btn.dataset.k;
+  const on = ev => {
+    ev.preventDefault();
+    btn.classList.add('hold');
+    if (k === 'c') { vel.set(0, 0); Object.keys(keys).forEach(kk => keys[kk] = false); return; }
+    keys[k] = true;
+    hideHint();
+  };
+  const off = ev => { ev && ev.preventDefault(); btn.classList.remove('hold'); if (k !== 'c') keys[k] = false; };
+  btn.addEventListener('pointerdown', on);
+  btn.addEventListener('pointerup', off);
+  btn.addEventListener('pointerleave', off);
+  btn.addEventListener('pointercancel', off);
+});
+
+/* ============================================================
+   8. UI 연결
+   ============================================================ */
+let toastTimer = null;
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('on'), 1700);
+}
+let hintTimer = null;
+function hideHint() {
+  if (!hintEl.classList.contains('off')) hintEl.classList.add('off');
+}
+function scheduleHint() {
+  clearTimeout(hintTimer);
+  hintTimer = setTimeout(hideHint, 6500);
+}
+
+function setFloor(v, quiet) {
+  floorMesh.material = v === 'tile' ? mat.tile : mat.wood;
+  document.querySelectorAll('[data-group="floor"] button').forEach(b => b.classList.toggle('on', b.dataset.val === v));
+  state.floor = v;
+  if (!quiet) toast(v === 'tile' ? '바닥재 · 라이트 그레이 포세린 타일' : '바닥재 · 내추럴 원목 마루');
+}
+function setArtWall(v, quiet) {
+  artStone.visible = v !== 'slat';
+  artSlat.visible = v === 'slat';
+  document.querySelectorAll('[data-group="artwall"] button').forEach(b => b.classList.toggle('on', b.dataset.val === v));
+  state.artwall = v;
+  if (!quiet) toast(v === 'slat' ? '아트월 · 월넛 텐바보드' : '아트월 · 베이지 스톤');
+}
+function setLight(v, quiet) {
+  applyLight(v, true);
+  state.light = v;
+  if (!quiet) toast(v === 'warm' ? '조명 · 따뜻한 간접등 3000K' : v === 'cool' ? '조명 · 밝은 주백색 4000K' : '조명 · 낮 햇살');
+}
+function setWalk(on) {
+  walking = on;
+  padEl.classList.toggle('on', on);
+  document.getElementById('btnWalk').classList.toggle('on', on);
+  hintEl.textContent = on ? '패드·키보드로 이동 · 화면을 드래그해 방향 전환' : '한 손가락으로 둘러보기 · 두 손가락으로 확대';
+  hintEl.classList.remove('off');
+  scheduleHint();
+  if (on && blocked(walk.x, walk.z)) { /* 가구 안이면 그대로 두고 빠져나오게 함 */ }
+  if (on) vel.set(0, 0);
+}
+function setFan(on) {
+  state.fan = on;
+  document.getElementById('btnFan').classList.toggle('on', on);
+  toast(on ? '실링팬 · 회전' : '실링팬 · 정지');
+}
+const state = { floor: 'wood', artwall: 'stone', light: 'day', fan: true, walking: false };
+
+document.querySelectorAll('[data-view]').forEach(b => {
+  b.addEventListener('click', () => setView(b.dataset.view));
+});
+document.querySelectorAll('[data-group="floor"] button').forEach(b => {
+  b.addEventListener('click', () => setFloor(b.dataset.val));
+});
+document.querySelectorAll('[data-group="artwall"] button').forEach(b => {
+  b.addEventListener('click', () => setArtWall(b.dataset.val));
+});
+document.querySelectorAll('[data-group="light"] button').forEach(b => {
+  b.addEventListener('click', () => setLight(b.dataset.val));
+});
+document.getElementById('btnWalk').addEventListener('click', () => setWalk(!walking));
+document.getElementById('btnFan').addEventListener('click', () => setFan(!state.fan));
+document.getElementById('btnHome').addEventListener('click', () => setView('all'));
+document.getElementById('btnFull').addEventListener('click', () => {
+  const d = document.documentElement;
+  if (!document.fullscreenElement) {
+    (d.requestFullscreen || d.webkitRequestFullscreen || (() => { })).call(d);
+  } else {
+    (document.exitFullscreen || document.webkitExitFullscreen || (() => { })).call(document);
+  }
+});
+
+/* 패널 접기 */
+const grab = document.getElementById('grab');
+grab.addEventListener('click', () => {
+  panel.classList.toggle('min');
+  setTimeout(syncPanelHeight, 380);
+});
+
+function syncPanelHeight() {
+  const h = panel.classList.contains('min') ? 30 : panel.getBoundingClientRect().height;
+  document.documentElement.style.setProperty('--panelH', Math.round(h) + 'px');
+}
+
+/* ============================================================
+   9. 크기 · 렌더 루프
+   ============================================================ */
+function resize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  // 세로 화면에서는 화각을 넓혀 실내가 답답하지 않게
+  aspectFov = (w / h) < 0.85 ? 1.3 : 1.0;
+  fovNow = camera.fov = clamp(desiredFov(), 26, 100);
+  camera.updateProjectionMatrix();
+  syncPanelHeight();
+}
+addEventListener('resize', () => { resize(); });
+addEventListener('orientationchange', () => setTimeout(resize, 220));
+
+const clock = new THREE.Clock();
+let fanSpeed = 0;
+let elapsed = 0;
+
+function tick() {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  elapsed += dt;
+
+  // 시점 트윈
+  if (tween) {
+    tween.t += dt;
+    const k = clamp(tween.t / tween.dur, 0, 1);
+    const e = easeIO(k);
+    cam.pos.lerpVectors(tween.p0, tween.p1, e);
+    cam.yaw = lerp(tween.y0, tween.y1, e);
+    cam.pitch = lerp(tween.a0, tween.a1, e);
+    if (k >= 1) {
+      tween = null;
+      walk.x = cam.pos.x; walk.z = cam.pos.z;
+    }
+  } else if (walking) {
+    updateWalk(dt);
+  } else {
+    // 걷기 모드가 아니어도 시점 위치는 유지
+    walk.x = cam.pos.x; walk.z = cam.pos.z;
+  }
+
+  // 실링팬
+  const fanTarget = state.fan ? 1 : 0;
+  fanSpeed += (fanTarget - fanSpeed) * Math.min(1, dt * 2.4);
+  if (fanBlades) fanBlades.rotation.y += dt * 8.5 * fanSpeed;
+
+  applyCamera(dt);
+  renderer.render(scene, camera);
+  window.__room.frames++;
+  requestAnimationFrame(tick);
+}
+
+/* ============================================================
+   10. 시작
+   ============================================================ */
+function init() {
+  buildShell();
+  buildFloorFinish();
+  buildSofa();
+  buildTableAndLamp();
+  buildPlants();
+  buildArtWall();
+  buildWestWall();
+  buildSouthArt();
+  buildFan();
+  buildCeilingDetail();
+  setFloor('wood', true);
+  setArtWall('stone', true);
+  applyLight('day', false);
+  resize();
+  syncPanelHeight();
+  applyCamera();
+  renderer.compile(scene, camera);
+  renderer.render(scene, camera);
+  window.__room.frames++;
+  requestAnimationFrame(tick);
+  scheduleHint();
+  setTimeout(() => { loader.classList.add('off'); }, 420);
+  window.__room.ready = true;
+  window.__room.state = () => ({
+    view: currentView, floor: state.floor, artwall: state.artwall, light: state.light,
+    fan: state.fan, walking, fov: +fovNow.toFixed(1),
+    pos: [+cam.pos.x.toFixed(2), +cam.pos.y.toFixed(2), +cam.pos.z.toFixed(2)],
+    yaw: +cam.yaw.toFixed(2), pitch: +cam.pitch.toFixed(2)
+  });
+  window.__room.set = { view: setView, floor: setFloor, artwall: setArtWall, light: setLight, walk: setWalk, fan: setFan };
+  window.__room.probe = function () {
+    renderer.render(scene, camera);
+    const gl = renderer.getContext();
+    const W = gl.drawingBufferWidth, H = gl.drawingBufferHeight;
+    const pts = [[0.5, 0.5], [0.25, 0.32], [0.75, 0.32], [0.5, 0.78], [0.5, 0.18]];
+    return pts.map(([u, v]) => {
+      const px = new Uint8Array(4);
+      gl.readPixels(Math.floor(u * W), Math.floor(v * H), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      return [px[0], px[1], px[2]];
+    });
+  };
+  window.__room.info = () => ({
+    calls: renderer.info.render.calls,
+    tris: renderer.info.render.triangles,
+    w: canvas.clientWidth, h: canvas.clientHeight,
+    fov: +fovNow.toFixed(1)
+  });
+}
+
+try {
+  init();
+  // 시작 시점은 '거실 전체'
+  setTimeout(() => setView('all', 0.01), 500);
+} catch (err) {
+  window.__room.errors.push('init: ' + (err && err.message ? err.message : String(err)));
+  const f = document.getElementById('fatal');
+  f.style.display = 'block';
+  f.textContent = '3D 공간을 여는 중 문제가 생겼습니다: ' + (err && err.message ? err.message : String(err));
+  console.error(err);
+}
+</script>
+</body>
+</html>
