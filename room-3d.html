@@ -621,7 +621,7 @@ const FAC = facadeTextures();
 
 const mat = {
   wall: new THREE.MeshStandardMaterial({ color: 0xf0eae1, roughness: 0.96, metalness: 0 }),
-  ceil: new THREE.MeshStandardMaterial({ color: 0xf8f5f0, roughness: 0.98, metalness: 0 }),
+  ceil: new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.99, metalness: 0 }),
   trim: new THREE.MeshStandardMaterial({ color: 0xf6f2ea, roughness: 0.55, metalness: 0.02 }),
   wood: new THREE.MeshStandardMaterial({ map: T.wood, roughness: 0.42, metalness: 0.02 }),
   tile: new THREE.MeshStandardMaterial({ map: T.tile, roughness: 0.16, metalness: 0.03 }),
@@ -1263,13 +1263,13 @@ scene.add(fill);
 
 // 간접조명 광원 2개
 const coveL = new THREE.PointLight(0xffcf9a, 0, 5.5, 2);
-coveL.position.set(-1.3, 2.64, 0.2); room.add(coveL);
+coveL.position.set(-1.5, 2.56, 0.2); room.add(coveL);
 const coveR = new THREE.PointLight(0xffcf9a, 0, 5.5, 2);
-coveR.position.set(1.3, 2.64, 0.4); room.add(coveR);
+coveR.position.set(1.5, 2.56, 0.4); room.add(coveR);
 
 // 실링팬 LED 광원
 const fanLight = new THREE.PointLight(0xffe6c4, 0, 4.5, 2);
-fanLight.position.set(0, 2.36, 0.35); room.add(fanLight);
+fanLight.position.set(0, 2.25, 0.35); room.add(fanLight);
 
 // TV 화면 은은한 빛
 const tvLight = new THREE.PointLight(0x9fc0e0, 0.5, 3.2, 2);
@@ -1285,13 +1285,13 @@ const MODES = {
   warm: {
     skyTop: '#1c2b45', skyBot: '#c08b60', fog: '#4f4450', exposure: 1.16,
     sunI: 0.35, sunC: '#ffb27a', hemiC: '#4d6183', hemiG: '#2a231c', hemiI: 0.22, ambI: 0.07,
-    fillI: 0.08, coveI: 26, fanI: 10, lampI: 16, hallI: 8, tvI: 1.6,
+    fillI: 0.08, coveI: 7, fanI: 9, lampI: 16, hallI: 8, tvI: 1.6,
     led: 2.8, lampGlow: 2.6, fanGlow: 1.4, city: 'dusk', nearGlow: 1.1
   },
   cool: {
     skyTop: '#a8bbc9', skyBot: '#eef2f4', fog: '#dfe7ea', exposure: 0.98,
     sunI: 1.8, sunC: '#eef4ff', hemiC: '#dfeaf4', hemiG: '#c4bfb5', hemiI: 1.0, ambI: 0.34,
-    fillI: 0.72, coveI: 8, fanI: 5, lampI: 5, hallI: 2.5, tvI: 0.9,
+    fillI: 0.72, coveI: 4, fanI: 4, lampI: 5, hallI: 2.5, tvI: 0.9,
     led: 1.5, lampGlow: 1.2, fanGlow: 0.9, city: 'day', nearGlow: 0
   }
 };
@@ -1338,7 +1338,7 @@ const VIEWS = {
   all: { pos: [-2.85, 1.86, 1.95], tgt: [1.45, 0.88, -1.20], fov: 82 },
   sofa: { pos: [-0.86, 1.20, 0.30], tgt: [3.2, 1.30, 0.42], fov: 66 },
   window: { pos: [0.12, 1.55, -0.30], tgt: [0.0, 1.16, -14.0], fov: 74 },
-  ceiling: { pos: [0.35, 1.55, 1.35], tgt: [0.05, 2.72, 0.30], fov: 70 }
+  ceiling: { pos: [-1.75, 1.45, 1.85], tgt: [0.15, 2.72, 0.25], fov: 78 }
 };
 let currentView = 'all';
 
