@@ -377,24 +377,30 @@ function stoneTexture() {
   const cols = 2, rows = 2, tw = S / cols, th = S / rows;
   for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
     const x = i * tw, y = j * th;
-    g.fillStyle = `hsl(${rnd(33, 38)}, ${rnd(20, 28)}%, ${rnd(69, 74)}%)`;
+    g.fillStyle = `hsl(${rnd(33, 38)}, ${rnd(22, 30)}%, ${rnd(66, 71)}%)`;
     g.fillRect(x + 2, y + 2, tw - 4, th - 4);
-    for (let k = 0; k < 26; k++) {
-      const bx = x + rnd(0, tw), by = y + rnd(0, th), br = rnd(20, 110);
+    for (let k = 0; k < 34; k++) {
+      const bx = x + rnd(0, tw), by = y + rnd(0, th), br = rnd(18, 95);
       const rad = g.createRadialGradient(bx, by, 0, bx, by, br);
-      rad.addColorStop(0, `rgba(${rnd(190, 215)},${rnd(178, 200)},${rnd(152, 176)},${rnd(0.05, 0.16)})`);
+      const dark = Math.random() < 0.5;
+      rad.addColorStop(0, dark
+        ? `rgba(${rnd(150, 176) | 0},${rnd(136, 160) | 0},${rnd(112, 134) | 0},${rnd(0.10, 0.26)})`
+        : `rgba(${rnd(236, 250) | 0},${rnd(228, 242) | 0},${rnd(206, 224) | 0},${rnd(0.08, 0.22)})`);
       rad.addColorStop(1, 'rgba(210,198,176,0)');
       g.fillStyle = rad; g.fillRect(x, y, tw, th);
     }
-    for (let k = 0; k < 7; k++) {
-      g.strokeStyle = `rgba(168,152,128,${rnd(0.06, 0.16)})`;
-      g.lineWidth = rnd(0.6, 2.4);
+    for (let k = 0; k < 14; k++) {
+      g.strokeStyle = `rgba(${rnd(130, 165) | 0},${rnd(116, 148) | 0},${rnd(95, 124) | 0},${rnd(0.10, 0.24)})`;
+      g.lineWidth = rnd(0.6, 3.0);
       g.beginPath();
       let px = x, py = y + rnd(0, th);
       g.moveTo(px, py);
-      while (px < x + tw) { px += rnd(28, 70); py += rnd(-12, 12); g.lineTo(px, py); }
+      while (px < x + tw) { px += rnd(26, 66); py += rnd(-14, 14); g.lineTo(px, py); }
       g.stroke();
     }
+    const sg = g.createLinearGradient(0, y + th - 46, 0, y + th);
+    sg.addColorStop(0, 'rgba(140,124,102,0)'); sg.addColorStop(1, 'rgba(140,124,102,.18)');
+    g.fillStyle = sg; g.fillRect(x, y + th - 46, tw, 46);
   }
   g.strokeStyle = '#ae9c83'; g.lineWidth = 3;
   for (let i = 0; i <= cols; i++) { g.beginPath(); g.moveTo(i * tw, 0); g.lineTo(i * tw, S); g.stroke(); }
@@ -479,16 +485,17 @@ function screenTexture() {
   grd.addColorStop(0, '#2d3d4e'); grd.addColorStop(0.55, '#1e2c3a'); grd.addColorStop(1, '#141d27');
   g.fillStyle = grd; g.fillRect(0, 0, W, H);
   // 창문 빛
-  const win = g.createLinearGradient(W * 0.62, 0, W * 0.98, H * 0.72);
-  win.addColorStop(0, 'rgba(255,226,180,.55)'); win.addColorStop(1, 'rgba(255,206,150,0)');
-  g.fillStyle = win; g.fillRect(W * 0.6, 0, W * 0.4, H * 0.8);
+  const win = g.createRadialGradient(W * 0.78, H * 0.16, 0, W * 0.78, H * 0.16, W * 0.62);
+  win.addColorStop(0, 'rgba(255,224,178,.42)'); win.addColorStop(0.45, 'rgba(255,210,160,.14)'); win.addColorStop(1, 'rgba(255,210,160,0)');
+  g.fillStyle = win; g.fillRect(0, 0, W, H);
   // 바닥 라인
   const fl = g.createLinearGradient(0, H * 0.68, 0, H);
-  fl.addColorStop(0, 'rgba(196,166,126,.22)'); fl.addColorStop(1, 'rgba(120,96,70,.50)');
+  fl.addColorStop(0, 'rgba(188,158,120,0)'); fl.addColorStop(1, 'rgba(120,96,72,.28)');
   g.fillStyle = fl; g.fillRect(0, H * 0.68, W, H * 0.32);
-  // 소파 실루엣
-  g.fillStyle = 'rgba(232,220,202,.14)';
-  g.fillRect(W * 0.12, H * 0.44, W * 0.34, H * 0.30);
+  // 비네트 (아래로 갈수록 어둡게)
+    const vg = g.createRadialGradient(W * 0.5, H * 0.5, H * 0.2, W * 0.5, H * 0.5, W * 0.72);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.35)');
+  g.fillStyle = vg; g.fillRect(0, 0, W, H);
   g.strokeStyle = 'rgba(201,164,104,.75)'; g.lineWidth = 3;
   g.beginPath(); g.moveTo(64, H - 96); g.lineTo(160, H - 96); g.stroke();
   g.fillStyle = 'rgba(245,238,226,.95)';
@@ -670,7 +677,7 @@ try {
   mat.mirror.envMap = envRT.texture; mat.mirror.envMapIntensity = 1.0;
   mat.gold.envMap = envRT.texture; mat.gold.envMapIntensity = 0.8;
   mat.tile.envMap = envRT.texture; mat.tile.envMapIntensity = 0.32;
-  mat.screen.envMap = envRT.texture; mat.screen.envMapIntensity = 0.12;
+  mat.screen.envMap = envRT.texture; mat.screen.envMapIntensity = 0.06;
   mat.black.envMap = envRT.texture; mat.black.envMapIntensity = 0.4;
 } catch (e) { /* 환경맵 없이도 동작 */ }
 
@@ -1285,8 +1292,8 @@ tvLight.position.set(2.4, 1.5, 0.4); room.add(tvLight);
 const MODES = {
   day: {
     skyTop: '#4a8ecb', skyBot: '#e2ecf1', fog: '#d9e6ec', exposure: 1.08,
-    sunI: 3.6, sunC: '#fff2dc', hemiC: '#d6e8f8', hemiG: '#c0ad94', hemiI: 1.05, ambI: 0.3,
-    fillI: 0.8, coveI: 0, fanI: 0, lampI: 0, hallI: 0.35, tvI: 0.6,
+    sunI: 3.6, sunC: '#fff2dc', hemiC: '#d6e8f8', hemiG: '#c0ad94', hemiI: 0.88, ambI: 0.2,
+    fillI: 0.66, coveI: 0, fanI: 0, lampI: 0, hallI: 0.35, tvI: 0.6,
     led: 0.0, lampGlow: 0.03, fanGlow: 0.08, city: 'day', nearGlow: 0
   },
   warm: {
