@@ -435,7 +435,7 @@ function fabricTexture() {
 /* 라운드 러그 */
 function rugTexture() {
   const W = 1024, H = 820, { c, g } = cv(W, H);
-  g.fillStyle = '#cbbfa9'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#c4b69f'; g.fillRect(0, 0, W, H);
   // 직조 느낌
   for (let x = 0; x < W; x += 3) {
     g.fillStyle = `rgba(${rnd(150, 190) | 0},${rnd(138, 172) | 0},${rnd(112, 145) | 0},${rnd(0.04, 0.12)})`;
@@ -566,16 +566,23 @@ function cityTexture(dusk) {
 function facadeTextures() {
   const S = 512, { c, g } = cv(S, S);
   const { c: c2, g: g2 } = cv(S, S);
-  g.fillStyle = '#9aa1a7'; g.fillRect(0, 0, S, S);
+  g.fillStyle = '#c2bdb2'; g.fillRect(0, 0, S, S);
   g2.fillStyle = '#000'; g2.fillRect(0, 0, S, S);
-  const rows = 11, cols = 6;
-  for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) {
-    const x = 20 + k * 82, y = 16 + r * 45, w = 52, h = 26;
-    g.fillStyle = '#3f4a55'; g.fillRect(x, y, w, h);
-    g.fillStyle = 'rgba(255,255,255,.14)'; g.fillRect(x, y, w, 3);
-    if (Math.random() < 0.45) { g2.fillStyle = `rgba(255,${(rnd(190, 225)) | 0},${(rnd(130, 175)) | 0},1)`; g2.fillRect(x, y, w, h); }
+  const rows = 12, cols = 7;
+  for (let r = 0; r < rows; r++) {
+    // 층별 슬래브 밴드
+    g.fillStyle = 'rgba(236,232,224,.55)'; g.fillRect(0, 12 + r * 41, S, 7);
+    for (let k = 0; k < cols; k++) {
+      const x = 18 + k * 69, y = 20 + r * 41, w = 44, h = 24;
+      g.fillStyle = '#5a6570'; g.fillRect(x, y, w, h);
+      g.fillStyle = 'rgba(255,255,255,.20)'; g.fillRect(x, y, w, 2.5);
+      // 발코니 난간
+      g.fillStyle = 'rgba(150,148,140,.55)'; g.fillRect(x - 4, y + h, w + 8, 3);
+      if (Math.random() < 0.4) { g2.fillStyle = `rgba(255,${(rnd(190, 225)) | 0},${(rnd(130, 175)) | 0},1)`; g2.fillRect(x, y, w, h); }
+    }
   }
-  for (let r = 0; r <= rows; r++) { g.fillStyle = 'rgba(120,127,133,.55)'; g.fillRect(0, 12 + r * 45 + 30, S, 3); }
+  // 측면 포인트 색
+  g.fillStyle = 'rgba(201,164,104,.35)'; g.fillRect(0, 0, 10, S);
   return { map: tex(c, 1, 1), glow: tex(c2, 1, 1) };
 }
 
@@ -900,9 +907,9 @@ function buildOutside() {
 
   // 근경 아파트 (발코니 너머)
   const near = [
-    [-22, -58, 14, 17, 14, 0x9aa0a6],
-    [3, -66, 16, 22, 16, 0xa9a49b],
-    [24, -52, 12, 14, 12, 0x8e959c]
+    [-24, -62, 16, 13, 16, 0xcfc9bf],
+    [4, -74, 18, 16, 18, 0xd6d0c6],
+    [26, -56, 13, 11, 13, 0xc6c1b8]
   ];
   near.forEach(([x, z, w, h, d, tint]) => {
     const map = FAC.map.clone();
@@ -1000,8 +1007,8 @@ function buildTableAndLamp() {
     st.rotation.z = rnd(-0.22, 0.22); st.rotation.x = rnd(-0.18, 0.18);
   }
 
-  // 스탠드 조명 (창가 쪽, 소파 옆)
-  const lx = -1.78, lz = -1.38;
+  // 스탠드 조명 (소파 옆, 창가 쪽)
+  const lx = -1.55, lz = -1.05;
   add(room, CY(0.13, 0.13, 0.022, 32), mat.darkMetal, [lx, 0.011, lz]);
   add(room, CY(0.012, 0.012, 1.38, 12), mat.darkMetal, [lx, 0.70, lz]);
   const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.19, 0.24, 28, 1, true), mat.glowWarm);
@@ -1019,9 +1026,9 @@ let lampBulb, lampShadeMat;
 function buildPlants() {
   const tree = (x, z, s, m1, m2) => {
     const g = new THREE.Group();
-    add(g, CY(0.19 * s, 0.24 * s, 0.42 * s, 22), mat.terracotta, [x, 0.21 * s, z]);
-    add(g, CY(0.215 * s, 0.215 * s, 0.02, 22), mat.soil, [x, 0.42 * s, z]);
-    add(g, CY(0.022 * s, 0.03 * s, 0.85 * s, 10), mat.walnut, [x, 0.80 * s, z]);
+    add(g, CY(0.16 * s, 0.20 * s, 0.36 * s, 22), mat.terracotta, [x, 0.18 * s, z]);
+    add(g, CY(0.185 * s, 0.185 * s, 0.02, 22), mat.soil, [x, 0.36 * s, z]);
+    add(g, CY(0.022 * s, 0.03 * s, 0.85 * s, 10), mat.walnut, [x, 0.74 * s, z]);
     for (let i = 0; i < 16; i++) {
       const a = rnd(0, Math.PI * 2);
       const hh = rnd(0.55, 1.35);
@@ -1295,13 +1302,13 @@ function applyLight(name, animate) {
 /* ============================================================
    7. 카메라 · 조작
    ============================================================ */
-const cam = { pos: new THREE.Vector3(-2.85, 1.80, 1.95), yaw: 0.92, pitch: -0.16 };
+const cam = { pos: new THREE.Vector3(-2.85, 1.86, 1.95), yaw: 0.92, pitch: -0.19 };
 let viewHfov = 82;       // 프리셋별 기준 화각(가로)
 let fovNow = 46;         // 현재 세로 화각
 let fovScale = 1;        // 확대/축소 배율(핀치·휠)
 let tween = null;
 const VIEWS = {
-  all: { pos: [-2.85, 1.80, 1.95], tgt: [1.35, 0.95, -1.25], fov: 82 },
+  all: { pos: [-2.85, 1.86, 1.95], tgt: [1.45, 0.88, -1.20], fov: 82 },
   sofa: { pos: [-0.86, 1.20, 0.30], tgt: [3.2, 1.30, 0.42], fov: 66 },
   window: { pos: [-0.30, 1.58, -1.10], tgt: [0.05, 1.30, -9.0], fov: 74 },
   ceiling: { pos: [0.35, 1.55, 1.35], tgt: [0.05, 2.72, 0.30], fov: 70 }
@@ -1341,7 +1348,7 @@ let walking = false;
 const BLOCK = [
   { x1: -1.36, x2: -0.30, z1: -0.91, z2: 1.61 },   // 소파
   { x1: 0.32, x2: 1.38, z1: -0.20, z2: 0.84 },     // 테이블
-  { x1: -1.94, x2: -1.60, z1: -1.54, z2: -1.20 },   // 스탠드
+  { x1: -1.71, x2: -1.39, z1: -1.21, z2: -0.89 },   // 스탠드
   { x1: 2.30, x2: 3.10, z1: -0.95, z2: 1.75 },     // TV 콘솔
   { x1: -3.10, x2: -2.66, z1: -0.55, z2: 1.25 },   // 서쪽 콘솔
   { x1: 2.12, x2: 2.78, z1: -2.50, z2: -1.80 },    // 화분(창가)
