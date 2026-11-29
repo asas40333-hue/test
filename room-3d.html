@@ -478,6 +478,34 @@ function linenTexture() {
   return tex(c, 2, 2);
 }
 
+/* 도시 지면 (아파트 단지 아래) */
+function groundTexture() {
+  const S = 1024, { c, g } = cv(S, S);
+  g.fillStyle = '#707568'; g.fillRect(0, 0, S, S);
+  // 블록별 녹지·주차장
+  for (let i = 0; i < 46; i++) {
+    const w = rnd(60, 220), h = rnd(60, 190);
+    const x = rnd(0, S - w), y = rnd(0, S - h);
+    const g2 = Math.random() < 0.55;
+    g.fillStyle = g2 ? `hsl(${rnd(88, 108)}, ${rnd(12, 22)}%, ${rnd(24, 32)}%)` : `hsl(${rnd(40, 55)}, ${rnd(3, 8)}%, ${rnd(40, 48)}%)`;
+    g.fillRect(x, y, w, h);
+  }
+  // 도로
+  g.strokeStyle = '#4a4d4a'; g.lineWidth = 26; g.lineCap = 'butt';
+  for (let i = 1; i < 4; i++) {
+    g.beginPath(); g.moveTo(0, i * S / 4 + rnd(-30, 30)); g.lineTo(S, i * S / 4 + rnd(-30, 30)); g.stroke();
+    g.beginPath(); g.moveTo(i * S / 4 + rnd(-30, 30), 0); g.lineTo(i * S / 4 + rnd(-30, 30), S); g.stroke();
+  }
+  // 차선
+  g.strokeStyle = 'rgba(225,222,210,.35)'; g.lineWidth = 2.5; g.setLineDash([14, 26]);
+  for (let i = 1; i < 4; i++) {
+    g.beginPath(); g.moveTo(0, i * S / 4); g.lineTo(S, i * S / 4); g.stroke();
+    g.beginPath(); g.moveTo(i * S / 4, 0); g.lineTo(i * S / 4, S); g.stroke();
+  }
+  g.setLineDash([]);
+  return tex(c, 6, 6);
+}
+
 /* TV 화면 */
 function screenTexture() {
   const W = 1024, H = 576, { c, g } = cv(W, H);
@@ -627,6 +655,7 @@ const T = {
   screen: screenTexture(),
   artWarm: artTexture('warm'),
   artInk: artTexture('ink'),
+  ground: groundTexture(),
   cityDay: cityTexture(false),
   cityDusk: cityTexture(true),
   contact: contactTexture()
@@ -914,7 +943,7 @@ function buildOutside() {
 
   // 지면
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(900, 900),
-    new THREE.MeshStandardMaterial({ color: 0x6f7a63, roughness: 1 }));
+    new THREE.MeshStandardMaterial({ map: T.ground, color: 0xa8ada0, roughness: 1 }));
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = -6.5;
   scene.add(ground);
