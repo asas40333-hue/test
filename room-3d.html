@@ -1007,8 +1007,8 @@ function buildTableAndLamp() {
     st.rotation.z = rnd(-0.22, 0.22); st.rotation.x = rnd(-0.18, 0.18);
   }
 
-  // 스탠드 조명 (소파 옆, 창가 쪽)
-  const lx = -1.55, lz = -1.05;
+  // 스탠드 조명 (소파 남쪽 끝, 벽 쪽)
+  const lx = -1.62, lz = 2.18;
   add(room, CY(0.13, 0.13, 0.022, 32), mat.darkMetal, [lx, 0.011, lz]);
   add(room, CY(0.012, 0.012, 1.38, 12), mat.darkMetal, [lx, 0.70, lz]);
   const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.19, 0.24, 28, 1, true), mat.glowWarm);
@@ -1348,7 +1348,7 @@ let walking = false;
 const BLOCK = [
   { x1: -1.36, x2: -0.30, z1: -0.91, z2: 1.61 },   // 소파
   { x1: 0.32, x2: 1.38, z1: -0.20, z2: 0.84 },     // 테이블
-  { x1: -1.71, x2: -1.39, z1: -1.21, z2: -0.89 },   // 스탠드
+  { x1: -1.78, x2: -1.46, z1: 2.02, z2: 2.34 },   // 스탠드
   { x1: 2.30, x2: 3.10, z1: -0.95, z2: 1.75 },     // TV 콘솔
   { x1: -3.10, x2: -2.66, z1: -0.55, z2: 1.25 },   // 서쪽 콘솔
   { x1: 2.12, x2: 2.78, z1: -2.50, z2: -1.80 },    // 화분(창가)
@@ -1694,6 +1694,20 @@ function init() {
     w: canvas.clientWidth, h: canvas.clientHeight,
     fov: +fovNow.toFixed(1)
   });
+  // 검수용: 임의 시점 바로 점프
+  window.__room.look = (px, py, pz, tx, ty, tz, hfov) => {
+    const lf = lookFrom([px, py, pz], [tx, ty, tz]);
+    tween = null;
+    cam.pos.set(px, py, pz); cam.yaw = lf.yaw; cam.pitch = lf.pitch;
+    if (hfov) viewHfov = hfov;
+    fovScale = 1;
+    fovNow = camera.fov = clamp(desiredFov(), 20, 106);
+    camera.updateProjectionMatrix();
+    walk.x = px; walk.z = pz;
+    currentView = 'custom';
+    document.querySelectorAll('[data-view]').forEach(b => b.classList.remove('on'));
+    return { yaw: +cam.yaw.toFixed(2), pitch: +cam.pitch.toFixed(2), fov: +fovNow.toFixed(1) };
+  };
 }
 
 try {
