@@ -222,7 +222,7 @@
 }
 </script>
 <script>
-  window.__room = { errors: [], frames: 0, ready: false };
+  window.__room = { errors: [], frames: 0, ready: false, input: { down: 0, move: 0, up: 0 } };
   window.addEventListener('error', function (e) {
     window.__room.errors.push(String(e.message) + ' @' + String(e.filename) + ':' + String(e.lineno));
   });
@@ -1380,7 +1380,7 @@ let tween = null;
 const VIEWS = {
   all: { pos: [-2.85, 1.86, 1.95], tgt: [1.45, 0.88, -1.20], fov: 82 },
   sofa: { pos: [-0.86, 1.20, 0.30], tgt: [3.2, 1.30, 0.42], fov: 66 },
-  window: { pos: [0.12, 1.55, -0.30], tgt: [0.0, 1.16, -14.0], fov: 74 },
+  window: { pos: [0.10, 1.55, 0.55], tgt: [0.0, 1.12, -13.0], fov: 76 },
   ceiling: { pos: [-1.75, 1.45, 1.85], tgt: [0.15, 2.72, 0.25], fov: 78 }
 };
 let currentView = 'all';
@@ -1494,6 +1494,7 @@ function applyCamera(dt) {
 const pointers = new Map();
 let lastDist = 0;
 canvas.addEventListener('pointerdown', e => {
+  window.__room.input.down++;
   canvas.setPointerCapture(e.pointerId);
   pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
   canvas.classList.add('drag');
@@ -1505,6 +1506,7 @@ canvas.addEventListener('pointerdown', e => {
   hideHint();
 });
 canvas.addEventListener('pointermove', e => {
+  window.__room.input.move++;
   const p = pointers.get(e.pointerId);
   if (!p) return;
   const dx = e.clientX - p.x, dy = e.clientY - p.y;
@@ -1523,6 +1525,7 @@ canvas.addEventListener('pointermove', e => {
   }
 });
 function endPointer(e) {
+  window.__room.input.up++;
   pointers.delete(e.pointerId);
   if (pointers.size < 2) lastDist = 0;
   if (pointers.size === 0) canvas.classList.remove('drag');
