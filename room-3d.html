@@ -710,7 +710,7 @@ try {
   mat.mirror.envMap = envRT.texture; mat.mirror.envMapIntensity = 1.0;
   mat.gold.envMap = envRT.texture; mat.gold.envMapIntensity = 0.8;
   mat.tile.envMap = envRT.texture; mat.tile.envMapIntensity = 0.32;
-  mat.screen.envMap = envRT.texture; mat.screen.envMapIntensity = 0.06;
+  mat.screen.envMap = envRT.texture; mat.screen.envMapIntensity = 0.02;
   mat.black.envMap = envRT.texture; mat.black.envMapIntensity = 0.4;
 } catch (e) { /* 환경맵 없이도 동작 */ }
 
@@ -1383,7 +1383,7 @@ let fovScale = 1;        // 확대/축소 배율(핀치·휠)
 let tween = null;
 const VIEWS = {
   all: { pos: [-2.85, 1.86, 1.95], tgt: [1.45, 0.88, -1.20], fov: 82 },
-  sofa: { pos: [-0.86, 1.20, 0.30], tgt: [3.2, 1.30, 0.42], fov: 66 },
+  sofa: { pos: [-0.86, 1.24, 0.30], tgt: [3.2, 1.20, 0.24], fov: 80 },
   window: { pos: [0.10, 1.55, 0.55], tgt: [0.0, 1.12, -13.0], fov: 76 },
   ceiling: { pos: [-1.75, 1.45, 1.85], tgt: [0.15, 2.72, 0.25], fov: 78 }
 };
