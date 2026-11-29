@@ -274,7 +274,7 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const MAXA = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0xcfdee6, 0.0062);
+scene.fog = new THREE.FogExp2(0xcfdee6, 0.004);
 
 const camera = new THREE.PerspectiveCamera(66, 1, 0.05, 700);
 camera.up.set(0, 1, 0);
@@ -810,7 +810,7 @@ function buildBalcony() {
   const bz0 = -R.d / 2 - 0.04, bz1 = -R.d / 2 - 1.75;
   const bw = R.w - 0.2;
   // 바닥
-  const fl = new THREE.Mesh(new THREE.PlaneGeometry(bw, Math.abs(bz1 - bz0)), mat.tile);
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(bw, Math.abs(bz1 - bz0)), matBalcony);
   fl.rotation.x = -Math.PI / 2;
   fl.position.set(0, -0.02, (bz0 + bz1) / 2);
   fl.receiveShadow = true;
@@ -893,25 +893,25 @@ function buildOutside() {
 
   // 지면
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 600),
-    new THREE.MeshStandardMaterial({ color: 0x8f9482, roughness: 1 }));
+    new THREE.MeshStandardMaterial({ color: 0x767b6e, roughness: 1 }));
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = -6.5;
   scene.add(ground);
 
   // 근경 아파트 (발코니 너머)
   const near = [
-    [-22, -58, 14, 17, 14],
-    [3, -66, 16, 22, 16],
-    [24, -52, 12, 14, 12]
+    [-22, -58, 14, 17, 14, 0x9aa0a6],
+    [3, -66, 16, 22, 16, 0xa9a49b],
+    [24, -52, 12, 14, 12, 0x8e959c]
   ];
-  near.forEach(([x, z, w, h, d]) => {
+  near.forEach(([x, z, w, h, d, tint]) => {
     const map = FAC.map.clone();
     map.repeat.set(Math.max(1, Math.round(w / 7)), Math.max(1, Math.round(h / 8)));
     map.needsUpdate = true;
     const glow = FAC.glow.clone();
     glow.repeat.copy(map.repeat);
     glow.needsUpdate = true;
-    const bm = new THREE.MeshStandardMaterial({ map, emissiveMap: glow, emissive: 0xffc98a, emissiveIntensity: 0 });
+    const bm = new THREE.MeshStandardMaterial({ map, emissiveMap: glow, emissive: 0xffc98a, emissiveIntensity: 0, color: tint });
     const b = new THREE.Mesh(B(w, h, d), bm);
     b.position.set(x, h / 2 - 6.5, z);
     b.castShadow = false; b.receiveShadow = false;
@@ -921,8 +921,8 @@ function buildOutside() {
 
   // 원경 스카이라인
   const cityMat = new THREE.MeshBasicMaterial({ map: T.cityDay, transparent: true, depthWrite: false, fog: true });
-  const city = new THREE.Mesh(new THREE.PlaneGeometry(360, 56), cityMat);
-  city.position.set(0, 14, -125);
+  const city = new THREE.Mesh(new THREE.PlaneGeometry(300, 40), cityMat);
+  city.position.set(0, 9, -92);
   scene.add(city);
   cityMesh = city;
 
@@ -942,6 +942,9 @@ function buildFloorFinish() {
   room.add(rug);
   contact(0.5, 0.32, 3.9, 3.2, 0.22);
 }
+
+/* 발코니 바닥 (콘크리트 느낌) */
+const matBalcony = new THREE.MeshStandardMaterial({ map: T.tile, color: 0xa9aaa6, roughness: 0.88, metalness: 0 });
 
 function buildSofa() {
   const g = new THREE.Group();
@@ -997,8 +1000,8 @@ function buildTableAndLamp() {
     st.rotation.z = rnd(-0.22, 0.22); st.rotation.x = rnd(-0.18, 0.18);
   }
 
-  // 스탠드 조명 (소파 뒤쪽)
-  const lx = -1.24, lz = 1.98;
+  // 스탠드 조명 (창가 쪽, 소파 옆)
+  const lx = -1.78, lz = -1.38;
   add(room, CY(0.13, 0.13, 0.022, 32), mat.darkMetal, [lx, 0.011, lz]);
   add(room, CY(0.012, 0.012, 1.38, 12), mat.darkMetal, [lx, 0.70, lz]);
   const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.19, 0.24, 28, 1, true), mat.glowWarm);
@@ -1292,13 +1295,13 @@ function applyLight(name, animate) {
 /* ============================================================
    7. 카메라 · 조작
    ============================================================ */
-const cam = { pos: new THREE.Vector3(-2.66, 1.70, 1.45), yaw: 0.95, pitch: -0.13 };
+const cam = { pos: new THREE.Vector3(-2.85, 1.80, 1.95), yaw: 0.92, pitch: -0.16 };
 let viewHfov = 82;       // 프리셋별 기준 화각(가로)
 let fovNow = 46;         // 현재 세로 화각
 let fovScale = 1;        // 확대/축소 배율(핀치·휠)
 let tween = null;
 const VIEWS = {
-  all: { pos: [-2.66, 1.70, 1.45], tgt: [1.20, 1.02, -1.30], fov: 82 },
+  all: { pos: [-2.85, 1.80, 1.95], tgt: [1.35, 0.95, -1.25], fov: 82 },
   sofa: { pos: [-0.86, 1.20, 0.30], tgt: [3.2, 1.30, 0.42], fov: 66 },
   window: { pos: [-0.30, 1.58, -1.10], tgt: [0.05, 1.30, -9.0], fov: 74 },
   ceiling: { pos: [0.35, 1.55, 1.35], tgt: [0.05, 2.72, 0.30], fov: 70 }
@@ -1338,7 +1341,7 @@ let walking = false;
 const BLOCK = [
   { x1: -1.36, x2: -0.30, z1: -0.91, z2: 1.61 },   // 소파
   { x1: 0.32, x2: 1.38, z1: -0.20, z2: 0.84 },     // 테이블
-  { x1: -1.40, x2: -1.06, z1: 1.82, z2: 2.14 },    // 스탠드
+  { x1: -1.94, x2: -1.60, z1: -1.54, z2: -1.20 },   // 스탠드
   { x1: 2.30, x2: 3.10, z1: -0.95, z2: 1.75 },     // TV 콘솔
   { x1: -3.10, x2: -2.66, z1: -0.55, z2: 1.25 },   // 서쪽 콘솔
   { x1: 2.12, x2: 2.78, z1: -2.50, z2: -1.80 },    // 화분(창가)
