@@ -1319,26 +1319,26 @@ const fanLight = new THREE.PointLight(0xffe6c4, 0, 4.5, 2);
 fanLight.position.set(0, 2.25, 0.35); room.add(fanLight);
 
 // TV 화면 은은한 빛
-const tvLight = new THREE.PointLight(0x9fc0e0, 0.5, 3.2, 2);
-tvLight.position.set(2.4, 1.5, 0.4); room.add(tvLight);
+const tvLight = new THREE.PointLight(0x9fc0e0, 0.3, 3.2, 2);
+tvLight.position.set(2.58, 1.32, 0.30); room.add(tvLight);
 
 const MODES = {
   day: {
     skyTop: '#4a8ecb', skyBot: '#e2ecf1', fog: '#d9e6ec', exposure: 1.08,
     sunI: 3.6, sunC: '#fff2dc', hemiC: '#d6e8f8', hemiG: '#c0ad94', hemiI: 0.88, ambI: 0.2,
-    fillI: 0.66, coveI: 0, fanI: 0, lampI: 0, hallI: 0.35, tvI: 0.6,
+    fillI: 0.66, coveI: 0, fanI: 0, lampI: 0, hallI: 0.35, tvI: 0.18,
     led: 0.0, lampGlow: 0.03, fanGlow: 0.08, city: 'day', nearGlow: 0
   },
   warm: {
     skyTop: '#1c2b45', skyBot: '#c08b60', fog: '#4f4450', exposure: 1.1,
     sunI: 0.35, sunC: '#ffb27a', hemiC: '#4d6183', hemiG: '#2a231c', hemiI: 0.3, ambI: 0.11,
-    fillI: 0.08, coveI: 3, fanI: 9, lampI: 16, hallI: 8, tvI: 1.6,
+    fillI: 0.08, coveI: 3, fanI: 9, lampI: 16, hallI: 8, tvI: 0.5,
     led: 2.8, lampGlow: 2.6, fanGlow: 1.4, city: 'dusk', nearGlow: 1.1
   },
   cool: {
     skyTop: '#a8bbc9', skyBot: '#eef2f4', fog: '#dfe7ea', exposure: 0.98,
     sunI: 1.8, sunC: '#eef4ff', hemiC: '#dfeaf4', hemiG: '#c4bfb5', hemiI: 1.0, ambI: 0.34,
-    fillI: 0.72, coveI: 4, fanI: 4, lampI: 5, hallI: 2.5, tvI: 0.9,
+    fillI: 0.72, coveI: 4, fanI: 4, lampI: 5, hallI: 2.5, tvI: 0.28,
     led: 1.5, lampGlow: 1.2, fanGlow: 0.9, city: 'day', nearGlow: 0
   }
 };
