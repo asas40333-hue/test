@@ -1471,7 +1471,7 @@ function desiredFov() {
   const hf = clamp(viewHfov * fovScale, 24, 112);
   const ar = camera.aspect || 1.7;
   const vf = 2 * Math.atan(Math.tan(hf * Math.PI / 360) / ar) * 180 / Math.PI;
-  return clamp(vf, 20, 106);
+  return clamp(vf, 20, 92);
 }
 function applyCamera(dt) {
   camera.position.copy(cam.pos);
@@ -1743,6 +1743,7 @@ function init() {
   window.__room.state = () => ({
     view: currentView, floor: state.floor, artwall: state.artwall, light: state.light,
     fan: state.fan, walking, fov: +fovNow.toFixed(1),
+    fanAngle: fanBlades ? +fanBlades.rotation.y.toFixed(2) : 0,
     pos: [+cam.pos.x.toFixed(2), +cam.pos.y.toFixed(2), +cam.pos.z.toFixed(2)],
     yaw: +cam.yaw.toFixed(2), pitch: +cam.pitch.toFixed(2)
   });
