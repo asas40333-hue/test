@@ -115,7 +115,7 @@ footer{text-align:center;color:var(--muted);font-size:15px;padding:10px 16px 30p
 <section id="golf">
   <h2>⛳ 골프 라운드</h2>
   <div class="card" id="golfList"></div>
-  <p class="note">소요시간은 노션 기준(호텔 출발, 유료도로 제외)입니다. 요금·운영사는 노션에 아직 없고, 주말 파3는 아래에 따로 적었습니다(예약 없이 현장 접수).</p>
+  <p class="note">소요시간은 노션 기준(호텔 출발, 유료도로 제외)입니다. 그린피는 노션 2026.12.3 갱신분을 표기 그대로 옮겼고(‘+’ 금액은 항목 미기재), 운영사는 아직 비어 있습니다. 주말 파3는 아래에 따로 적었습니다(예약 없이 현장 접수).</p>
 </section>
 
 <section id="hotel">
@@ -195,6 +195,7 @@ footer{text-align:center;color:var(--muted);font-size:15px;padding:10px 16px 30p
     <div class="item todo"><b>확정된 것 · 남은 일</b></div>
     <div class="row"><span class="k">호텔 선 히토요시</span><span class="v">예약 그대로 유지 <span class="tag ok">확정</span></span></div>
     <div class="row"><span class="k">엔화 현금</span><span class="v">26만 엔 환전 완료 <span class="tag ok">완료</span></span></div>
+    <div class="row"><span class="k">그린피</span><span class="v">5라운드 요금 노션 정리 완료 <span class="tag ok">반영</span></span></div>
     <div class="row"><span class="k">2/11 이오다니 온천</span><span class="v">유황온천 당일 입욕 확정<br>11:00~17:00 · 1,200엔 <span class="tag ok">반영</span></span></div>
     <div class="row"><span class="k">주말 파3</span><span class="v">2/6~7 중 1~2회 (예약 없이 현장)</span></div>
     <div class="row"><span class="k">맛집·식사</span><span class="v">날짜별 미정</span></div>
@@ -212,7 +213,7 @@ footer{text-align:center;color:var(--muted);font-size:15px;padding:10px 16px 30p
 
 </main>
 
-<footer>노션 「2027년 2월 일본 골프여행」 페이지(2026.12.3 갱신 반영)를 옮긴 가이드입니다.<br>상기 일정은 변경될 수 있습니다.</footer>
+<footer>노션 「2027년 2월 일본 골프여행 (구마모토/가고시마)」 페이지(2026.12.3 갱신 반영)를 옮긴 가이드입니다.<br>상기 일정은 변경될 수 있습니다.</footer>
 
 <script>
 /* ===== 장소 (구글 지도 검색어는 일본어 이름) ===== */
@@ -233,9 +234,10 @@ function mapUrl(k){return P[k].url||('https://www.google.com/maps/search/?api=1&
 function dirUrl(a,b){return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(P[a].q)+'&destination='+encodeURIComponent(P[b].q)+'&travelmode=driving';}
 function mapBtn(k,label){return '<a class="btn map" href="'+mapUrl(k)+'" target="_blank" rel="noopener">📍 '+(label||P[k].ko)+'</a>';}
 function dirBtn(a,b,label){return '<a class="btn map" href="'+dirUrl(a,b)+'" target="_blank" rel="noopener">🧭 '+(label||'길찾기')+'</a>';}
-function golfItem(k,tee,from,dist){
+function golfItem(k,tee,from,dist,fee){
   return '<div class="item golf"><span class="t">'+tee+'</span> <b>⛳ '+P[k].ko+'</b>'+
     '<br>'+from+' 출발 '+dist+
+    (fee?'<br><b>그린피 '+fee+'</b>':'')+
     '<div class="btns">'+mapBtn(k,'골프장 지도')+dirBtn(fromKey[from],k,'숙소에서 길찾기')+'</div></div>';
 }
 var fromKey = {'오가노야도':'ogano','슈퍼호텔 기리시마':'superh'};
@@ -256,12 +258,12 @@ var DAYS = [
    '<div class="btns">'+dirBtn('airport','ogano')+'</div></div>'+
    stayItem('ogano','히토요시온천 · 1박')},
  {d:'2027-02-04', w:'목', title:'체리골프 히토요시 → 기리시마로 이동', html:
-   golfItem('cherry','09:30','오가노야도','약 9분 · 3.6km')+
+   golfItem('cherry','09:30','오가노야도','약 9분 · 3.6km','5,500엔 · 스루플레이/점심불포함')+
    '<div class="item move"><b>🚗 히토요시 → 기리시마 이동</b><br>소요시간은 노션에 없음 <span class="tag no">확인 필요</span>'+
    '<div class="btns">'+dirBtn('cherry','superh','골프장 → 슈퍼호텔')+'</div></div>'+
    stayItem('superh','오늘부터 7박 (2/4~2/11) · 무료 조식 · 천연온천')},
  {d:'2027-02-05', w:'금', title:'다카치호 컨트리클럽', html:
-   golfItem('takachiho','10:09','슈퍼호텔 기리시마','약 32분 · 19.5km')+stayItem('superh')},
+   golfItem('takachiho','10:09','슈퍼호텔 기리시마','약 32분 · 19.5km','7,300엔 / +1,100엔')+stayItem('superh')},
  {d:'2027-02-06', w:'토', title:'주말 · 파3 + 관광·휴식', html:
    par3Item('2/6(토) 또는 2/7(일) 중 1~2회 · 유동')+
    '<div class="item todo"><b>관광 후보</b> · ① 기리시마 신궁·마루오 온천 ② 센간엔·사쿠라지마<br><a href="#open">후보 자세히 보기 →</a></div>'+stayItem('superh')},
@@ -269,12 +271,12 @@ var DAYS = [
    par3Item('토요일에 못 했으면 일요일에 · 유동')+
    '<div class="item todo"><b>관광 후보</b> · 토요일에 가지 않은 쪽을 고르면 됩니다.<br><a href="#open">후보 자세히 보기 →</a></div>'+stayItem('superh')},
  {d:'2027-02-08', w:'월', title:'미조베 컨트리클럽', html:
-   golfItem('mizobe','09:24','슈퍼호텔 기리시마','약 35분 · 18.6km')+stayItem('superh')},
+   golfItem('mizobe','09:24','슈퍼호텔 기리시마','약 35분 · 18.6km','8,080엔 / +880엔 · 점심불포함')+stayItem('superh')},
  {d:'2027-02-09', w:'화', title:'가고시마 국제골프클럽', html:
-   golfItem('kagoint','09:33','슈퍼호텔 기리시마','약 23분 · 13.3km')+
+   golfItem('kagoint','09:33','슈퍼호텔 기리시마','약 23분 · 13.3km','8,000엔 / +1,100엔')+
    '<div class="item plain">💳 오늘 호텔 선 히토요시 숙박비 ¥14,789 후불 결제일 (노션 기준)</div>'+stayItem('superh')},
  {d:'2027-02-10', w:'수', title:'가모우 컨트리클럽 (마지막 확정 라운드)', html:
-   golfItem('gamou','09:31','슈퍼호텔 기리시마','약 43분 · 30.7km')+stayItem('superh','기리시마 마지막 밤')},
+   golfItem('gamou','09:31','슈퍼호텔 기리시마','약 43분 · 30.7km','9,300엔')+stayItem('superh','기리시마 마지막 밤')},
  {d:'2027-02-11', w:'목', title:'체크아웃 → 이오다니 유황온천 → 히토요시 (건국기념일 공휴일)', html:
    '<div class="item move"><b>🚗 슈퍼호텔 기리시마 → 기리시마 호텔</b><br>체크아웃 후 출발 · 약 28분 · 19.8km'+
    '<div class="btns">'+dirBtn('superh','onsen','온천까지 길찾기')+'</div></div>'+
@@ -296,12 +298,12 @@ var DAYS = [
 ];
 
 var GOLF = [
- ['2/4(목)','cherry','09:30','오가노야도에서 약 9분 · 3.6km'],
- ['2/5(금)','takachiho','10:09','슈퍼호텔에서 약 32분 · 19.5km'],
- ['2/8(월)','mizobe','09:24','슈퍼호텔에서 약 35분 · 18.6km'],
- ['2/9(화)','kagoint','09:33','슈퍼호텔에서 약 23분 · 13.3km'],
- ['2/10(수)','gamou','09:31','슈퍼호텔에서 약 43분 · 30.7km'],
- ['2/6(토)·2/7(일)','bayside','파3 (선택)','슈퍼호텔에서 약 30분 · 16.4km · 예약 없이 선착순']
+ ['2/4(목)','cherry','09:30','오가노야도에서 약 9분 · 3.6km','5,500엔 · 스루플레이/점심불포함'],
+ ['2/5(금)','takachiho','10:09','슈퍼호텔에서 약 32분 · 19.5km','7,300엔 / +1,100엔'],
+ ['2/8(월)','mizobe','09:24','슈퍼호텔에서 약 35분 · 18.6km','8,080엔 / +880엔 · 점심불포함'],
+ ['2/9(화)','kagoint','09:33','슈퍼호텔에서 약 23분 · 13.3km','8,000엔 / +1,100엔'],
+ ['2/10(수)','gamou','09:31','슈퍼호텔에서 약 43분 · 30.7km','9,300엔'],
+ ['2/6(토)·2/7(일)','bayside','파3 (선택)','슈퍼호텔에서 약 30분 · 16.4km · 예약 없이 선착순','주말 3,000엔(18홀·우동·커피 포함)']
 ];
 
 var HOTELS = [
@@ -336,7 +338,7 @@ DAYS.forEach(function(x,i){
   dayList.appendChild(el);
 });
 document.getElementById('golfList').innerHTML=GOLF.map(function(g){
-  return '<div class="item golf"><b>'+g[0]+' · '+g[2]+'</b><br>'+P[g[1]].ko+'<br><span style="color:var(--muted)">'+g[3]+'</span><div class="btns">'+mapBtn(g[1],'지도')+'</div></div>';
+  return '<div class="item golf"><b>'+g[0]+' · '+g[2]+'</b><br>'+P[g[1]].ko+'<br><span style="color:var(--muted)">'+g[3]+'</span>'+(g[4]?'<br><b>그린피 '+g[4]+'</b>':'')+'<div class="btns">'+mapBtn(g[1],'지도')+'</div></div>';
 }).join('');
 document.getElementById('hotelList').innerHTML=HOTELS.map(function(h){
   return '<div class="card"><div class="item stay"><b>🏨 '+P[h[0]].ko+'</b><br>'+h[1]+'<br>'+h[2]+'</div><div class="btns">'+mapBtn(h[0],'지도')+
