@@ -108,7 +108,7 @@ footer{text-align:center;color:var(--muted);font-size:15px;padding:10px 16px 30p
 <section id="days">
   <button class="today-btn" id="todayBtn" type="button" hidden>오늘 일정으로 바로 가기</button>
   <h2>📅 날짜별 일정</h2>
-  <p class="note">노션 일정표(2026.12.2 갱신 반영)를 옮겼습니다. 지도 버튼을 누르면 구글 지도가 열립니다. 일정은 바뀔 수 있습니다.</p>
+  <p class="note">노션 일정표(2026.12.3 갱신 반영)를 옮겼습니다. 지도 버튼을 누르면 구글 지도가 열립니다. 일정은 바뀔 수 있습니다.</p>
   <div id="dayList"></div>
 </section>
 
@@ -195,6 +195,7 @@ footer{text-align:center;color:var(--muted);font-size:15px;padding:10px 16px 30p
     <div class="item todo"><b>확정된 것 · 남은 일</b></div>
     <div class="row"><span class="k">호텔 선 히토요시</span><span class="v">예약 그대로 유지 <span class="tag ok">확정</span></span></div>
     <div class="row"><span class="k">엔화 현금</span><span class="v">26만 엔 환전 완료 <span class="tag ok">완료</span></span></div>
+    <div class="row"><span class="k">2/11 이오다니 온천</span><span class="v">유황온천 당일 입욕 확정<br>11:00~17:00 · 1,200엔 <span class="tag ok">반영</span></span></div>
     <div class="row"><span class="k">주말 파3</span><span class="v">2/6~7 중 1~2회 (예약 없이 현장)</span></div>
     <div class="row"><span class="k">맛집·식사</span><span class="v">날짜별 미정</span></div>
     <div class="row"><span class="k">항공 요금</span><span class="v">정리 전</span></div>
@@ -211,7 +212,7 @@ footer{text-align:center;color:var(--muted);font-size:15px;padding:10px 16px 30p
 
 </main>
 
-<footer>노션 「2027년 2월 일본 골프여행」 페이지(2026.12.2 갱신 반영)를 옮긴 가이드입니다.<br>상기 일정은 변경될 수 있습니다.</footer>
+<footer>노션 「2027년 2월 일본 골프여행」 페이지(2026.12.3 갱신 반영)를 옮긴 가이드입니다.<br>상기 일정은 변경될 수 있습니다.</footer>
 
 <script>
 /* ===== 장소 (구글 지도 검색어는 일본어 이름) ===== */
@@ -220,6 +221,7 @@ var P = {
   ogano:    {ko:'히토요시온천 오가노야도', q:'人吉温泉 おおがの宿'},
   cherry:   {ko:'체리골프 히토요시', q:'チェリーゴルフ人吉コース'},
   superh:   {ko:'슈퍼호텔 기리시마', q:'スーパーホテル霧島天然温泉'},
+  onsen:    {ko:'기리시마 호텔 이오다니 정원 대욕장', q:'霧島ホテル 硫黄谷庭園大浴場'},
   takachiho:{ko:'다카치호 컨트리클럽', q:'高千穂カントリークラブ 霧島'},
   mizobe:   {ko:'미조베 컨트리클럽', q:'溝辺カントリークラブ'},
   kagoint:  {ko:'가고시마 국제골프클럽', q:'鹿児島国際ゴルフ倶楽部'},
@@ -273,10 +275,18 @@ var DAYS = [
    '<div class="item plain">💳 오늘 호텔 선 히토요시 숙박비 ¥14,789 후불 결제일 (노션 기준)</div>'+stayItem('superh')},
  {d:'2027-02-10', w:'수', title:'가모우 컨트리클럽 (마지막 확정 라운드)', html:
    golfItem('gamou','09:31','슈퍼호텔 기리시마','약 43분 · 30.7km')+stayItem('superh','기리시마 마지막 밤')},
- {d:'2027-02-11', w:'목', title:'기리시마 → 히토요시 이동 (건국기념일 공휴일)', html:
-   '<div class="item move"><b>🚗 슈퍼호텔 기리시마 → 호텔 선 히토요시</b><br>약 1시간 2분 · 68.2km · 오후는 자유시간'+
-   '<div class="btns">'+dirBtn('superh','sun')+'</div></div>'+
-   '<div class="item plain">🎌 일본 건국기념일 공휴일입니다. 관광지·도로가 붐빌 수 있습니다.</div>'+
+ {d:'2027-02-11', w:'목', title:'체크아웃 → 이오다니 유황온천 → 히토요시 (건국기념일 공휴일)', html:
+   '<div class="item move"><b>🚗 슈퍼호텔 기리시마 → 기리시마 호텔</b><br>체크아웃 후 출발 · 약 28분 · 19.8km'+
+   '<div class="btns">'+dirBtn('superh','onsen','온천까지 길찾기')+'</div></div>'+
+   '<div class="item stay"><span class="t">11:00</span> <b>♨️ 기리시마 호텔 이오다니 정원 대욕장</b>'+
+   '<br>유황온천 당일 입욕 · 11:00~17:00 · 성인 1,200엔'+
+   '<br>예약 없이 프런트 접수 · 수건 무료 대여(바스타월 유료) · 사우나 무료'+
+   '<br>14개 원천 · 4가지 온천수(유황·명반·염류·철천) · 원천을 그대로 흘려보내는 방식'+
+   '<br><span style="color:var(--muted)">여성 전용 姫湯·남성 전용 殿湯이 따로 있고 가운데 대욕조는 혼욕 · 건국기념일 공휴일이라 일찍 마감될 수 있어 11:00 도착 권장 · 매주 수요일만 殿湯·姫湯 운영(2/11은 목요일)</span>'+
+   '<div class="btns">'+mapBtn('onsen','온천 지도')+'</div></div>'+
+   '<div class="item move"><b>🚗 기리시마 호텔 → 호텔 선 히토요시</b><br>약 1시간 10분 · 71.0km · 유료도로 이용(ETC 없음, 현금/카드) → 15:00 체크인'+
+   '<div class="btns">'+dirBtn('onsen','sun','호텔까지 길찾기')+'</div></div>'+
+   '<div class="item plain">🎌 일본 건국기념일 공휴일입니다. 온천·도로가 붐빌 수 있습니다. 오후는 히토요시에서 자유시간으로 둡니다.</div>'+
    stayItem('sun','1박 · 아고다 예약 확정 (흡연 트리플 스탠다드 + 트윈 베드 요청 그대로)<div class="btns"><a class="btn tel" href="tel:+81966227741">📞 +81-966-22-7741</a></div>')},
  {d:'2027-02-12', w:'금', title:'귀국', html:
    '<div class="item plain"><b>오전 라운드 없음</b> · 호텔에서 여유 있게 아침을 보내고 공항으로 이동합니다 (구마 CC 제외)</div>'+
