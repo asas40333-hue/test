@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0a07">
+<title>AI 관상 & 오늘의 지갑 열 상 판독기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0a07; --bg2:#17110b; --gold:#e3bd5b; --gold2:#f6dc8f; --gold3:#a8812c;
+  --ink:#f7efdc; --dim:#c9b994; --red:#c8312b; --hanji:#efe3c6;
+  --serif:"Noto Serif KR","Nanum Myeongjo",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:19px}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;min-height:100vh;
+  background-image:radial-gradient(ellipse at 50% -10%,rgba(227,189,91,.18),transparent 60%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .75 0 0 0 0 .4 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:520px;margin:0 auto;padding:18px 16px 40px}
+header{text-align:center;padding:10px 0 16px}
+.badge{display:inline-block;border:1px solid var(--gold3);color:var(--gold);font-size:.78rem;letter-spacing:.2em;padding:3px 12px;border-radius:99px}
+h1{font-family:var(--serif);font-weight:900;font-size:1.75rem;line-height:1.3;margin-top:10px;
+  background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 small{display:block;font-size:1.05rem;color:var(--gold);-webkit-text-fill-color:var(--gold);margin-top:2px}
+.sub{color:var(--dim);font-size:.9rem;margin-top:6px}
+
+/* 스캔 화면 */
+.stage{position:relative;aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:#000;
+  border:2px solid var(--gold3);box-shadow:0 0 0 6px rgba(227,189,91,.08),0 18px 50px rgba(0,0,0,.6)}
+.stage video,.stage img.src{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mirror{transform:scaleX(-1)}
+.guide{position:absolute;left:50%;top:46%;width:62%;aspect-ratio:3/4;transform:translate(-50%,-50%);
+  border:3px dashed rgba(246,220,143,.7);border-radius:50%;pointer-events:none}
+.corner{position:absolute;width:34px;height:34px;border:4px solid var(--gold);pointer-events:none}
+.c1{top:12px;left:12px;border-right:0;border-bottom:0;border-radius:10px 0 0 0}
+.c2{top:12px;right:12px;border-left:0;border-bottom:0;border-radius:0 10px 0 0}
+.c3{bottom:12px;left:12px;border-right:0;border-top:0;border-radius:0 0 0 10px}
+.c4{bottom:12px;right:12px;border-left:0;border-top:0;border-radius:0 0 10px 0}
+.placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  text-align:center;padding:24px;background:radial-gradient(circle at 50% 40%,#2a1f12,#0b0805)}
+.placeholder .face{font-size:4.2rem;filter:drop-shadow(0 0 18px rgba(227,189,91,.4))}
+.placeholder p{color:var(--dim);font-size:.95rem}
+.msg{position:absolute;left:12px;right:12px;bottom:14px;background:rgba(13,10,7,.85);border:1px solid var(--gold3);
+  border-radius:14px;padding:10px 12px;font-size:.88rem;color:var(--gold2);text-align:center;display:none}
+.msg.on{display:block}
+
+/* 레이저 */
+.scan{position:absolute;inset:0;display:none;pointer-events:none}
+.scan.on{display:block}
+.scan .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(227,189,91,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(227,189,91,.16) 1px,transparent 1px);
+  background-size:28px 28px;animation:fade 2s ease}
+.laser{position:absolute;left:-5%;right:-5%;height:4px;top:0;background:#ff3b30;
+  box-shadow:0 0 14px 4px rgba(255,59,48,.85),0 0 40px 12px rgba(255,59,48,.35);animation:laser 2s ease-in-out forwards}
+.laser::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:70px;background:linear-gradient(0deg,rgba(255,59,48,.28),transparent)}
+@keyframes laser{0%{top:0}50%{top:calc(100% - 4px)}100%{top:0}}
+@keyframes fade{0%{opacity:0}20%{opacity:1}100%{opacity:.6}}
+.dot{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid var(--gold2);
+  box-shadow:0 0 10px var(--gold);opacity:0;animation:pop .4s forwards}
+@keyframes pop{0%{opacity:0;transform:scale(2.4)}100%{opacity:1;transform:scale(1)}}
+.scantext{position:absolute;left:0;right:0;top:14px;text-align:center}
+.scantext span{display:inline-block;background:rgba(0,0,0,.72);color:var(--gold2);font-weight:800;font-size:1rem;
+  padding:7px 14px;border-radius:99px;border:1px solid var(--gold3)}
+.pct{position:absolute;right:16px;bottom:16px;font-family:var(--serif);font-weight:900;font-size:2rem;color:var(--gold2);text-shadow:0 0 12px #000}
+
+/* 버튼 */
+.row{display:flex;gap:10px;margin-top:12px}
+button,.btn{font-family:var(--sans);font-size:1.05rem;font-weight:800;border-radius:16px;border:0;cursor:pointer;
+  padding:16px 14px;min-height:58px;display:flex;align-items:center;justify-content:center;gap:8px;flex:1;color:var(--ink)}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.45}
+.primary{background:linear-gradient(180deg,var(--gold2),var(--gold) 50%,var(--gold3));color:#1d1408;font-size:1.3rem;
+  font-family:var(--serif);font-weight:900;min-height:70px;box-shadow:0 8px 24px rgba(227,189,91,.3),inset 0 1px 0 rgba(255,255,255,.6);margin-top:14px;width:100%}
+.tight{font-size:.92rem;padding:14px 6px;white-space:nowrap;letter-spacing:-.02em}
+.ghost{background:#1e170e;border:1.5px solid var(--gold3);color:var(--gold2)}
+.name{width:100%;margin-top:14px;font-size:1.1rem;padding:15px 16px;border-radius:16px;border:1.5px solid var(--gold3);
+  background:#140f09;color:var(--ink);font-family:var(--sans)}
+.name::placeholder{color:#8b7b5a}
+.note{color:#9d8d6b;font-size:.8rem;text-align:center;margin-top:12px}
+
+/* 한지 카드 */
+.hanji{position:relative;background:var(--hanji);color:#2a1d0e;border-radius:18px;padding:20px 18px;margin-top:16px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .6' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .22 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23f)'/%3E%3C/svg%3E");
+  box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 0 0 1px rgba(120,80,30,.25),inset 0 0 40px rgba(150,100,40,.2)}
+.hanji h3{font-family:var(--serif);font-weight:900;font-size:1.2rem;color:#5a3a12;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.hanji h3::before{content:"";width:6px;height:22px;background:var(--red);border-radius:2px}
+.dark{background:linear-gradient(180deg,#1d160d,#120d08);border:1.5px solid var(--gold3);border-radius:18px;padding:20px 18px;margin-top:16px}
+.dark h3{font-family:var(--serif);font-weight:900;font-size:1.2rem;color:var(--gold2);margin-bottom:10px}
+
+/* 리포트 */
+#report{display:none}
+#report.on{display:block;animation:rise .6s ease}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.photo{position:relative;border-radius:20px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 0 0 6px rgba(227,189,91,.12)}
+.photo img{display:block;width:100%}
+.photo .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent);
+  font-family:var(--serif);font-weight:900;font-size:1.4rem;color:var(--gold2)}
+.seal{position:absolute;top:14px;right:14px;width:86px;height:86px;border:4px solid var(--red);border-radius:12px;color:var(--red);
+  font-family:var(--serif);font-weight:900;font-size:1.15rem;line-height:1.15;display:flex;align-items:center;justify-content:center;text-align:center;
+  background:rgba(239,227,198,.88);transform:rotate(-12deg) scale(2.4);opacity:0;animation:stamp .5s .35s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes stamp{to{transform:rotate(-12deg) scale(1);opacity:1}}
+.animal{font-family:var(--serif);font-weight:900;font-size:1.6rem;color:#3d2508}
+.animal-desc{font-size:1.02rem;margin-top:4px}
+.wallet{text-align:center}
+.wallet .big{font-family:var(--serif);font-weight:900;font-size:4.2rem;line-height:1;color:var(--gold2);text-shadow:0 0 24px rgba(227,189,91,.45)}
+.wallet .big small{font-size:1.8rem}
+.bar{height:18px;border-radius:99px;background:#2c2215;overflow:hidden;margin:14px 0 12px;border:1px solid #4a3a20}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#6b8f3a,#e3bd5b 55%,#e2482f);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.verdict{font-family:var(--serif);font-weight:900;font-size:1.45rem;color:var(--ink)}
+.verdict-desc{color:var(--dim);font-size:1rem;margin-top:6px}
+.feat{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;font-size:1.02rem}
+.feat b{font-family:var(--serif);color:#7a1f15;white-space:nowrap}
+.stars{display:grid;gap:10px}
+.stars div{display:flex;justify-content:space-between;align-items:center;font-size:1.05rem;font-weight:700}
+.stars span{color:var(--gold);font-size:1.35rem;letter-spacing:2px}
+.rx{display:grid;gap:12px;font-size:1.03rem}
+.rx div{display:flex;gap:10px}
+.rx em{font-style:normal;flex:none;background:#5a3a12;color:var(--hanji);font-size:.82rem;font-weight:800;padding:3px 9px;border-radius:8px;height:fit-content;margin-top:2px}
+.toast-line{font-family:var(--serif);font-weight:900;font-size:1.25rem;color:#7a1f15;text-align:center;margin-top:4px}
+
+/* 순위 */
+.board{display:grid;gap:10px}
+.board .it{display:flex;align-items:center;gap:12px;background:#0f0b07;border:1px solid #3b2e19;border-radius:14px;padding:10px 12px}
+.board .it.top{border-color:var(--red);background:linear-gradient(90deg,rgba(200,49,43,.22),#0f0b07)}
+.board .rk{font-family:var(--serif);font-weight:900;font-size:1.3rem;color:var(--gold);width:28px;text-align:center}
+.board img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--gold3)}
+.board .nm{flex:1;font-weight:800;font-size:1.05rem}
+.board .nm small{display:block;color:var(--dim);font-weight:600;font-size:.82rem}
+.board .pc{font-family:var(--serif);font-weight:900;font-size:1.4rem;color:var(--gold2)}
+.board .empty{color:var(--dim);text-align:center;font-size:.95rem;padding:6px}
+.linkbtn{background:none;border:0;color:#9d8d6b;font-size:.85rem;text-decoration:underline;min-height:auto;padding:8px;margin:8px auto 0;display:block;flex:none}
+footer{text-align:center;color:#7d6f52;font-size:.78rem;margin-top:26px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">相 · 觀 · 錢</span>
+    <h1>AI 관상 &amp;<small>오늘의 지갑 열 상 판독기</small></h1>
+    <p class="sub">얼굴을 비추면 오늘 밤 계산할 상을 판독합니다</p>
+  </header>
+
+  <!-- 스캔 화면 -->
+  <section id="scanView">
+    <div class="stage" id="stage">
+      <video id="video" playsinline muted autoplay></video>
+      <img class="src" id="srcImg" alt="" hidden>
+      <div class="placeholder" id="ph">
+        <div class="face">🧑‍🦲</div>
+        <p>카메라를 켜고 얼굴을<br>타원 안에 맞춰 주세요</p>
+        <button class="ghost" id="camOn" style="flex:none;padding:14px 26px">📷 카메라 켜기</button>
+      </div>
+      <div class="guide" id="guide" hidden></div>
+      <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+      <div class="scan" id="scan"><div class="grid"></div><div class="laser"></div><div class="scantext"><span id="scanText">관상 판독 중…</span></div><div class="pct" id="scanPct">0%</div></div>
+      <div class="msg" id="msg"></div>
+    </div>
+
+    <input class="name" id="name" maxlength="10" placeholder="이름 또는 별명 (선택)" autocomplete="off">
+    <button class="primary" id="scanBtn">🔍 관상 스캔하기</button>
+    <div class="row">
+      <button class="ghost tight" id="flip" style="flex:.8">🔄 앞/뒤 전환</button>
+      <button class="ghost tight" id="upload" style="flex:1.2">🖼️ 사진 올려서 보기</button>
+    </div>
+    <input type="file" id="file" accept="image/*" hidden>
+    <p class="note">사진은 이 휴대폰 안에서만 처리되고 어디에도 전송되지 않습니다.</p>
+
+    <div class="dark" id="boardBox">
+      <h3>🏆 오늘 밤 지갑 열 상 순위</h3>
+      <div class="board" id="board"></div>
+      <button class="linkbtn" id="clearBoard">순위 비우기</button>
+    </div>
+  </section>
+
+  <!-- 리포트 -->
+  <section id="report">
+    <div class="photo"><img id="shot" alt="판독한 얼굴"><div class="seal" id="seal">判讀<br>完了</div><div class="cap" id="cap"></div></div>
+
+    <div class="dark wallet">
+      <h3>💳 오늘의 지갑 열 확률</h3>
+      <div class="big"><span id="walletNum">0</span><small>%</small></div>
+      <div class="bar"><i id="walletBar"></i></div>
+      <div class="verdict" id="verdict"></div>
+      <p class="verdict-desc" id="verdictDesc"></p>
+    </div>
+
+    <div class="hanji">
+      <h3>관상 유형</h3>
+      <div class="animal" id="animal"></div>
+      <p class="animal-desc" id="animalDesc"></p>
+    </div>
+
+    <div class="hanji">
+      <h3>부위별 판독</h3>
+      <div class="feat" id="feat"></div>
+    </div>
+
+    <div class="dark">
+      <h3>🌙 오늘 밤 운세</h3>
+      <div class="stars" id="stars"></div>
+    </div>
+
+    <div class="hanji">
+      <h3>오늘의 처방</h3>
+      <div class="rx" id="rx"></div>
+      <p class="toast-line" id="toast" style="margin-top:14px"></p>
+    </div>
+
+    <div class="row" style="margin-top:18px">
+      <button class="ghost" id="save">📥 결과 저장·공유</button>
+      <button class="ghost" id="again">🔁 다시 찍기</button>
+    </div>
+    <button class="primary" id="next">👉 다음 사람 판독하기</button>
+  </section>
+
+  <footer>재미로 보는 관상입니다. 실제 성격·운세와 관계없어요.<br>계산은 사이좋게 나눠 내세요 🍻</footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const video = $('video'), srcImg = $('srcImg');
+let stream = null, facing = 'user', source = null, busy = false, lastResult = null;
+
+/* ---------- 판독 문구 ---------- */
+const ANIMALS = [
+  ['🐯 호랑이상','눈빛에 결단력이 있어 "오늘은 내가 낸다"를 말로 끝내지 않는 상입니다.'],
+  ['🐶 강아지상','누구에게나 다정해서, 분위기에 휩쓸려 카드를 먼저 꺼내기 쉬운 상입니다.'],
+  ['🐱 고양이상','도도해 보이지만 계산대 앞에서는 은근히 의리를 챙기는 상입니다.'],
+  ['🐻 곰상','듬직한 인상에 사람이 모이는 상. 모인 사람만큼 영수증도 길어집니다.'],
+  ['🦊 여우상','눈치가 빨라 계산 타이밍을 귀신같이 아는 상입니다. 피할지 잡을지는 본인 마음.'],
+  ['🦌 사슴상','맑은 눈망울 덕에 "괜찮아, 내가 낼게"가 유난히 잘 어울리는 상입니다.'],
+  ['🐰 토끼상','귀여움으로 얻어먹을 확률이 높지만 마음이 약해 결국 2차를 쏘는 상입니다.'],
+  ['🦖 공룡상','존재감이 커서 자리에 있기만 해도 "형님(언니)이 사시는 거죠?" 소리를 듣는 상입니다.'],
+  ['🦦 수달상','손재주와 살림 감각이 좋아 N빵 계산을 1원 단위까지 맞추는 상입니다.'],
+  ['🦉 부엉이상','밤이 깊을수록 눈이 빛나는 상. 마지막 한 잔 계산의 주인공이 되기 쉽습니다.'],
+  ['🐼 판다상','보기만 해도 기분 좋아지는 복상. 오늘 자리의 행운 담당입니다.'],
+  ['🐺 늑대상','의리 하나는 타고난 상. 친구 지갑이 얇으면 말없이 자기 카드를 내밉니다.']
+];
+const FEATS = {
+  '이마':['넓고 환해 재물 창고가 큰 이마입니다.','반듯해 약속을 잘 지키는 이마. "다음엔 내가"가 진짜로 지켜집니다.','빛이 나는 이마. 조명 덕도 있지만 오늘 운이 좋습니다.','생각이 깊은 이마. 메뉴판 가격을 먼저 보는 신중함이 보입니다.'],
+  '눈':['눈웃음에 정이 많아 계산서를 보면 마음이 약해집니다.','눈빛이 또렷해 사람을 잘 알아보는 눈. 오늘 물주가 누군지 이미 알고 있습니다.','눈매가 시원해 통이 큰 눈입니다. 안주 추가를 망설이지 않습니다.','살짝 처진 눈꼬리가 순한 인상. 얻어먹어도 미움받지 않는 눈입니다.'],
+  '코':['콧대가 곧아 자존심이 지갑을 엽니다.','콧망울이 도톰한 재물 코. 들어온 돈이 쉽게 나가지 않습니다… 오늘만 빼고.','코끝이 둥글어 인복이 많은 코. 누군가 대신 내줄 수도 있습니다.','균형 잡힌 코. N빵 비율을 가장 공정하게 정하는 상입니다.'],
+  '입':['입꼬리가 올라가 말로 분위기를 살리는 입. 건배사는 맡겨 두세요.','입술이 야무져 "잘 먹었습니다"를 가장 맛깔나게 하는 입입니다.','입이 커서 먹을 복이 많습니다. 먹은 만큼 낼 각오도 필요합니다.','말수가 적은 듯 무게 있는 입. 한마디로 계산을 정리합니다.'],
+  '귀':['귓불이 도톰한 복귀. 오늘 들어올 돈이 나갈 돈보다 많습니다.','귀가 반듯해 남의 말을 잘 듣는 상. "한 잔 더?" 소리에 약합니다.','귀가 밝아 계산서 출력 소리를 1등으로 듣는 상입니다.']
+};
+const TIERS = [
+  [85,'💳 오늘 계산대 앞에 설 상','지갑이 이미 반쯤 열려 있습니다. 오늘의 물주 1순위 후보입니다.'],
+  [65,'🍻 2차는 내가 쏠 상','1차는 버텨도 2차 계산서는 피하기 어렵습니다.'],
+  [40,'🧮 N빵이 정확한 상','계산은 공평하게. 계좌번호부터 꺼내 두세요.'],
+  [20,'🚻 계산 타이밍에 화장실 가는 상','타이밍 감각이 예술입니다. 들키지만 마세요.'],
+  [0,'🙏 얻어먹고 인사 잘하는 상','오늘은 얻어먹는 날. 대신 "잘 먹었습니다!"를 크게 외쳐 주세요.']
+];
+const STAR_KEYS = ['💰 재물운','🍶 술복','🗣️ 입담운','🏠 무사 귀가운'];
+const SNACK = ['바삭한 노가리','매콤 닭발','두부김치','계란말이','골뱅이 소면','모둠전','오뎅탕','먹태와 청양마요','감자전','육전','순대볶음','치즈 계란찜'];
+const TIPS = ['계산서가 오면 3초간 휴대폰을 보세요.','오늘은 물을 한 잔씩 사이사이에 드세요.','오른쪽에 앉은 분께 술을 한 잔 따라 드리면 운이 열립니다.','가방을 무릎 위에 두면 지갑이 덜 열립니다.','첫 잔은 천천히, 건배는 크게.','오늘은 칭찬을 먼저 하면 안주가 따라옵니다.','2차 이야기가 나오면 일단 신발 끈부터 묶으세요.','택시 앱을 미리 켜 두면 귀가운이 두 배가 됩니다.'];
+const TOASTS = [['오늘','오늘처럼만!'],['지화자','좋다!'],['위하여','위하여!'],['우리의','앞날을 위하여!'],['청바지','청춘은 바로 지금!'],['당신','멋져!'],['사이다','사랑하자 이 세상 다 같이!'],['나가자','나라를 위해 가정을 위해 자신을 위해!']];
+const SCAN_LINES = ['이마의 재물 창고 측정 중…','눈썹 결제 의지 판독 중…','콧망울 지갑 두께 계산 중…','입꼬리 계산서 반응 분석 중…','귓불 복 지수 확인 중…','관상 데이터 대조 중…'];
+
+/* ---------- 카메라 ---------- */
+function msg(t){ const m=$('msg'); m.textContent=t||''; m.classList.toggle('on',!!t); }
+function stopCam(){ if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; } }
+async function startCam(){
+  msg('');
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    msg('이 브라우저에서는 카메라를 쓸 수 없어요. "사진 올려서 보기"를 눌러 주세요.'); return false;
+  }
+  stopCam();
+  try{
+    stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1280},height:{ideal:1280}},audio:false});
+    video.srcObject = stream; await video.play().catch(()=>{});
+    video.classList.toggle('mirror', facing==='user');
+    video.hidden=false; srcImg.hidden=true; $('ph').hidden=true; $('guide').hidden=false;
+    source='cam'; return true;
+  }catch(e){
+    msg(e && e.name==='NotAllowedError' ? '카메라 권한이 막혀 있어요. 주소창의 설정에서 허용하거나 "사진 올려서 보기"를 눌러 주세요.' : '카메라를 켜지 못했어요. "사진 올려서 보기"를 눌러 주세요.');
+    return false;
+  }
+}
+$('camOn').onclick = startCam;
+$('flip').onclick = async ()=>{ if(busy) return; facing = facing==='user' ? 'environment' : 'user'; await startCam(); };
+$('upload').onclick = ()=>{ if(!busy) $('file').click(); };
+$('file').onchange = e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const url=URL.createObjectURL(f);
+  srcImg.onload=()=>{ stopCam(); video.hidden=true; srcImg.hidden=false; $('ph').hidden=true; $('guide').hidden=false; source='img'; msg(''); };
+  srcImg.src=url; e.target.value='';
+};
+
+/* ---------- 촬영 (3:4로 자르기) ---------- */
+function capture(){
+  const el = source==='cam' ? video : srcImg;
+  const w = source==='cam' ? video.videoWidth : srcImg.naturalWidth;
+  const h = source==='cam' ? video.videoHeight : srcImg.naturalHeight;
+  if(!w||!h) return null;
+  let cw=w, ch=w*4/3; if(ch>h){ ch=h; cw=h*3/4; }
+  const sx=(w-cw)/2, sy=(h-ch)/2;
+  const c=document.createElement('canvas'); c.width=720; c.height=960;
+  const x=c.getContext('2d');
+  if(source==='cam' && facing==='user'){ x.translate(720,0); x.scale(-1,1); }
+  x.drawImage(el,sx,sy,cw,ch,0,0,720,960);
+  return c;
+}
+
+/* ---------- 시드 난수 ---------- */
+function seedOf(c, name){
+  const s=document.createElement('canvas'); s.width=s.height=16;
+  const x=s.getContext('2d'); x.drawImage(c,0,0,16,16);
+  const d=x.getImageData(0,0,16,16).data;
+  let h=2166136261;
+  const mix=v=>{ h^=v; h=Math.imul(h,16777619)>>>0; };
+  for(let i=0;i<d.length;i+=4) mix((d[i]+d[i+1]+d[i+2])>>2);
+  for(const ch of (name||'')+new Date().toDateString()) mix(ch.charCodeAt(0));
+  return h;
+}
+function rng(seed){ let a=seed>>>0; return ()=>{ a=(a+0x6D2B79F5)>>>0; let t=a; t=Math.imul(t^t>>>15,t|1); t^=t+Math.imul(t^t>>>7,t|61); return ((t^t>>>14)>>>0)/4294967296; }; }
+const pick=(r,arr)=>arr[Math.floor(r()*arr.length)];
+
+function makeResult(c, name){
+  const r=rng(seedOf(c,name));
+  const pct = Math.round(5 + Math.pow(r(),0.85)*94);
+  const tier = TIERS.find(t=>pct>=t[0]);
+  const feats = Object.keys(FEATS).sort(()=>r()-.5).slice(0,4).map(k=>[k,pick(r,FEATS[k])]);
+  const stars = STAR_KEYS.map(k=>[k, 1+Math.floor(r()*5)]);
+  return { name:name||'', pct, tier, animal:pick(r,ANIMALS), feats, stars,
+    snack:pick(r,SNACK), tip:pick(r,TIPS), toast:pick(r,TOASTS), lucky:1+Math.floor(r()*9) };
+}
+
+/* ---------- 스캔 연출 ---------- */
+$('scanBtn').onclick = async ()=>{
+  if(busy) return;
+  if(!source){ const ok=await startCam(); if(!ok) return; await new Promise(r=>setTimeout(r,500)); }
+  const c=capture(); if(!c){ msg('화면이 아직 준비되지 않았어요. 잠시 후 다시 눌러 주세요.'); return; }
+  busy=true; $('scanBtn').disabled=true; msg('');
+  const name=$('name').value.trim();
+  const res=makeResult(c,name); res.img=c.toDataURL('image/jpeg',.88);
+
+  const scan=$('scan');
+  scan.querySelectorAll('.dot').forEach(d=>d.remove());
+  scan.classList.remove('on'); void scan.offsetWidth; scan.classList.add('on');
+  const laser=scan.querySelector('.laser'); laser.style.animation='none'; void laser.offsetWidth; laser.style.animation='';
+  const pts=[[38,34],[62,34],[50,46],[40,58],[60,58],[50,62],[30,44],[70,44],[50,24]];
+  pts.forEach((p,i)=>setTimeout(()=>{ const d=document.createElement('i'); d.className='dot'; d.style.left=p[0]+'%'; d.style.top=p[1]+'%'; scan.appendChild(d); },150+i*190));
+  let i=0; $('scanText').textContent=SCAN_LINES[0];
+  const t0=performance.now();
+  const iv=setInterval(()=>{ i=(i+1)%SCAN_LINES.length; $('scanText').textContent=SCAN_LINES[i]; },380);
+  const tick=()=>{ const p=Math.min(100,Math.round((performance.now()-t0)/20)); $('scanPct').textContent=p+'%'; if(p<100) requestAnimationFrame(tick); };
+  tick();
+  await new Promise(r=>setTimeout(r,2050));
+  clearInterval(iv); scan.classList.remove('on');
+  if(navigator.vibrate) navigator.vibrate([60,40,120]);
+  busy=false; $('scanBtn').disabled=false;
+  showReport(res);
+};
+
+/* ---------- 리포트 ---------- */
+function esc(s){ return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])); }
+function showReport(res){
+  lastResult=res;
+  stopCam();
+  $('scanView').style.display='none';
+  $('shot').src=res.img;
+  $('cap').textContent=(res.name?res.name+' 님은 ':'')+res.animal[0];
+  const seal=$('seal'); seal.style.animation='none'; void seal.offsetWidth; seal.style.animation='';
+  $('animal').textContent=res.animal[0];
+  $('animalDesc').textContent=res.animal[1];
+  $('verdict').textContent=res.tier[1];
+  $('verdictDesc').textContent=res.tier[2];
+  $('feat').innerHTML=res.feats.map(f=>`<b>${f[0]}</b><span>${esc(f[1])}</span>`).join('');
+  $('stars').innerHTML=res.stars.map(s=>`<div>${s[0]}<span>${'★'.repeat(s[1])}${'☆'.repeat(5-s[1])}</span></div>`).join('');
+  $('rx').innerHTML=`<div><em>추천 안주</em><span>${res.snack}</span></div><div><em>행운의 자리</em><span>입구에서 ${res.lucky}번째 자리</span></div><div><em>오늘의 비책</em><span>${res.tip}</span></div>`;
+  $('toast').textContent=`🥂 "${res.toast[0]}!" → "${res.toast[1]}"`;
+  const rep=$('report'); rep.classList.remove('on'); void rep.offsetWidth; rep.classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+  $('walletBar').style.width='0';
+  let n=0; const end=res.pct, t0=performance.now();
+  const count=()=>{ const k=Math.min(1,(performance.now()-t0)/1400); n=Math.round(end*(1-Math.pow(1-k,3))); $('walletNum').textContent=n; if(k<1) requestAnimationFrame(count); };
+  setTimeout(()=>{ $('walletBar').style.width=end+'%'; count(); },300);
+  addToBoard(res);
+}
+function backToScan(keepName){
+  $('report').classList.remove('on');
+  $('scanView').style.display='';
+  if(!keepName) $('name').value='';
+  renderBoard();
+  window.scrollTo({top:0});
+  if(source==='cam' || !source) startCam();
+}
+$('again').onclick=()=>backToScan(true);
+$('next').onclick=()=>{ source = source==='img' ? null : source; if(!source){ $('ph').hidden=false; srcImg.hidden=true; $('guide').hidden=true; } backToScan(false); };
+
+/* ---------- 순위 (이 탭에서만 기억) ---------- */
+const KEY='gwansang_board';
+let memBoard=[];
+function getBoard(){ try{ return JSON.parse(sessionStorage.getItem(KEY))||memBoard; }catch(e){ return memBoard; } }
+function addToBoard(res){
+  const t=document.createElement('canvas'); t.width=t.height=96;
+  const im=new Image(); im.onload=()=>{
+    t.getContext('2d').drawImage(im,0,120,720,720,0,0,96,96);
+    const b=getBoard(); b.push({n:res.name||('손님 '+(b.length+1)), p:res.pct, a:res.animal[0], t:t.toDataURL('image/jpeg',.7)});
+    memBoard=b.slice(-30);
+    try{ sessionStorage.setItem(KEY,JSON.stringify(memBoard)); }catch(e){}
+    renderBoard();
+  }; im.src=res.img;
+}
+function renderBoard(){
+  const b=getBoard().slice().sort((x,y)=>y.p-x.p);
+  $('board').innerHTML = b.length ? b.map((it,i)=>`<div class="it${i===0&&b.length>1?' top':''}"><span class="rk">${i+1}</span><img src="${it.t}" alt=""><span class="nm">${esc(it.n)}${i===0&&b.length>1?' 👑':''}<small>${esc(it.a)}${i===0&&b.length>1?' · 오늘의 물주 후보':''}</small></span><span class="pc">${it.p}%</span></div>`).join('')
+    : '<p class="empty">아직 판독한 사람이 없어요. 한 명씩 돌아가며 찍어 보세요!</p>';
+  $('clearBoard').style.display = b.length ? '' : 'none';
+}
+$('clearBoard').onclick=()=>{ if(confirm('오늘 순위를 모두 지울까요?')){ memBoard=[]; try{ sessionStorage.removeItem(KEY); }catch(e){} renderBoard(); } };
+renderBoard();
+
+/* ---------- 결과 이미지 저장 ---------- */
+function wrap(x,text,maxW){ const out=[]; let line=''; for(const ch of text){ if(x.measureText(line+ch).width>maxW && line){ out.push(line); line=ch; } else line+=ch; } if(line) out.push(line); return out; }
+$('save').onclick=async ()=>{
+  const res=lastResult; if(!res) return;
+  const W=1080, c=document.createElement('canvas'); c.width=W; c.height=1950;
+  const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,1950); g.addColorStop(0,'#1f170d'); g.addColorStop(1,'#0d0a07');
+  x.fillStyle=g; x.fillRect(0,0,W,1950);
+  const serif='"Noto Serif KR",serif', sans='-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  x.textAlign='center'; x.fillStyle='#e3bd5b'; x.font=`900 54px ${serif}`;
+  x.fillText('AI 관상 & 오늘의 지갑 열 상',W/2,90);
+  const im=await new Promise(r=>{ const i=new Image(); i.onload=()=>r(i); i.src=res.img; });
+  const pw=600, ph=800, px=(W-pw)/2, py=130;
+  x.strokeStyle='#e3bd5b'; x.lineWidth=8; x.strokeRect(px-4,py-4,pw+8,ph+8);
+  x.drawImage(im,px,py,pw,ph);
+  x.save(); x.translate(px+pw-80,py+90); x.rotate(-0.21);
+  x.fillStyle='rgba(239,227,198,.9)'; x.fillRect(-70,-70,140,140); x.strokeStyle='#c8312b'; x.lineWidth=7; x.strokeRect(-70,-70,140,140);
+  x.fillStyle='#c8312b'; x.font=`900 40px ${serif}`; x.fillText('判讀',0,-8); x.fillText('完了',0,42); x.restore();
+  let y=1010;
+  x.fillStyle='#f7efdc'; x.font=`900 50px ${serif}`; x.fillText((res.name?res.name+' 님 · ':'')+res.animal[0],W/2,y);
+  y+=110; x.fillStyle='#f6dc8f'; x.font=`900 120px ${serif}`; x.fillText(res.pct+'%',W/2,y);
+  y+=50; x.fillStyle='#c9b994'; x.font=`700 34px ${sans}`; x.fillText('오늘의 지갑 열 확률',W/2,y);
+  y+=36; x.fillStyle='#2c2215'; x.fillRect(140,y,800,26); x.fillStyle='#e3bd5b'; x.fillRect(140,y,800*res.pct/100,26);
+  y+=90; x.fillStyle='#f7efdc'; x.font=`900 50px ${serif}`; x.fillText(res.tier[1].replace(/^\S+\s/,''),W/2,y);
+  y+=60; x.fillStyle='#c9b994'; x.font=`600 34px ${sans}`;
+  for(const l of wrap(x,res.animal[1],880)){ x.fillText(l,W/2,y); y+=48; }
+  y+=20; x.font=`700 36px ${sans}`; x.fillStyle='#e3bd5b';
+  x.fillText(res.stars.map(s=>s[0].split(' ')[1]+' '+'★'.repeat(s[1])).slice(0,2).join('   '),W/2,y); y+=54;
+  x.fillText(res.stars.map(s=>s[0].split(' ')[1]+' '+'★'.repeat(s[1])).slice(2).join('   '),W/2,y); y+=70;
+  x.fillStyle='#f7efdc'; x.font=`700 36px ${sans}`; x.fillText('추천 안주: '+res.snack,W/2,y);
+  x.fillStyle='#7d6f52'; x.font=`500 26px ${sans}`; x.fillText('재미로 보는 관상입니다 · 계산은 사이좋게',W/2,1910);
+  c.toBlob(async blob=>{
+    const file=new File([blob],'gwansang.png',{type:'image/png'});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      try{ await navigator.share({files:[file],title:'AI 관상 판독 결과'}); return; }catch(e){ if(e.name==='AbortError') return; }
+    }
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='gwansang.png'; document.body.appendChild(a); a.click(); a.remove();
+  },'image/png');
+};
+</script>
+</body>
+</html>
