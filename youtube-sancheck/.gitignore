@@ -1,0 +1,12 @@
+# 유튜브 제작 틀 — 코드와 배경만 올린다. 영상·음성·중간 산출물은 커밋하지 않는다.
+audio/
+cards/
+frames/
+verify/
+video_silent*.mp4
+__pycache__/
+*.pyc
+*.mp4
+*.wav
+*.mp3
+ffmpeg2pass-*
