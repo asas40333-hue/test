@@ -8,6 +8,10 @@
 - 1편 결과물: 유튜브 공개 완료 — https://youtu.be/wXyQ9mgynMA (1920x1080 · 3분 22.43초 · 6073프레임)
 - 폴더: `youtube-japan-travel/ep01-full/`
 
+> ✅ **이 틀은 검증 완료입니다.** 2026-12-04에 GitHub에서 **새로 클론한 복사본**으로
+> 음성 합성(`synth_audio.py`) → 4구간 렌더 → concat → 먹싱 → `verify_full.py`까지 처음부터 끝까지 다시 돌려 보았고,
+> **6073프레임 · 112.1MB · 전체 디코드 오류 0건 · 장면 22컷 정상**으로 1편과 같은 결과가 나왔습니다.
+
 ---
 
 ## 1. 저장소에 있는 것 / 없는 것
@@ -126,12 +130,20 @@ python make_video_full.py --from 3100 --to 4600 --out seg/seg2.mp4
 python make_video_full.py --from 4600 --to 6073 --out seg/seg3.mp4
 ```
 
-이어붙이고 오디오를 입힙니다 (`seg/list.txt`에 `seg0.mp4` … `seg3.mp4`를 한 줄씩, 경로 없이):
+이어붙이고 오디오를 입힙니다. 먼저 `seg/list.txt`를 아래 **4줄 그대로** 만들어 주세요
+(경로 없이 파일명만, `file`과 작은따옴표가 꼭 필요합니다):
+```
+file 'seg0.mp4'
+file 'seg1.mp4'
+file 'seg2.mp4'
+file 'seg3.mp4'
+```
 ```bash
 ffmpeg -y -f concat -safe 0 -i seg/list.txt -c:v copy -fps_mode passthrough -an seg/vcat.mp4
 ffmpeg -y -i seg/vcat.mp4 -i audio/full_audio.wav -map 0:v -map 1:a -c:v copy ^
        -c:a aac -b:a 192k -ar 44100 -ac 2 -movflags +faststart ep02_japan_travel_20.mp4
 ```
+- 첫 줄은 `seg/` 안에서도 밖에서도 실행할 수 있습니다(`-i seg/list.txt` 경로만 맞추면 됨).
 - ⚠️ **`-fps_mode passthrough`는 꼭 넣으세요.** 기본값이면 프레임 4개가 빠집니다.
 - ⚠️ 위 두 줄은 **줄바꿈 문자**가 OS마다 다릅니다. Windows 명령 프롬프트는 `^`, PowerShell은 백틱(`` ` ``),
   Mac/Linux는 `\`입니다. 귀찮으면 **한 줄로 붙여서** 실행하세요.

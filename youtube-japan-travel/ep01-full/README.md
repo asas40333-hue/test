@@ -89,7 +89,16 @@ ffmpeg -y -i seg/vcat.mp4 -i audio/full_audio.wav -map 0:v -map 1:a -c:v copy \
 python3 verify_full.py
 ```
 
-`seg/list.txt`는 `seg0.mp4 … seg3.mp4`를 한 줄씩(경로 없이) 적는다. 4개 입력을 한 번에 filter concat으로 묶으면
+`seg/list.txt`는 아래 4줄 그대로 적는다(경로 없이 파일명만, `file`과 작은따옴표 필요).
+
+```
+file 'seg0.mp4'
+file 'seg1.mp4'
+file 'seg2.mp4'
+file 'seg3.mp4'
+```
+
+4개 입력을 한 번에 filter concat으로 묶으면
 메모리 부족으로 디코더 오류가 나므로, concat 디먹서 + 무재인코딩 방식을 쓴다.
 
 ## 변경 이력
