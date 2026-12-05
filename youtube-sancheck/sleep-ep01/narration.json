@@ -9,11 +9,15 @@
   "target_seconds": 1815,
   "silence": {
     "first_lead": 2.0,
-    "sentence": 2.6,
-    "paragraph": 4.0,
-    "chapter_interlude": 20.0,
-    "chapter_lead": 2.0,
+    "sentence": 2.0,
+    "paragraph": 2.6,
+    "chapter_gap": 11.0,
+    "opening_end": 6.0,
     "ending_tail": 20.0
+  },
+  "measured": {
+    "note": "1장 26문장을 실제 합성해 131.8초(평균 5.07초/문장) 확인 — 10장 낭독 약 19~20분",
+    "chapter1_speech_sec": 131.8
   },
   "fade": {
     "in": 2.0,
