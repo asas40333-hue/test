@@ -4,6 +4,16 @@
 > 작성: 피실장 · 2026-12-05 · 대상: 클전무(노트북 Claude Code)가 이 문서만 보고 바로 렌더할 수 있게 쓴 기획서
 > 같은 폴더의 `narration.json`에 이 문서의 낭독문이 기계용으로 그대로 들어 있습니다(문장 수·순서 동일). 스크립트는 JSON을 읽어 쓰세요.
 
+> **2026-12-06 스토리텔링 v2 (대표님 지시 · 클전무)** — 낭독문을 「노자 도덕경 10장 낭독」에서 **이야기 구성**으로 완전히 새로 썼습니다.
+> 도입부(갑옷 벗고 불 끄는 5060의 밤) → 제1부 푸른 소·함곡관·윤희와 오천 자 → 제2부 화광동진 → 제3부 새옹지마(58장) → 제4부 깎지 않은 통나무 → 마무리, 230문장.
+> - **v2 기준 파일은 `narration.json`과 읽기용 `script_preview.txt`** 입니다. 아래 3장 대본(10장)은 v1 기록이며, v1 낭독문은 `narration_v1.json`에 그대로 있습니다.
+> - 단락 경계는 이제 `narration.json`의 `para_ends`에서 읽습니다(PLAN.md 3장은 읽지 않음).
+> - 대본 규칙: 숫자·한자·물음표 금지(합성 전에 `synth_audio.py`가 검사), 공자 만남·혀와 이빨·찻잔 비유 넣지 않음.
+> - 호흡: 문장 사이 **2.0초 고정**(`lock_sentence`), 남는 시간은 부와 부 사이 4곳(약 9초)이 흡수 → 목표 1815초.
+> - 목소리·BGM·화면 규격·배경 4장은 v1 그대로. 상단 제목은 `제1부 · 푸른 소를 타고 함곡관을 넘다` + 작은 한자 한 줄(화면에만).
+> - 출력: `sleep_ep01_v2_storytelling_30min.mp4` · 썸네일 `sleep_ep01_v2_storytelling_thumb.png`(bg3 처마 등불).
+> - 노트북 순서: `python synth_audio.py` → `python make_script_preview.py` → `python make_video.py --preview` → `python make_video.py` → `python make_thumb.py` → `python verify_video.py`
+
 ---
 
 ## 0. 한눈에

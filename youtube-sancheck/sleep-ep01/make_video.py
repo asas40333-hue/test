@@ -13,7 +13,7 @@ PLAN.md 4장 규칙:
 
 audio_plan.json · audio/mix.wav 는 synth_audio.py 가 만든다.
   python make_video.py --preview     # 장마다 PNG 2장 → frames/
-  python make_video.py               # 전체 렌더 → sleep_ep01_dodeokgyeong_30min.mp4
+  python make_video.py               # 전체 렌더 → {out_name}_30min.mp4 (v2: sleep_ep01_v2_storytelling_30min.mp4)
   python make_video.py --mux-only    # 음성만 다시 만들었을 때(조각 영상 재사용)
 """
 import argparse, json, math, os, subprocess, sys, time
@@ -23,7 +23,9 @@ import imageio_ffmpeg
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 W, H, FPS = 1920, 1080, 30
-OUT = os.path.join(BASE, "sleep_ep01_dodeokgyeong_30min.mp4")
+with open(os.path.join(BASE, "narration.json"), encoding="utf-8") as _f:
+    OUT_NAME = json.load(_f).get("out_name", "sleep_ep01_dodeokgyeong")   # v2: sleep_ep01_v2_storytelling
+OUT = os.path.join(BASE, f"{OUT_NAME}_30min.mp4")
 CHUNK_DIR = os.path.join(BASE, "frames", "chunks")
 XFADE = 3.0
 
@@ -170,9 +172,13 @@ def build(plan, narr):
     for c in narr["chapters"]:
         k = f"ch{c['no']:02d}"
         bgs[k] = c["bg"]
-        hanja = c["korean"] if is_cjk(c["korean"]) else c["hanja"]
-        reading = c["hanja"] if is_cjk(c["korean"]) else c["korean"]
-        chap[k] = {"no": c["no"], "title": f"제{c['no']}장 · {hanja} / {reading}",
+        if c.get("label"):   # v2: "제1부 · 푸른 소를 타고 함곡관을 넘다"
+            title = f"{c['label']} · {c['korean']}"
+        else:
+            hanja = c["korean"] if is_cjk(c["korean"]) else c["hanja"]
+            reading = c["hanja"] if is_cjk(c["korean"]) else c["korean"]
+            title = f"제{c['no']}장 · {hanja} / {reading}"
+        chap[k] = {"no": c["no"], "title": title,
                    "original": [s.strip() for s in c["original"].split(" / ")]}
     # 구간 경계 = 앞 구간 마지막 문장 끝과 다음 구간 첫 문장 시작의 가운데
     bounds = [0.0]
@@ -214,8 +220,9 @@ class Renderer:
                 lines = [(c["title"], 34, GOLD)] + [(o, 26, GOLD) for o in c["original"]]
                 self.titles[s["key"]] = text_patch(lines, 34, GOLD, line_h=1.6, tracking=0.04)
         ch = self.narr.get("channel", "바둑 · 골프 · 고전 산책")
-        self.card = text_patch([(ch, 28, IVORY), ("", 20, IVORY), ("잠들기 전 듣는", 34, IVORY),
-                                ("노자 도덕경", 92, GOLD), ("30분 산책", 44, IVORY)], 34, IVORY, line_h=1.5, tracking=0.03)
+        c1, c2, c3 = self.narr.get("card", ["잠들기 전 듣는", "노자 도덕경", "30분 산책"])
+        self.card = text_patch([(ch, 28, IVORY), ("", 20, IVORY), (c1, 34, IVORY),
+                                (c2, 92, GOLD), (c3, 44, IVORY)], 34, IVORY, line_h=1.5, tracking=0.03)
 
     # Ken Burns: 구간마다 방향을 바꿔 1.05↔1.10 줌 + 좌우/상하 패닝 (smoothstep)
     def bg_frame(self, s, t):

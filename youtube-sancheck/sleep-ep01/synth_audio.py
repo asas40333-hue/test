@@ -6,7 +6,8 @@ PLAN.md 2장·5장 규칙 그대로:
 - 목소리 edge-tts ko-KR-SunHiNeural, rate -10%, pitch -3Hz (narration.json 의 voice)
 - 침묵: 오프닝 앞 2.0초, 문장 사이 1.8~2.2초(자동 배분, mp3 길이 기준 — 아래 pad 설명), 단락 2.6초, 오프닝 끝 6초,
   장 경계 9~12초, 마지막 문장 뒤 20초 → 목표 1815초(30:15)
-- 단락 경계는 narration.json 에 없어서 PLAN.md 의 "(3초 여백)" 위치를 읽어 쓴다.
+- 단락 경계: narration.json 각 구간의 para_ends(단락 마지막 문장 번호)를 쓰고, 없으면 PLAN.md 의 "(3초 여백)" 위치를 읽는다(v1).
+- 대본 규칙(v2): 문장에 숫자·한자·물음표가 있으면 합성 전에 멈춘다.
 - BGM: bgm/*.mp3 (예: No.6 In My Dreams)를 반복 재생, 기본 12% 볼륨(--bgm-vol), 앞 8초 페이드 인·뒤 20초 페이드 아웃.
   bgm/ 에 mp3 가 없으면 무음 BGM(목소리만)으로 만든다.
 - 최종 음량: 고정 게인으로 통합 -19 LUFS, 피크 리미터 -4.5dB (트루피크 -3dBTP 이하)
@@ -48,6 +49,17 @@ def run(cmd):
 def load():
     with open(os.path.join(BASE, "narration.json"), encoding="utf-8") as f:
         return json.load(f)
+
+
+BANNED = re.compile(r"[0-9０-９?？\u3400-\u9fff\uf900-\ufaff]")
+
+
+def check_script(d):
+    """대본 규칙: 숫자·한자·물음표 금지 (물음표는 끝음을 올려 잠을 깨우고, 숫자·한자는 TTS가 딱딱하게 읽음)"""
+    segs = [d["opening"]] + d["chapters"] + [d["ending"]]
+    bad = [t for s in segs for t in s["lines"] if BANNED.search(t)]
+    if bad:
+        sys.exit("대본 규칙 위반(숫자·한자·물음표):\n  " + "\n  ".join(bad))
 
 
 def paragraph_breaks():
@@ -131,19 +143,25 @@ def main():
     d = load()
     sil = d["silence"]
     target = float(d["target_seconds"])
-    pbreaks = paragraph_breaks()
+    check_script(d)
+    if any("para_ends" in c for c in d["chapters"]):
+        pbreaks = None
+        print("단락 경계: narration.json para_ends")
+    else:
+        pbreaks = paragraph_breaks()
+        print("단락 경계(PLAN.md):", pbreaks)
 
     # 문장 목록(구간, 번호, 단락 끝 여부)
-    segs = [("opening", None, d["opening"]["lines"])]
+    segs = [("opening", None, d["opening"]["lines"], d["opening"])]
     for c in d["chapters"]:
-        segs.append((f"ch{c['no']:02d}", c["no"], c["lines"]))
-    segs.append(("ending", None, d["ending"]["lines"]))
+        segs.append((f"ch{c['no']:02d}", c["no"], c["lines"], c))
+    segs.append(("ending", None, d["ending"]["lines"], d["ending"]))
     items = []
-    for si, (key, no, lines) in enumerate(segs):
+    for si, (key, no, lines, src) in enumerate(segs):
+        pe = set(src.get("para_ends", [])) if pbreaks is None else ({pbreaks[no]} if no in pbreaks else set())
         for li, t in enumerate(lines):
             items.append({"seg": key, "seg_index": si, "line": li + 1, "text": t,
-                          "para_end": bool(no and pbreaks.get(no) == li + 1)})
-    print("단락 경계(PLAN.md):", pbreaks)
+                          "para_end": (li + 1) in pe and li + 1 < len(lines)})
 
     tts_all(items, d["voice"])
     clips = []
@@ -164,7 +182,7 @@ def main():
     n_seg = len(segs)
     n_chapter_gaps = n_seg - 2               # 장↔장 9곳 + 10장→엔딩 1곳 (오프닝→1장은 opening_end)
     n_para = sum(1 for it in items if it["para_end"])
-    n_sent = sum(len(l) - 1 for _, _, l in segs) - n_para
+    n_sent = sum(len(l) - 1 for _, _, l, _ in segs) - n_para
     chap_gap = sil["chapter_gap"]
     para_gap = sil["paragraph"] + pad
     fixed = sil["first_lead"] + sil["opening_end"] + chap_gap * n_chapter_gaps + sil["ending_tail"] + para_gap * n_para
@@ -172,6 +190,16 @@ def main():
     g = g_real - pad                          # PLAN 기준(mp3 길이 기준) 문장 사이 값
     print(f"낭독 합계(무음 제거) {speech:.1f}초 · 고정 여백 {fixed:.1f}초 · 문장 사이 {n_sent}칸 · "
           f"계산값 PLAN 기준 {g:.3f}초 (실제 침묵 {g_real:.3f}초)")
+    if sil.get("lock_sentence"):
+        # v2: 문장 사이는 PLAN 기준 정확히 sentence(2.0초)로 고정하고, 남는/모자란 시간은 장 경계(4곳)가 흡수
+        g_lock = sil["sentence"]
+        rest = target - speech - (fixed - chap_gap * n_chapter_gaps) - (g_lock + pad) * n_sent
+        cg = rest / n_chapter_gaps
+        if 6.0 <= cg <= 15.0:
+            g, chap_gap = g_lock, cg
+            print(f"  → 문장 사이 {g:.2f}초 고정, 장 경계 {chap_gap:.2f}초 ×{n_chapter_gaps}곳으로 길이 맞춤")
+        else:
+            print(f"  → 장 경계 계산값 {cg:.2f}초가 6~15초 밖 — 문장 사이 자동 배분으로 전환")
     if g > 2.2:
         g = 2.2
         extra = target - speech - fixed - (g + pad) * n_sent

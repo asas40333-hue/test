@@ -6,7 +6,7 @@
 import json, os, re, subprocess, sys
 import numpy as np
 from PIL import Image
-from make_video import FF, BASE, OUT, build
+from make_video import FF, BASE, OUT, OUT_NAME, build
 
 VDIR = os.path.join(BASE, "verify")
 FR = os.path.join(VDIR, "frames")
@@ -93,6 +93,11 @@ def main():
     res = {}
     ok = lambda k, cond, info: res.__setitem__(k, {"pass": bool(cond), **info})
 
+    # 0. 대본 규칙(v2): 숫자·한자·물음표 없음
+    segs_n = [narr["opening"]] + narr["chapters"] + [narr["ending"]]
+    bad = [t for sg in segs_n for t in sg["lines"] if re.search(r"[0-9０-９?？\u3400-\u9fff\uf900-\ufaff]", t)]
+    ok("0_script", not bad, {"lines": sum(len(sg["lines"]) for sg in segs_n), "violations": bad,
+                             "sentence_gap": plan.get("sentence_gap_plan_basis"), "chapter_gap": plan.get("chapter_gap")})
     p = probe()
     ok("1_length", 1770 <= p["duration"] <= 1830, {"duration": p["duration"]})
     ok("2_video", (p["w"], p["h"]) == (1920, 1080) and abs(p["fps"] - 30) < 0.01 and p["vcodec"] == "h264"
@@ -130,7 +135,7 @@ def main():
        {"max_abs_diff": max_diff, "starts": starts})
     # 6. 문장 사이 무음(목소리 없는 구간) 5곳 표본: BGM 뺀 신호가 -50dB 미만으로 1.8초 이상 연속
     lines = plan["lines"]
-    samples = [lines[i] for i in (10, 60, 120, 180, 230)]
+    samples = [lines[round(len(lines) * k)] for k in (0.04, 0.24, 0.48, 0.72, 0.92)]
     gaps = []
     for l in samples:
         lo, hi = int((l["end"] + 0.05) * 100), int((l["end"] + l["gap_after"] - 0.05) * 100)
@@ -172,7 +177,7 @@ def main():
                         "aac_lag_samples": lag, "loudnorm_gain": round(gain, 3),
                         "bgm_level_in_gaps_db_rms": round(float(np.median([np.median(env_all[int((a["last_line_end"] + 1) * 100):int((b["first_line_start"] - 1) * 100)]) for a, b in zip(segs, segs[1:])])), 1)}
     # 썸네일
-    th = os.path.join(BASE, "sleep_ep01_thumb.png")
+    th = os.path.join(BASE, f"{OUT_NAME}_thumb.png")
     if os.path.exists(th):
         im = Image.open(th)
         res["thumbnail"] = {"pass": im.size == (1280, 720) and os.path.getsize(th) < 2_000_000,

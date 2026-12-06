@@ -1,46 +1,64 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""sleep-ep01 썸네일 (PLAN.md 8장): bg1 대숲·달 배경 1.2배 밝게 + 큰 글씨 두 줄
-`잠들기 전`(미색) / `노자 도덕경 30분`(금빛), 외곽선 최소 → sleep_ep01_thumb.png (1280×720)
+"""sleep-ep01 썸네일 (스토리텔링 v2) → {out_name}_thumb.png (1280×720)
+
+v2: bg3 처마 등불(밤늦게 돌아온 집 · 함곡관의 등잔불) 배경을 1.25배 밝게, 왼쪽만 어둡게 눌러 글자 자리 확보.
+  작은 글씨 `잠들기 전 듣는 노자 이야기`(미색)
+  큰 글씨   `푸른 소를 타고`(미색) / `떠난 밤`(금빛)
+  아래 띠   `30분 · 갑옷을 벗는 시간`(금빛, 작게)
+(v1 썸네일은 bg1 대숲·달 + `잠들기 전` / `노자 도덕경 30분` — git 기록 참고)
   python make_thumb.py
 """
 import os
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
-from make_video import F_SERIF, font, draw_line, text_width, IVORY, GOLD, BASE
+from make_video import draw_line, text_width, IVORY, GOLD, BASE, OUT_NAME
 
 TW, TH = 1280, 720
-OUT = os.path.join(BASE, "sleep_ep01_thumb.png")
+OUT = os.path.join(BASE, f"{OUT_NAME}_thumb.png")
+BG = os.path.join(BASE, "bg", "sleep_bg3_lantern_eaves.png")
 
 
 def main():
-    bg = Image.open(os.path.join(BASE, "bg", "sleep_bg1_bamboo_moon.png")).convert("RGB").resize((TW, TH), Image.LANCZOS)
-    bg = ImageEnhance.Brightness(bg).enhance(1.2)
-    # 글자 쪽(왼쪽)만 살짝 어둡게 눌러 대비 확보
+    bg = Image.open(BG).convert("RGB").resize((TW, TH), Image.LANCZOS)
+    bg = ImageEnhance.Brightness(bg).enhance(1.25)
+    bg = ImageEnhance.Contrast(bg).enhance(1.08)
+    # 왼쪽(글자 자리)만 어둡게 — 오른쪽 처마 등불은 그대로 살린다
     shade = Image.new("L", (TW, TH), 0)
     ds = ImageDraw.Draw(shade)
-    for y in range(TH):                 # 아래쪽(글자 자리)만 살짝 어둡게 — 달은 그대로 밝게
-        ds.line([(0, y), (TW, y)], fill=int(max(0.0, (y - TH * 0.45) / (TH * 0.55)) ** 1.2 * 130))
+    for x in range(TW):
+        u = max(0.0, 1.0 - x / (TW * 0.62))
+        ds.line([(x, 0), (x, TH)], fill=int(u ** 1.1 * 175))
     bg = Image.composite(Image.new("RGB", (TW, TH), (8, 10, 16)), bg, shade)
+    # 등불 주변에 아주 옅은 금빛 번짐(클릭 유도용 포인트)
+    glow = Image.new("L", (TW, TH), 0)
+    ImageDraw.Draw(glow).ellipse([880, 250, 1020, 390], fill=90)
+    glow = glow.filter(ImageFilter.GaussianBlur(40))
+    bg = Image.composite(Image.new("RGB", (TW, TH), (235, 190, 110)), bg, glow)
 
-    lines = [("잠들기 전", 92, IVORY), ("노자 도덕경 30분", 118, GOLD)]
-    x0, y = 70, 500
+    lines = [("잠들기 전 듣는 노자 이야기", 50, IVORY, 0),
+             ("푸른 소를 타고", 112, IVORY, 34),
+             ("떠난 밤", 140, GOLD, 30),
+             ("30분 · 갑옷을 벗는 시간", 40, GOLD, 34)]
+    x0, y = 72, 150
     shadow = Image.new("L", (TW, TH), 0)
     txt = Image.new("RGBA", (TW, TH), (0, 0, 0, 0))
     dsh, dt = ImageDraw.Draw(shadow), ImageDraw.Draw(txt)
-    for t, s, c in lines:
+    for t, s, c, gap in lines:
+        y += gap + s
         draw_line(dsh, x0 + 3, y + 5, t, s, 255, 0.02)
         for dx in (-2, 0, 2):            # 외곽선 최소(2px 어두운 테)
             for dy in (-2, 0, 2):
                 if dx or dy:
                     draw_line(dt, x0 + dx, y + dy, t, s, (10, 10, 14, 200), 0.02)
         draw_line(dt, x0, y, t, s, c + (255,), 0.02)
-        y += 150
+    # 큰 제목 위 짧은 금빛 선
+    dt.line([(x0, 150), (x0 + 90, 150)], fill=GOLD + (220,), width=3)
     shadow = shadow.filter(ImageFilter.GaussianBlur(8))
     sh = Image.new("RGBA", (TW, TH), (0, 0, 0, 0))
     sh.putalpha(shadow.point(lambda v: int(v * 0.85)))
     out = Image.alpha_composite(Image.alpha_composite(bg.convert("RGBA"), sh), txt).convert("RGB")
-    out.save(OUT)
-    print("완료:", OUT)
+    out.save(OUT, optimize=True)
+    print("완료:", OUT, f"({os.path.getsize(OUT) / 1e6:.2f}MB)")
 
 
 if __name__ == "__main__":
