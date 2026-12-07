@@ -17,6 +17,19 @@ python verify_shorts.py sancheck_ep03_shorts_28s.mp4 --plan audio_plan.json
 - `synth_audio.py` 첫 줄들에 `[BGM] … In My Dreams …`가 나오는지 확인하세요. `못 찾음`이면 mp3를 `ep03-shorts/bgm/`에 넣고 다시 실행.
 - 대본·화면 글자 표는 `script.md`.
 
+## 규격 (3편 실측, Windows 노트북 렌더 · 2026-12-07)
+
+| 항목 | 값 |
+|---|---|
+| 해상도 / fps | 1080×1920 (9:16) / 30fps |
+| 길이 | **28.167초 (845프레임)** — 대사가 1·2편보다 길어 마무리 여운이 최소값 1.5초로 붙음 |
+| 코덱 / 용량 | H.264 High(yuv420p) + AAC 44.1kHz 스테레오, faststart / 13.91MB |
+| 내레이션 | `ko-KR-SunHiNeural` +0% — 6문장 2.790 / 1.479 / 1.487 / 3.218 / 5.292 / 3.480초 |
+| BGM | Esther Abrami - No.6 In My Dreams, 12% (문장 사이 −48.1dBFS · 낭독 −16.6dBFS) |
+| 검증 | 디코드 오류 0줄 · 낭독 6구간 · 시작 차이 +0.03~+0.05초 · 문장 사이 1.72~1.78초(감지) · **결과: 통과** |
+
+노트북에서는 `run_ep03_windows.bat`을 더블클릭하면 합성→미리보기→렌더→검증까지 한 번에 돕니다(검증 결과는 `verify_log.txt`).
+
 ## 업로드용 초안
 
 - 제목: `바둑 10계명 제1계 부득탐승 | 이기려 하면 오히려 진다 #shorts`

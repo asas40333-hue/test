@@ -41,6 +41,7 @@
 | `diary.html` | 성수의 하루 (사진 일기장) | `const SAMPLE = [...]` 맨 끝에 기록을 추가합니다. `id`는 겹치지 않게 짓고, 사진은 `images/`에 긴 쪽 1200px로 줄여 넣습니다. |
 
 ## 작업 기록 (최신이 위)
+- 2026-12-07 · Claude(클전무) · 유튜브 쇼츠 3편 `youtube-sancheck/ep03-shorts/` 노트북(Windows) 렌더·검증 완료: `sancheck_ep03_shorts_28s.mp4` 28.167초·845프레임·13.91MB·디코드 오류 0줄·낭독 6구간 시작 차이 +0.05초 이내·BGM No.6 In My Dreams 12% 확인, 실행 파일 `run_ep03_windows.bat` 추가, `verify_shorts.py`는 문장 안 쉼(쉼표·마침표)을 한 구간으로 붙이도록 merge 1.0초, `audio_plan.json` 실측 반영. 영상·음성은 커밋 제외, 업로드 안 함
 - 2026-12-07 · Claude(클전무) · 유튜브 쇼츠 `youtube-sancheck/ep03-shorts/` 추가: 「바둑·골프·고전 산책」 3편(바둑 10계명 제1계 부득탐승 + 도덕경 22장 부유부쟁, 골프 이야기 없음) — 2편 틀 복사, 대본·화면 글자·낙관(棋/心) 교체, 채널명 `바둑 · 골프 · 고전 산책`·상단 라벨 `고전 · 바둑 · 골프 산책` 적용, 대표님 요청으로 BGM(No.6 In My Dreams 12%, `bgm/` 또는 `../sleep-ep01/bgm/`)을 영상에 넣도록 `synth_audio.py` 수정, `verify_shorts.py`는 목소리만 파일로 낭독 구간 감지. 미리보기 6장 확인(글자 잘림 없음), 음성 합성·렌더는 노트북에서 — ep01·ep02 변경 없음
 - 2026-12-07 · Claude(클전무) · 성수의 하루: 12/7 한빛 강마루 시공 중 CAFE 33 BLOCK에서 노트북하며 쉰 기록과 사진 1장(`images/diary_20261207_cafe33block.jpg`, 카운터 안 직원 흐림) 추가 — 다른 페이지 변경 없음
 - 2026-12-07 · Claude(클전무) · 수면 낭독 `youtube-sancheck/sleep-ep01/` 상편·하편 썸네일 2장: `make_thumb.py`에 `--part 1|2` 추가 — 아래 「30분 · 갑옷을 벗는 시간」 띠를 빼고 금테 「상편」·「하편」 표찰을 넣음(`sleep_ep01_v2_storytelling_part1_상편_thumb.png`·`part2_하편_thumb.png`, 1280×720, 노트북 폴더에 저장). 노트북 리눅스 작업 공간에 바탕체가 없어 Noto Serif CJK로 그림. 썸네일 PNG는 커밋 제외 — 다른 폴더 변경 없음

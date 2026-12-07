@@ -50,7 +50,8 @@ def pcm(path, sr=16000):
     return np.frombuffer(r.stdout, dtype=np.int16).astype(np.float32) / 32768.0, sr
 
 
-def speech_segments(x, sr, rel_db=-32.0, merge=0.60, min_len=0.40):
+def speech_segments(x, sr, rel_db=-32.0, merge=1.00, min_len=0.40):
+    # EP03: 문장 안 쉼표·마침표 쉼(최대 약 0.9초)은 한 구간으로 붙인다. 문장 사이는 1.6초라 갈라짐
     """말소리 구간 찾기 — 20ms 프레임 RMS(dB, 최대값 기준)로 자르고, 짧은 틈은 붙인다."""
     win = int(0.02 * sr)
     n = len(x) // win

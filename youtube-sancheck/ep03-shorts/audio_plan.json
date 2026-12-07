@@ -1,0 +1,64 @@
+{
+ "total": 28.167,
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+0%",
+ "gap_speech_start": 1.6,
+ "bgm": "Esther Abrami - No.6 In My Dreams.mp3",
+ "bgm_volume": 0.12,
+ "scenes": [
+  {
+   "key": "open",
+   "text": "바둑 십계명 첫째, 부득탐승.",
+   "start": 0.0,
+   "dur": 4.333,
+   "speech": 2.79,
+   "offset": 0.9,
+   "tail": 0.65
+  },
+  {
+   "key": "s2a",
+   "text": "이기려고 욕심내면,",
+   "start": 4.333,
+   "dur": 3.067,
+   "speech": 1.479,
+   "offset": 0.9500000000000001,
+   "tail": 0.65
+  },
+  {
+   "key": "s2b",
+   "text": "오히려 지고 맙니다.",
+   "start": 7.4,
+   "dur": 3.1,
+   "speech": 1.487,
+   "offset": 0.9500000000000001,
+   "tail": 0.65
+  },
+  {
+   "key": "s3a",
+   "text": "한 집을 더 탐하다, 대마를 잃습니다.",
+   "start": 10.5,
+   "dur": 4.833,
+   "speech": 3.218,
+   "offset": 0.9500000000000001,
+   "tail": 0.65
+  },
+  {
+   "key": "s3b",
+   "text": "노자도 말했지요. 다투지 않으니, 누구도 그를 이기지 못한다고.",
+   "start": 15.333,
+   "dur": 6.9,
+   "speech": 5.292,
+   "offset": 0.9500000000000001,
+   "tail": 0.65
+  },
+  {
+   "key": "end",
+   "text": "오늘 하루, 이기려는 마음 한 수 내려놓아 보세요.",
+   "start": 22.233,
+   "dur": 5.933,
+   "speech": 3.48,
+   "offset": 0.9500000000000001,
+   "tail": 1.5
+  }
+ ]
+}
