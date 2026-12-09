@@ -525,6 +525,16 @@
     return iso(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
   }
 
+  function validISODate(text) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(text || ''))) return false;
+    var t = isoToUTC(text);
+    if (isNaN(t)) return false;
+    var y = +String(text).slice(0, 4), m = +String(text).slice(5, 7), d = +String(text).slice(8, 10);
+    if (y < 1900 || y > 2200) return false;
+    var dt = new Date(t);
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() + 1 === m && dt.getUTCDate() === d;
+  }
+
   function weekdayKo(text) {
     var t = isoToUTC(text);
     if (isNaN(t)) return '';
@@ -532,7 +542,7 @@
   }
 
   function fmtDate(text) {
-    if (!text) return '—';
+    if (!text || !validISODate(text)) return '—';
     var p = String(text).split('-');
     if (p.length !== 3) return text;
     return p[0] + '.' + p[1] + '.' + p[2] + ' (' + weekdayKo(text) + ')';
@@ -540,8 +550,8 @@
 
   /* ══════════ 진행률 계산 (한국 시간 기준) ══════════ */
   function computeStatus() {
-    var s = state.site.start;
-    var e = state.site.end;
+    var s = validISODate(state.site.start) ? state.site.start : '';
+    var e = validISODate(state.site.end) ? state.site.end : '';
     var today = todayISO();
 
     if (!s && !e) {
@@ -616,7 +626,7 @@
 
   function dayBadge(dateText) {
     var start = state.site.start;
-    if (!start || !dateText) return '';
+    if (!start || !validISODate(start) || !validISODate(dateText)) return '';
     var n = diffDays(start, dateText) + 1;
     if (!isFinite(n)) return '';
     if (n >= 1) return '<span class="day-badge">착공 ' + n + '일차</span>';
@@ -761,14 +771,7 @@
     $('#s-project').value = state.site.project || '';
     $('#s-start').value = state.site.start || '';
     $('#s-end').value = state.site.end || '';
-    var hint = $('#s-hint');
-    if (state.site.start && state.site.end && isoToUTC(state.site.end) < isoToUTC(state.site.start)) {
-      hint.textContent = '⚠️ 완공일이 착공일보다 빠릅니다. 날짜를 다시 확인해 주세요.';
-      hint.style.color = '#b91c1c';
-    } else {
-      hint.textContent = '입력하면 맨 위 제목과 공정률·일차에 바로 반영됩니다. 비워 두면 빈 양식으로 표시됩니다.';
-      hint.style.color = '';
-    }
+    syncSettingsHintOnly();
   }
 
   function renderAll() {
@@ -938,6 +941,7 @@
     var body = $('#log-body').value.trim();
 
     if (!date) { toast('날짜를 골라 주세요.'); return; }
+    if (!validISODate(date)) { toast('날짜를 달력에서 다시 골라 주세요.'); return; }
     if (!process && !body) { toast('공정명이나 작업 내용을 적어 주세요.'); return; }
 
     var targetId = editingLogId;
@@ -1002,6 +1006,7 @@
     var date = $('#sched-date').value;
     var name = $('#sched-name').value.trim();
     if (!date) { toast('날짜를 골라 주세요.'); return; }
+    if (!validISODate(date)) { toast('날짜를 달력에서 다시 골라 주세요.'); return; }
     if (!name) { toast('공정명을 적어 주세요.'); return; }
 
     var targetId = editingSchedId;
@@ -1269,7 +1274,12 @@
 
   function syncSettingsHintOnly() {
     var hint = $('#s-hint');
-    if (state.site.start && state.site.end && isoToUTC(state.site.end) < isoToUTC(state.site.start)) {
+    var s = state.site.start, e = state.site.end;
+    var badInput = (s && !validISODate(s)) || (e && !validISODate(e));
+    if (badInput) {
+      hint.textContent = '⚠️ 날짜 형식이 올바르지 않습니다. 달력에서 다시 골라 주세요.';
+      hint.style.color = '#b91c1c';
+    } else if (s && e && isoToUTC(e) < isoToUTC(s)) {
       hint.textContent = '⚠️ 완공일이 착공일보다 빠릅니다. 날짜를 다시 확인해 주세요.';
       hint.style.color = '#b91c1c';
     } else {
