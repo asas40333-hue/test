@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="고객 현장 공유 앱 체험판 — 직접 입력해 보는 빈 양식">
+  <meta name="theme-color" content="#1e3a8a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="현장 공유 체험판">
+  <title>고객 현장 공유 · 체험판</title>
+<style>
+  :root{
+    --primary:#1e3a8a;
+    --primary-light:#3b82f6;
+    --accent:#10b981;
+    --bg:#f8fafc;
+    --card:#ffffff;
+    --text:#0f172a;
+    --muted:#64748b;
+    --border:#e2e8f0;
+    --radius:14px;
+    --shadow:0 4px 12px rgba(0,0,0,.05);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  *{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;-webkit-tap-highlight-color:transparent}
+  body{background:var(--bg);color:var(--text);font-size:15px;line-height:1.5;padding-bottom:44px;word-break:keep-all}
+  body.no-scroll{overflow:hidden}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  input,textarea{font:inherit;color:inherit}
+  [hidden]{display:none !important}
+
+  /* ── 헤더 ── */
+  .app-header{position:sticky;top:0;z-index:40;background:var(--card);border-bottom:1px solid var(--border);padding:12px 14px;display:flex;align-items:center;gap:10px}
+  .header-main{flex:1;min-width:0;cursor:pointer;text-align:left}
+  .brand-title{font-size:12.5px;font-weight:700;color:var(--primary);letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .project-name{font-size:16.5px;font-weight:800;margin-top:2px;letter-spacing:-.4px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .is-empty{color:#94a3b8;font-weight:600}
+  .gear{width:40px;height:40px;flex:0 0 auto;border-radius:10px;background:#f1f5f9;color:var(--primary);font-size:17px;display:flex;align-items:center;justify-content:center}
+  .gear:active{background:#e2e8f0}
+
+  /* ── 체험 안내 바 ── */
+  .demo-bar{margin:10px 14px 0;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:9px 11px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .demo-note{flex:1 1 100%;font-size:11.5px;color:#1d4ed8;font-weight:700;line-height:1.45}
+  .demo-note b{color:#1e3a8a}
+  .mini-btn{flex:1 1 0;min-height:34px;border-radius:9px;background:#dbeafe;color:#1e40af;font-size:12.5px;font-weight:800;border:1px solid #bfdbfe}
+  .mini-btn.ghost{background:#fff;color:#475569;border-color:#cbd5e1}
+  .mini-btn:active{filter:brightness(.96)}
+
+  /* ── 상단 진행 카드 ── */
+  .status-card{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;margin:12px 14px;padding:18px 16px;border-radius:var(--radius);box-shadow:0 8px 20px rgba(37,99,235,.2)}
+  .status-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .status-stage{font-size:13px;font-weight:600;opacity:.92}
+  .status-dday{background:rgba(255,255,255,.2);padding:4px 10px;border-radius:12px;font-size:11.5px;font-weight:800;white-space:nowrap}
+  .status-percent{font-size:24px;font-weight:900;margin-bottom:8px;letter-spacing:-.6px;line-height:1.28}
+  .progress-bar-bg{background:rgba(255,255,255,.25);height:8px;border-radius:4px;overflow:hidden}
+  .progress-bar-fill{background:#34d399;height:100%;width:0;border-radius:4px;transition:width .3s ease}
+  .status-sub{display:flex;justify-content:space-between;gap:10px;margin-top:9px;font-size:11.5px;opacity:.88}
+  .status-sub span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* ── 탭 ── */
+  .nav-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--card);padding:4px;margin:0 12px 14px;border-radius:12px;border:1px solid var(--border)}
+  .nav-tab{text-align:center;padding:9px 2px;font-size:12px;font-weight:800;color:var(--muted);border-radius:8px;transition:all .2s;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nav-tab.active{background:var(--primary);color:#fff;box-shadow:0 2px 6px rgba(30,58,138,.25)}
+
+  .tab-content{display:none;padding:0 14px}
+  .tab-content.active{display:block}
+
+  .section-title{font-size:16px;font-weight:800;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .section-desc{font-size:11.5px;color:var(--muted);font-weight:600}
+
+  .card{background:var(--card);border-radius:var(--radius);padding:15px;margin-bottom:12px;border:1px solid var(--border);box-shadow:var(--shadow)}
+
+  /* ── 추가 버튼 ── */
+  .add-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:46px;margin-bottom:12px;border:1.5px dashed #93b4f0;border-radius:12px;background:#f5f9ff;color:var(--primary);font-size:14px;font-weight:800}
+  .add-btn:active{background:#e8f1ff}
+
+  /* ── 빈 상태 ── */
+  .empty-block{border:1.5px dashed var(--border);border-radius:var(--radius);background:#fff;padding:26px 18px;text-align:center;margin-bottom:12px}
+  .empty-icon{font-size:28px;line-height:1;margin-bottom:8px}
+  .empty-title{font-size:13.5px;font-weight:800;margin-bottom:5px}
+  .empty-desc{font-size:12px;color:var(--muted);line-height:1.65;margin-bottom:14px}
+  .empty-block .add-btn{margin-bottom:0;min-height:42px;font-size:13px}
+
+  /* ── 현장 일지 ── */
+  .log-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
+  .log-date{font-size:11.5px;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .day-badge{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:6px;padding:1px 6px;font-size:10.5px;font-weight:800}
+  .log-work{font-size:14.5px;font-weight:800;margin-top:4px;letter-spacing:-.3px}
+  .log-body{font-size:13px;color:#334155;line-height:1.7;white-space:pre-wrap;margin-top:2px}
+  .log-item{border-left:3px solid var(--primary-light);padding-left:11px}
+  .icon-btn{width:34px;height:34px;flex:0 0 auto;border-radius:9px;background:#f8fafc;border:1px solid var(--border);color:#64748b;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .icon-btn:active{background:#eef2f7}
+  .icon-btn.del{color:#b91c1c;border-color:#fecaca;background:#fef2f2}
+
+  .photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .photo-grid.one{grid-template-columns:1fr}
+  .photo-item{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#e2e8f0}
+  .photo-item img{width:100%;height:100%;object-fit:cover;display:block}
+  .photo-del{position:absolute;top:5px;right:5px;width:26px;height:26px;border-radius:50%;background:rgba(15,23,42,.65);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+  .photo-count{font-size:11px;color:var(--muted);margin-top:8px;text-align:right}
+
+  /* ── 공정 일정 ── */
+  .sum-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .sum-chip{font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:999px;border:1px solid var(--border);background:#fff;color:var(--muted)}
+  .sum-chip b{font-weight:900}
+  .sched-item{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--border);border-left-width:4px;border-radius:12px;padding:11px 12px;margin-bottom:9px;box-shadow:var(--shadow)}
+  .sched-item.st-done{border-left-color:#10b981}
+  .sched-item.st-now{border-left-color:#3b82f6}
+  .sched-item.st-todo{border-left-color:#cbd5e1}
+  .sched-main{flex:1;min-width:0;text-align:left}
+  .sched-date{font-size:11.5px;color:var(--muted);font-weight:700}
+  .sched-name{font-size:14px;font-weight:800;margin-top:2px;letter-spacing:-.3px}
+  .pill{flex:0 0 auto;font-size:11.5px;font-weight:800;padding:7px 11px;border-radius:999px;border:1px solid var(--border);background:#f8fafc;color:var(--muted);min-height:34px}
+  .pill.st-done{background:#ecfdf5;color:#059669;border-color:#a7f3d0}
+  .pill.st-now{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+  .pill.st-todo{background:#f1f5f9;color:#64748b;border-color:#e2e8f0}
+
+  /* ── 자재·메모 ── */
+  .note-item{display:flex;align-items:flex-start;gap:9px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:9px;box-shadow:var(--shadow)}
+  .note-tag{flex:0 0 auto;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:6px;margin-top:1px}
+  .note-tag.mat{background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe}
+  .note-tag.memo{background:#fffbeb;color:#b45309;border:1px solid #fde68a}
+  .note-main{flex:1;min-width:0}
+  .note-title{font-size:13.5px;font-weight:800;letter-spacing:-.2px}
+  .note-desc{font-size:12.5px;color:#475569;line-height:1.6;margin-top:3px;white-space:pre-wrap}
+  .note-tools{display:flex;gap:5px;flex:0 0 auto}
+
+  /* ── 기본 정보(설정) ── */
+  .field{display:block;margin-bottom:12px}
+  .field:last-child{margin-bottom:0}
+  .field>span{display:block;font-size:12px;font-weight:800;color:#475569;margin-bottom:5px}
+  .field>span small{font-weight:600;color:#94a3b8;font-size:10.5px;margin-left:4px}
+  .field input[type=text],.field input[type=date],.field textarea{width:100%;border:1px solid var(--border);border-radius:10px;padding:11px 12px;font-size:14px;background:#fff;min-height:44px;outline:none;appearance:none;-webkit-appearance:none}
+  .field input:focus,.field textarea:focus{border-color:var(--primary-light);box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+  .field textarea{resize:vertical;line-height:1.6;min-height:96px}
+  .field-row{display:flex;gap:10px}
+  .field-row .field{flex:1;min-width:0}
+  .hint{font-size:11.5px;color:var(--muted);line-height:1.6}
+  .mini-title{font-size:13.5px;font-weight:800;margin-bottom:7px}
+  .form-field{font-size:12.5px;color:#475569;line-height:1.7}
+  .form-field b{color:#1e3a8a}
+  .storage-line{margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);font-size:11.5px;color:var(--muted);font-weight:600}
+
+  /* ── 바텀 시트 ── */
+  .sheet-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:60}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:#fff;border-radius:18px 18px 0 0;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 -8px 30px rgba(15,23,42,.22);transform:translateY(14px);opacity:0;transition:transform .18s ease,opacity .18s ease}
+  .sheet.open{transform:none;opacity:1}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 11px;border-bottom:1px solid var(--border)}
+  .sheet-title{font-size:16px;font-weight:800}
+  .sheet-body{padding:14px 16px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .sheet-foot{display:flex;gap:8px;padding:10px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--border);background:#fff}
+  .btn{min-height:48px;border-radius:12px;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .btn.primary{flex:1;background:var(--primary);color:#fff}
+  .btn.primary:active{background:#16305f}
+  .btn.ghost{flex:0 0 auto;padding:0 18px;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+  .btn.soft{flex:1;background:#f1f5f9;color:#334155;border:1px solid var(--border)}
+
+  .chip-row{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:1px solid var(--border);background:#fff;border-radius:999px;padding:9px 15px;font-size:13px;font-weight:800;color:var(--muted);min-height:38px}
+  .chip.on{background:var(--primary);border-color:var(--primary);color:#fff}
+
+  .pick-btn{display:inline-flex;align-items:center;gap:7px;border:1.5px dashed #93b4f0;background:#f5f9ff;color:var(--primary);border-radius:10px;padding:11px 14px;font-size:13px;font-weight:800;min-height:44px}
+
+  /* ── 사진 확대 ── */
+  .modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.85);z-index:90;display:none;align-items:flex-end;justify-content:center}
+  .modal-overlay.open{display:flex}
+  .modal-box{width:100%;max-width:560px;background:#fff;border-radius:16px 16px 0 0;overflow:hidden}
+  .modal-box img{width:100%;max-height:64vh;object-fit:contain;display:block;background:#0f172a}
+  .modal-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px}
+  .modal-caption{font-size:12.5px;font-weight:700;line-height:1.45}
+
+  /* ── 토스트 ── */
+  #toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,12px);background:rgba(15,23,42,.93);color:#fff;font-size:13px;font-weight:700;line-height:1.45;padding:11px 16px;border-radius:10px;z-index:120;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:84vw;text-align:center}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .foot-note{margin:22px 4px 0;font-size:11px;color:#94a3b8;line-height:1.7;text-align:center}
+</style>
+</head>
+<body>
+
+  <!-- 헤더 -->
+  <header class="app-header">
+    <button class="header-main" onclick="goSettings()" aria-label="기본 정보 설정 열기">
+      <div class="brand-title" id="h-company">업체명을 입력해 주세요</div>
+      <div class="project-name" id="h-project">현장명을 입력해 주세요</div>
+    </button>
+    <button class="gear" onclick="goSettings()" aria-label="기본 정보 설정">⚙</button>
+  </header>
+
+  <!-- 체험 안내 바 -->
+  <div class="demo-bar">
+    <div class="demo-note">🧪 <b>체험용</b> · 입력한 내용은 내 기기에만 저장됩니다</div>
+    <button class="mini-btn" onclick="fillSample()">샘플 채우기</button>
+    <button class="mini-btn ghost" onclick="resetAll()">전체 초기화</button>
+  </div>
+
+  <!-- 상단 진행 카드 -->
+  <div class="status-card">
+    <div class="status-top">
+      <span class="status-stage" id="status-stage">현재 상태: <strong>공정 준비</strong></span>
+      <span class="status-dday" id="status-dday">D-00</span>
+    </div>
+    <div class="status-percent" id="status-percent">공정률 0%</div>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill"></div></div>
+    <div class="status-sub">
+      <span id="status-start">착공일: —</span>
+      <span id="status-end">완공 인도: —</span>
+    </div>
+  </div>
+
+  <!-- 탭 -->
+  <nav class="nav-tabs">
+    <button class="nav-tab active" data-tab="log" onclick="switchTab('log',this)">📸 현장일지</button>
+    <button class="nav-tab" data-tab="sched" onclick="switchTab('sched',this)">📅 공정일정</button>
+    <button class="nav-tab" data-tab="notes" onclick="switchTab('notes',this)">🧱 자재·메모</button>
+    <button class="nav-tab" data-tab="site" onclick="switchTab('site',this)">⚙ 기본정보</button>
+  </nav>
+
+  <main>
+    <!-- 1. 현장 일지 -->
+    <section id="tab-log" class="tab-content active">
+      <div class="section-title">현장 일지 <span class="section-desc" id="log-count"></span></div>
+      <button class="add-btn" onclick="openLogSheet()">＋ 일지 쓰기</button>
+      <div id="log-list"></div>
+      <p class="foot-note">일지는 최근 날짜가 위로 오도록 쌓입니다.</p>
+    </section>
+
+    <!-- 2. 공정 일정 -->
+    <section id="tab-sched" class="tab-content">
+      <div class="section-title">공정 일정 <span class="section-desc">상태를 눌러 바꿉니다</span></div>
+      <button class="add-btn" onclick="openSchedSheet()">＋ 공정 추가</button>
+      <div class="sum-row" id="sched-sum"></div>
+      <div id="sched-list"></div>
+    </section>
+
+    <!-- 3. 자재·메모 -->
+    <section id="tab-notes" class="tab-content">
+      <div class="section-title">자재·메모 <span class="section-desc" id="note-count"></span></div>
+      <button class="add-btn" onclick="openNoteSheet()">＋ 자재·메모 추가</button>
+      <div id="note-list"></div>
+    </section>
+
+    <!-- 4. 기본 정보 -->
+    <section id="tab-site" class="tab-content">
+      <div class="section-title">기본 정보</div>
+      <div class="card">
+        <label class="field"><span>업체명</span>
+          <input type="text" id="s-company" maxlength="30" placeholder="예: ○○인테리어" autocomplete="off">
+        </label>
+        <label class="field"><span>현장명</span>
+          <input type="text" id="s-project" maxlength="40" placeholder="예: ○○아파트 101동 1203호 (32평형)" autocomplete="off">
+        </label>
+        <div class="field-row">
+          <label class="field"><span>착공일</span><input type="date" id="s-start"></label>
+          <label class="field"><span>완공일</span><input type="date" id="s-end"></label>
+        </div>
+        <p class="hint" id="s-hint">입력하면 맨 위 제목과 공정률·일차에 바로 반영됩니다. 비워 두면 빈 양식으로 표시됩니다.</p>
+      </div>
+      <div class="card">
+        <div class="mini-title">이 체험판에 대하여</div>
+        <p class="form-field">입력한 내용과 사진은 <b>이 기기의 브라우저에만</b> 저장되고 어디로도 전송되지 않습니다. 앱을 지우거나 브라우저 기록을 지우면 함께 사라집니다. 샘플은 실제 현장과 관계없는 가상의 내용입니다.</p>
+        <div class="storage-line" id="storage-line"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 바텀 시트: 공통 배경 -->
+  <div class="sheet-backdrop" id="backdrop" hidden onclick="if(event.target.id==='backdrop')closeSheets()"></div>
+
+  <!-- 일지 쓰기 / 고치기 -->
+  <section class="sheet" id="sheet-log" hidden aria-modal="true" role="dialog">
+    <div class="sheet-head">
+      <div class="sheet-title" id="log-sheet-title">일지 쓰기</div>
+      <button class="icon-btn" onclick="closeSheets()" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <label class="field"><span>날짜</span><input type="date" id="log-date"></label>
+      <label class="field"><span>공정명</span><input type="text" id="log-process" maxlength="40" placeholder="예: 샷시 교체" autocomplete="off"></label>
+      <label class="field"><span>작업 내용</span><textarea id="log-body" rows="4" maxlength="600" placeholder="그날 한 일과 고객님께 알릴 내용을 적어 주세요."></textarea></label>
+      <div class="field">
+        <span>사진 <small>긴 쪽 800px 이하로 줄여 저장</small></span>
+        <label class="pick-btn">📷 사진 추가<input type="file" accept="image/*" multiple id="log-files" hidden></label>
+        <div class="photo-grid" id="draft-photos"></div>
+        <div class="photo-count" id="draft-hint"></div>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn ghost" id="log-delete" hidden onclick="deleteLogFromSheet()">삭제</button>
+      <button class="btn primary" onclick="saveLog()">저장</button>
+    </div>
+  </section>
+
+  <!-- 공정 추가 / 고치기 -->
+  <section class="sheet" id="sheet-sched" hidden aria-modal="true" role="dialog">
+    <div class="sheet-head">
+      <div class="sheet-title" id="sched-sheet-title">공정 추가</div>
+      <button class="icon-btn" onclick="closeSheets()" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <label class="field"><span>날짜</span><input type="date" id="sched-date"></label>
+      <label class="field"><span>공정명</span><input type="text" id="sched-name" maxlength="40" placeholder="예: 타일" autocomplete="off"></label>
+      <div class="field">
+        <span>상태</span>
+        <div class="chip-row" id="sched-status-row">
+          <button type="button" class="chip" data-st="예정">예정</button>
+          <button type="button" class="chip" data-st="진행 중">진행 중</button>
+          <button type="button" class="chip" data-st="완료">완료</button>
+        </div>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn ghost" id="sched-delete" hidden onclick="deleteSchedFromSheet()">삭제</button>
+      <button class="btn primary" onclick="saveSched()">저장</button>
+    </div>
+  </section>
+
+  <!-- 자재·메모 추가 / 고치기 -->
+  <section class="sheet" id="sheet-note" hidden aria-modal="true" role="dialog">
+    <div class="sheet-head">
+      <div class="sheet-title" id="note-sheet-title">자재·메모 추가</div>
+      <button class="icon-btn" onclick="closeSheets()" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="field">
+        <span>종류</span>
+        <div class="chip-row" id="note-type-row">
+          <button type="button" class="chip" data-tp="자재">자재</button>
+          <button type="button" class="chip" data-tp="특이사항">특이사항</button>
+        </div>
+      </div>
+      <label class="field"><span>제목</span><input type="text" id="note-title" maxlength="50" placeholder="예: 거실 바닥 마루 — 밝은 회색 톤" autocomplete="off"></label>
+      <label class="field"><span>메모 <small>선택</small></span><textarea id="note-body" rows="3" maxlength="400" placeholder="색상·모델·확인 사항 등을 적어 두세요."></textarea></label>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn ghost" id="note-delete" hidden onclick="deleteNoteFromSheet()">삭제</button>
+      <button class="btn primary" onclick="saveNote()">저장</button>
+    </div>
+  </section>
+
+  <!-- 확인 시트 -->
+  <section class="sheet" id="sheet-confirm" hidden aria-modal="true" role="dialog">
+    <div class="sheet-head">
+      <div class="sheet-title" id="confirm-title">확인</div>
+      <button class="icon-btn" onclick="closeSheets()" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p class="form-field" id="confirm-msg"></p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn soft" onclick="closeSheets()">취소</button>
+      <button class="btn primary" id="confirm-ok">확인</button>
+    </div>
+  </section>
+
+  <!-- 사진 확대 -->
+  <div id="photo-modal" class="modal-overlay" onclick="if(event.target.id==='photo-modal')closePhoto()">
+    <div class="modal-box">
+      <img id="photo-modal-img" src="" alt="현장 사진">
+      <div class="modal-bar">
+        <div id="photo-modal-caption" class="modal-caption"></div>
+        <button class="icon-btn" onclick="closePhoto()" aria-label="닫기">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ══════════ 저장소 ══════════ */
+  var LS_KEY = 'clientDemo.v1';
+  var MS = 24 * 60 * 60 * 1000;
+  var MAX_PHOTO_SIDE = 800;
+  var MAX_PHOTOS_PER_LOG = 8;
+
+  function emptyState() {
+    return { site: { company: '', project: '', start: '', end: '' }, logs: [], sched: [], notes: [] };
+  }
+
+  var state = emptyState();
+
+  function $(sel) { return document.querySelector(sel); }
+  function $all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function uid() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  function storageOk() {
+    try {
+      var k = '__probe__';
+      localStorage.setItem(k, '1');
+      localStorage.removeItem(k);
+      return true;
+    } catch (e) { return false; }
+  }
+  var STORAGE_OK = storageOk();
+
+  function normalize(d) {
+    var s = emptyState();
+    if (!d || typeof d !== 'object') return s;
+    if (d.site && typeof d.site === 'object') {
+      s.site.company = typeof d.site.company === 'string' ? d.site.company : '';
+      s.site.project = typeof d.site.project === 'string' ? d.site.project : '';
+      s.site.start = typeof d.site.start === 'string' ? d.site.start : '';
+      s.site.end = typeof d.site.end === 'string' ? d.site.end : '';
+    }
+    if (Array.isArray(d.logs)) {
+      s.logs = d.logs.filter(function (l) { return l && l.id; }).map(function (l) {
+        return {
+          id: String(l.id),
+          date: String(l.date || ''),
+          process: String(l.process || ''),
+          body: String(l.body || ''),
+          photos: Array.isArray(l.photos) ? l.photos.filter(function (p) { return typeof p === 'string'; }) : [],
+          createdAt: Number(l.createdAt) || 0
+        };
+      });
+    }
+    if (Array.isArray(d.sched)) {
+      s.sched = d.sched.filter(function (x) { return x && x.id; }).map(function (x) {
+        return {
+          id: String(x.id),
+          date: String(x.date || ''),
+          name: String(x.name || ''),
+          status: (x.status === '완료' || x.status === '진행 중') ? x.status : '예정'
+        };
+      });
+    }
+    if (Array.isArray(d.notes)) {
+      s.notes = d.notes.filter(function (x) { return x && x.id; }).map(function (x) {
+        return {
+          id: String(x.id),
+          type: x.type === '특이사항' ? '특이사항' : '자재',
+          title: String(x.title || ''),
+          body: String(x.body || ''),
+          createdAt: Number(x.createdAt) || 0
+        };
+      });
+    }
+    return s;
+  }
+
+  function load() {
+    if (!STORAGE_OK) return;
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (raw) state = normalize(JSON.parse(raw));
+    } catch (e) { state = emptyState(); }
+  }
+
+  function saveNow() {
+    if (!STORAGE_OK) return false;
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify(state));
+      return true;
+    } catch (e) { return false; }
+  }
+
+  var saveTimer = null;
+  function queueSave() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      if (!saveNow()) toast('저장 공간이 가득 찼습니다. 사진을 줄이거나 지워 주세요.');
+      renderStorage();
+    }, 250);
+  }
+
+  /* 변경을 한 덩어리로 저장하고, 실패하면 되돌립니다. */
+  function commit(fn) {
+    var before = JSON.stringify(state);
+    fn();
+    if (saveNow()) {
+      renderAll();
+      return true;
+    }
+    state = JSON.parse(before);
+    renderAll();
+    toast('저장 공간이 가득 차 저장하지 못했습니다. 사진을 줄이거나 지워 주세요.');
+    return false;
+  }
+
+  /* ══════════ 날짜 ══════════ */
+  function todayISO() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).formatToParts(new Date());
+      var g = function (t) {
+        var hit = parts.filter(function (p) { return p.type === t; })[0];
+        return hit ? hit.value : '';
+      };
+      var y = g('year'), m = g('month'), d = g('day');
+      if (y && m && d) return y + '-' + m + '-' + d;
+    } catch (e) { /* 아래 기기 날짜로 대체 */ }
+    var n = new Date();
+    return iso(n.getFullYear(), n.getMonth() + 1, n.getDate());
+  }
+
+  function iso(y, m, d) {
+    return String(y) + '-' + (m < 10 ? '0' + m : m) + '-' + (d < 10 ? '0' + d : d);
+  }
+
+  function isoToUTC(text) {
+    var p = String(text).split('-').map(Number);
+    if (p.length !== 3 || !p[0] || !p[1] || !p[2]) return NaN;
+    return Date.UTC(p[0], p[1] - 1, p[2]);
+  }
+
+  function diffDays(fromText, toText) {
+    return Math.round((isoToUTC(toText) - isoToUTC(fromText)) / MS);
+  }
+
+  function addDays(text, n) {
+    var dt = new Date(isoToUTC(text) + n * MS);
+    return iso(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+  }
+
+  function weekdayKo(text) {
+    var t = isoToUTC(text);
+    if (isNaN(t)) return '';
+    return '일월화수목금토'[new Date(t).getUTCDay()];
+  }
+
+  function fmtDate(text) {
+    if (!text) return '—';
+    var p = String(text).split('-');
+    if (p.length !== 3) return text;
+    return p[0] + '.' + p[1] + '.' + p[2] + ' (' + weekdayKo(text) + ')';
+  }
+
+  /* ══════════ 진행률 계산 (한국 시간 기준) ══════════ */
+  function computeStatus() {
+    var s = state.site.start;
+    var e = state.site.end;
+    var today = todayISO();
+
+    if (!s && !e) {
+      return { chip: 'D-00', stage: '공정 준비', headline: '공정률 0%', percent: 0 };
+    }
+    if (!s || !e) {
+      if (!s) return { chip: '착공일 미입력', stage: '공정 준비', headline: '공정률 0%', percent: 0 };
+      var leftOnly = diffDays(today, s);
+      if (leftOnly > 0) return { chip: '착공 D-' + leftOnly, stage: '착공 준비 중', headline: '공정률 0%', percent: 0 };
+      var dayOnly = 1 - leftOnly;
+      return { chip: '완공일 미입력', stage: '공사 진행 중', headline: '공사 ' + dayOnly + '일차', percent: 0 };
+    }
+
+    var leftToStart = diffDays(today, s);
+    var leftToEnd = diffDays(today, e);
+
+    if (isoToUTC(e) < isoToUTC(s)) {
+      return { chip: '날짜 확인', stage: '완공일이 착공일보다 빠릅니다', headline: '공정률 0%', percent: 0 };
+    }
+
+    if (leftToStart > 0) {
+      return {
+        chip: '착공 D-' + leftToStart,
+        stage: '착공 준비 중',
+        headline: '착공까지 ' + leftToStart + '일',
+        percent: 0
+      };
+    }
+    if (leftToEnd < 0) {
+      return { chip: '공사 완료 D+' + (-leftToEnd), stage: '준공 완료', headline: '준공 완료', percent: 100 };
+    }
+
+    var totalDays = diffDays(s, e) + 1;
+    var workDay = 1 - leftToStart;
+    var percent = Math.min(100, Math.max(0, Math.round((workDay / totalDays) * 100)));
+    return {
+      chip: (leftToEnd === 0 ? '완공 D-Day' : '완공 D-' + leftToEnd),
+      stage: (leftToEnd === 0 ? '최종 준공 검수 · 인수인계' : '공사 진행 중'),
+      headline: '공사 ' + workDay + '일차 · 공정률 ' + percent + '%',
+      percent: percent
+    };
+  }
+
+  /* ══════════ 렌더 ══════════ */
+  function renderHeader() {
+    var company = (state.site.company || '').trim();
+    var project = (state.site.project || '').trim();
+
+    var hc = $('#h-company'), hp = $('#h-project');
+    hc.textContent = company || '업체명을 입력해 주세요';
+    hc.classList.toggle('is-empty', !company);
+    hp.textContent = project || '현장명을 입력해 주세요';
+    hp.classList.toggle('is-empty', !project);
+
+    var st = computeStatus();
+    $('#status-dday').textContent = st.chip;
+    $('#status-stage').innerHTML = '현재 상태: <strong>' + esc(st.stage) + '</strong>';
+    $('#status-percent').textContent = st.headline;
+    $('#progress-fill').style.width = st.percent + '%';
+    $('#status-start').textContent = '착공일: ' + fmtDate(state.site.start);
+    $('#status-end').textContent = '완공 인도: ' + fmtDate(state.site.end);
+
+    document.title = (company ? company + ' · ' : '') + '고객 현장 공유 (체험판)';
+  }
+
+  function sortedLogs() {
+    return state.logs.slice().sort(function (a, b) {
+      if (a.date === b.date) return (b.createdAt || 0) - (a.createdAt || 0);
+      return a.date < b.date ? 1 : -1;
+    });
+  }
+
+  function dayBadge(dateText) {
+    var start = state.site.start;
+    if (!start || !dateText) return '';
+    var n = diffDays(start, dateText) + 1;
+    if (!isFinite(n)) return '';
+    if (n >= 1) return '<span class="day-badge">착공 ' + n + '일차</span>';
+    return '<span class="day-badge">착공 전</span>';
+  }
+
+  function renderLogs() {
+    var list = $('#log-list');
+    var logs = sortedLogs();
+    $('#log-count').textContent = logs.length ? logs.length + '건' : '';
+
+    if (!logs.length) {
+      list.innerHTML =
+        '<div class="empty-block">' +
+          '<div class="empty-icon">📸</div>' +
+          '<div class="empty-title">아직 일지가 없습니다</div>' +
+          '<div class="empty-desc">날짜 · 공정명 · 작업 내용과 사진을 넣어<br>오늘의 현장을 기록해 보세요.</div>' +
+          '<button class="add-btn" onclick="openLogSheet()">＋ 첫 일지 쓰기</button>' +
+        '</div>';
+      return;
+    }
+
+    list.innerHTML = logs.map(function (l) {
+      var photos = l.photos || [];
+      var grid = '';
+      if (photos.length) {
+        grid = '<div class="photo-grid' + (photos.length === 1 ? ' one' : '') + '">' +
+          photos.map(function (_, i) {
+            return '<div class="photo-item" role="button" tabindex="0" onclick="openPhoto(\'' + l.id + '\',' + i + ')">' +
+              '<img src="' + photos[i] + '" alt="현장 사진 ' + (i + 1) + '" loading="lazy"></div>';
+          }).join('') + '</div>' +
+          '<div class="photo-count">사진 ' + photos.length + '장 · 눌러서 크게 보기</div>';
+      }
+      return '<div class="card">' +
+        '<div class="log-head">' +
+          '<div class="log-item" style="flex:1;min-width:0">' +
+            '<div class="log-date">' + esc(fmtDate(l.date)) + dayBadge(l.date) + '</div>' +
+            '<div class="log-work">' + esc(l.process || '현장 기록') + '</div>' +
+          '</div>' +
+          '<button class="icon-btn" onclick="openLogSheet(\'' + l.id + '\')" aria-label="일지 고치기">✎</button>' +
+        '</div>' +
+        (l.body ? '<p class="log-body">' + esc(l.body) + '</p>' : '') +
+        grid +
+      '</div>';
+    }).join('');
+  }
+
+  function statusClass(st) {
+    return st === '완료' ? 'st-done' : (st === '진행 중' ? 'st-now' : 'st-todo');
+  }
+
+  function renderSched() {
+    var list = $('#sched-list');
+    var sum = $('#sched-sum');
+    var items = state.sched.slice().sort(function (a, b) {
+      if (a.date === b.date) return 0;
+      return a.date < b.date ? -1 : 1;
+    });
+
+    var done = state.sched.filter(function (x) { return x.status === '완료'; }).length;
+    var now = state.sched.filter(function (x) { return x.status === '진행 중'; }).length;
+    var todo = state.sched.filter(function (x) { return x.status === '예정'; }).length;
+
+    sum.innerHTML = state.sched.length
+      ? '<span class="sum-chip st-done">완료 <b>' + done + '</b></span>' +
+        '<span class="sum-chip st-now">진행 중 <b>' + now + '</b></span>' +
+        '<span class="sum-chip st-todo">예정 <b>' + todo + '</b></span>' +
+        '<span class="sum-chip">전체 <b>' + state.sched.length + '</b></span>'
+      : '';
+
+    if (!items.length) {
+      list.innerHTML =
+        '<div class="empty-block">' +
+          '<div class="empty-icon">📅</div>' +
+          '<div class="empty-title">등록된 공정이 없습니다</div>' +
+          '<div class="empty-desc">철거 · 샷시 · 타일처럼 날짜별 공정을 넣으면<br>고객님이 진행 상황을 한눈에 봅니다.</div>' +
+          '<button class="add-btn" onclick="openSchedSheet()">＋ 첫 공정 추가</button>' +
+        '</div>';
+      return;
+    }
+
+    list.innerHTML = items.map(function (x) {
+      var cls = statusClass(x.status);
+      return '<div class="sched-item ' + cls + '">' +
+        '<button class="sched-main" onclick="openSchedSheet(\'' + x.id + '\')">' +
+          '<div class="sched-date">' + esc(fmtDate(x.date)) + '</div>' +
+          '<div class="sched-name">' + esc(x.name || '공정') + '</div>' +
+        '</button>' +
+        '<button class="pill ' + cls + '" onclick="cycleStatus(\'' + x.id + '\')" aria-label="상태 바꾸기">' + esc(x.status) + '</button>' +
+        '<button class="icon-btn del" onclick="askDelete(\'sched\',\'' + x.id + '\')" aria-label="공정 지우기">✕</button>' +
+      '</div>';
+    }).join('');
+  }
+
+  function renderNotes() {
+    var list = $('#note-list');
+    var items = state.notes.slice().sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+    $('#note-count').textContent = items.length ? items.length + '건' : '';
+
+    if (!items.length) {
+      list.innerHTML =
+        '<div class="empty-block">' +
+          '<div class="empty-icon">🧱</div>' +
+          '<div class="empty-title">자재·메모가 없습니다</div>' +
+          '<div class="empty-desc">확정한 자재와 고객님께 알릴 특이사항을<br>짧게 적어 두면 찾기 쉽습니다.</div>' +
+          '<button class="add-btn" onclick="openNoteSheet()">＋ 첫 자재·메모 추가</button>' +
+        '</div>';
+      return;
+    }
+
+    list.innerHTML = items.map(function (n) {
+      var isMemo = n.type === '특이사항';
+      return '<div class="note-item">' +
+        '<span class="note-tag ' + (isMemo ? 'memo' : 'mat') + '">' + esc(n.type) + '</span>' +
+        '<div class="note-main">' +
+          '<div class="note-title">' + esc(n.title || '(제목 없음)') + '</div>' +
+          (n.body ? '<div class="note-desc">' + esc(n.body) + '</div>' : '') +
+        '</div>' +
+        '<div class="note-tools">' +
+          '<button class="icon-btn" onclick="openNoteSheet(\'' + n.id + '\')" aria-label="고치기">✎</button>' +
+          '<button class="icon-btn del" onclick="askDelete(\'note\',\'' + n.id + '\')" aria-label="지우기">✕</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function renderStorage() {
+    var photos = state.logs.reduce(function (a, l) { return a + (l.photos ? l.photos.length : 0); }, 0);
+    var bytes = 0;
+    try { bytes = JSON.stringify(state).length * 2; } catch (e) { bytes = 0; }
+    var mb = (bytes / 1048576).toFixed(2);
+    var line = $('#storage-line');
+    if (!STORAGE_OK) {
+      line.innerHTML = '⚠️ 이 브라우저에서는 저장이 막혀 있어 <b>새로고침하면 내용이 사라집니다</b>. 일반 브라우저 창에서 열어 주세요.';
+      return;
+    }
+    line.innerHTML = '자동 저장 중 · 사진 ' + photos + '장 · 약 ' + mb + 'MB 사용 (브라우저 한도 약 5MB)';
+  }
+
+  function syncSettings() {
+    $('#s-company').value = state.site.company || '';
+    $('#s-project').value = state.site.project || '';
+    $('#s-start').value = state.site.start || '';
+    $('#s-end').value = state.site.end || '';
+    var hint = $('#s-hint');
+    if (state.site.start && state.site.end && isoToUTC(state.site.end) < isoToUTC(state.site.start)) {
+      hint.textContent = '⚠️ 완공일이 착공일보다 빠릅니다. 날짜를 다시 확인해 주세요.';
+      hint.style.color = '#b91c1c';
+    } else {
+      hint.textContent = '입력하면 맨 위 제목과 공정률·일차에 바로 반영됩니다. 비워 두면 빈 양식으로 표시됩니다.';
+      hint.style.color = '';
+    }
+  }
+
+  function renderAll() {
+    renderHeader();
+    renderLogs();
+    renderSched();
+    renderNotes();
+    renderStorage();
+    syncSettings();
+  }
+
+  /* ══════════ 탭 / 시트 ══════════ */
+  function switchTab(name, el) {
+    $all('.nav-tab').forEach(function (t) { t.classList.remove('active'); });
+    $all('.tab-content').forEach(function (c) { c.classList.remove('active'); });
+    var target = document.getElementById('tab-' + name);
+    if (target) target.classList.add('active');
+    if (el) el.classList.add('active');
+    else {
+      var btn = document.querySelector('.nav-tab[data-tab="' + name + '"]');
+      if (btn) btn.classList.add('active');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function goSettings() {
+    switchTab('site');
+    setTimeout(function () { $('#s-company').focus(); }, 220);
+  }
+
+  function openSheet(id) {
+    closeSheets();
+    var el = document.getElementById(id);
+    if (!el) return;
+    $('#backdrop').hidden = false;
+    el.hidden = false;
+    document.body.classList.add('no-scroll');
+    requestAnimationFrame(function () { el.classList.add('open'); });
+  }
+
+  function closeSheets() {
+    $all('.sheet').forEach(function (s) {
+      s.classList.remove('open');
+      s.hidden = true;
+    });
+    $('#backdrop').hidden = true;
+    document.body.classList.remove('no-scroll');
+  }
+
+  function toast(msg) {
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+
+  var confirmCb = null;
+  function askConfirm(title, message, okLabel, cb) {
+    $('#confirm-title').textContent = title;
+    $('#confirm-msg').textContent = message;
+    $('#confirm-ok').textContent = okLabel || '확인';
+    confirmCb = cb;
+    openSheet('sheet-confirm');
+  }
+
+  $('#confirm-ok').addEventListener('click', function () {
+    var cb = confirmCb;
+    confirmCb = null;
+    closeSheets();
+    if (typeof cb === 'function') cb();
+  });
+
+  /* ══════════ 사진 압축 ══════════ */
+  function compressImage(file) {
+    return new Promise(function (resolve, reject) {
+      if (!file || !/^image\//.test(file.type)) { reject(new Error('이미지 파일이 아닙니다')); return; }
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var w = img.naturalWidth || img.width;
+          var h = img.naturalHeight || img.height;
+          if (!w || !h) throw new Error('사진 크기를 읽지 못했습니다');
+          var scale = Math.min(1, MAX_PHOTO_SIDE / Math.max(w, h));
+          var tw = Math.max(1, Math.round(w * scale));
+          var th = Math.max(1, Math.round(h * scale));
+          var canvas = document.createElement('canvas');
+          canvas.width = tw;
+          canvas.height = th;
+          var ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, tw, th);
+          ctx.drawImage(img, 0, 0, tw, th);
+          URL.revokeObjectURL(url);
+          resolve(canvas.toDataURL('image/jpeg', 0.78));
+        } catch (err) {
+          URL.revokeObjectURL(url);
+          reject(err);
+        }
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        reject(new Error('사진을 열지 못했습니다'));
+      };
+      img.src = url;
+    });
+  }
+
+  /* ══════════ 현장 일지 ══════════ */
+  var editingLogId = null;
+  var draftPhotos = [];
+
+  function renderDraftPhotos() {
+    var grid = $('#draft-photos');
+    grid.innerHTML = draftPhotos.map(function (src, i) {
+      return '<div class="photo-item">' +
+        '<img src="' + src + '" alt="첨부 사진 ' + (i + 1) + '">' +
+        '<button class="photo-del" onclick="removeDraftPhoto(' + i + ')" aria-label="사진 빼기">✕</button>' +
+      '</div>';
+    }).join('');
+    $('#draft-hint').textContent = draftPhotos.length ? draftPhotos.length + '장 첨부 · 최대 ' + MAX_PHOTOS_PER_LOG + '장' : '';
+  }
+
+  function removeDraftPhoto(i) {
+    draftPhotos.splice(i, 1);
+    renderDraftPhotos();
+  }
+
+  function openLogSheet(id) {
+    editingLogId = id || null;
+    var log = id ? state.logs.filter(function (l) { return l.id === id; })[0] : null;
+    $('#log-sheet-title').textContent = log ? '일지 고치기' : '일지 쓰기';
+    $('#log-date').value = log ? log.date : todayISO();
+    $('#log-process').value = log ? log.process : '';
+    $('#log-body').value = log ? log.body : '';
+    draftPhotos = log ? log.photos.slice() : [];
+    $('#log-delete').hidden = !log;
+    renderDraftPhotos();
+    openSheet('sheet-log');
+  }
+
+  $('#log-files').addEventListener('change', async function (e) {
+    var files = Array.prototype.slice.call(e.target.files || []);
+    e.target.value = '';
+    if (!files.length) return;
+    var room = MAX_PHOTOS_PER_LOG - draftPhotos.length;
+    if (room <= 0) { toast('사진은 일지당 ' + MAX_PHOTOS_PER_LOG + '장까지 넣을 수 있습니다.'); return; }
+    var picked = files.slice(0, room);
+    if (files.length > room) toast('사진은 ' + MAX_PHOTOS_PER_LOG + '장까지만 넣습니다.');
+    var failed = 0;
+    for (var i = 0; i < picked.length; i++) {
+      try {
+        var data = await compressImage(picked[i]);
+        draftPhotos.push(data);
+        renderDraftPhotos();
+      } catch (err) {
+        failed += 1;
+      }
+    }
+    if (failed) toast('사진 ' + failed + '장을 읽지 못했습니다. 다른 사진으로 해 보세요.');
+  });
+
+  function saveLog() {
+    var date = $('#log-date').value;
+    var process = $('#log-process').value.trim();
+    var body = $('#log-body').value.trim();
+
+    if (!date) { toast('날짜를 골라 주세요.'); return; }
+    if (!process && !body) { toast('공정명이나 작업 내용을 적어 주세요.'); return; }
+
+    var targetId = editingLogId;
+    var ok = commit(function () {
+      if (targetId) {
+        var log = state.logs.filter(function (l) { return l.id === targetId; })[0];
+        if (log) {
+          log.date = date; log.process = process; log.body = body; log.photos = draftPhotos.slice();
+        }
+      } else {
+        state.logs.push({
+          id: uid(), date: date, process: process, body: body,
+          photos: draftPhotos.slice(), createdAt: Date.now()
+        });
+      }
+    });
+
+    if (ok) {
+      closeSheets();
+      toast(targetId ? '일지를 고쳤습니다.' : '일지를 저장했습니다.');
+    }
+  }
+
+  function deleteLogFromSheet() {
+    if (!editingLogId) return;
+    var id = editingLogId;
+    closeSheets();
+    askConfirm('일지 지우기', '이 일지와 사진을 지웁니다. 되돌릴 수 없습니다.', '지우기', function () {
+      var ok = commit(function () {
+        state.logs = state.logs.filter(function (l) { return l.id !== id; });
+      });
+      if (ok) toast('일지를 지웠습니다.');
+    });
+  }
+
+  /* ══════════ 공정 일정 ══════════ */
+  var editingSchedId = null;
+  var draftStatus = '예정';
+
+  function setSchedStatus(st) {
+    draftStatus = st;
+    $all('#sched-status-row .chip').forEach(function (c) {
+      c.classList.toggle('on', c.getAttribute('data-st') === st);
+    });
+  }
+  $all('#sched-status-row .chip').forEach(function (c) {
+    c.addEventListener('click', function () { setSchedStatus(c.getAttribute('data-st')); });
+  });
+
+  function openSchedSheet(id) {
+    editingSchedId = id || null;
+    var item = id ? state.sched.filter(function (x) { return x.id === id; })[0] : null;
+    $('#sched-sheet-title').textContent = item ? '공정 고치기' : '공정 추가';
+    $('#sched-date').value = item ? item.date : todayISO();
+    $('#sched-name').value = item ? item.name : '';
+    setSchedStatus(item ? item.status : '예정');
+    $('#sched-delete').hidden = !item;
+    openSheet('sheet-sched');
+  }
+
+  function saveSched() {
+    var date = $('#sched-date').value;
+    var name = $('#sched-name').value.trim();
+    if (!date) { toast('날짜를 골라 주세요.'); return; }
+    if (!name) { toast('공정명을 적어 주세요.'); return; }
+
+    var targetId = editingSchedId;
+    var ok = commit(function () {
+      if (targetId) {
+        var item = state.sched.filter(function (x) { return x.id === targetId; })[0];
+        if (item) { item.date = date; item.name = name; item.status = draftStatus; }
+      } else {
+        state.sched.push({ id: uid(), date: date, name: name, status: draftStatus });
+      }
+    });
+
+    if (ok) {
+      closeSheets();
+      toast(targetId ? '공정을 고쳤습니다.' : '공정을 추가했습니다.');
+    }
+  }
+
+  function cycleStatus(id) {
+    commit(function () {
+      var item = state.sched.filter(function (x) { return x.id === id; })[0];
+      if (!item) return;
+      item.status = item.status === '예정' ? '진행 중' : (item.status === '진행 중' ? '완료' : '예정');
+    });
+  }
+
+  function deleteSchedFromSheet() {
+    if (!editingSchedId) return;
+    var id = editingSchedId;
+    closeSheets();
+    askConfirm('공정 지우기', '이 공정을 지웁니다. 되돌릴 수 없습니다.', '지우기', function () {
+      var ok = commit(function () {
+        state.sched = state.sched.filter(function (x) { return x.id !== id; });
+      });
+      if (ok) toast('공정을 지웠습니다.');
+    });
+  }
+
+  /* ══════════ 자재·메모 ══════════ */
+  var editingNoteId = null;
+  var draftNoteType = '자재';
+
+  function setNoteType(tp) {
+    draftNoteType = tp;
+    $all('#note-type-row .chip').forEach(function (c) {
+      c.classList.toggle('on', c.getAttribute('data-tp') === tp);
+    });
+  }
+  $all('#note-type-row .chip').forEach(function (c) {
+    c.addEventListener('click', function () { setNoteType(c.getAttribute('data-tp')); });
+  });
+
+  function openNoteSheet(id) {
+    editingNoteId = id || null;
+    var item = id ? state.notes.filter(function (x) { return x.id === id; })[0] : null;
+    $('#note-sheet-title').textContent = item ? '자재·메모 고치기' : '자재·메모 추가';
+    $('#note-title').value = item ? item.title : '';
+    $('#note-body').value = item ? item.body : '';
+    setNoteType(item ? item.type : '자재');
+    $('#note-delete').hidden = !item;
+    openSheet('sheet-note');
+  }
+
+  function saveNote() {
+    var title = $('#note-title').value.trim();
+    var body = $('#note-body').value.trim();
+    if (!title) { toast('제목을 적어 주세요.'); return; }
+
+    var targetId = editingNoteId;
+    var ok = commit(function () {
+      if (targetId) {
+        var item = state.notes.filter(function (x) { return x.id === targetId; })[0];
+        if (item) { item.title = title; item.body = body; item.type = draftNoteType; }
+      } else {
+        state.notes.push({ id: uid(), type: draftNoteType, title: title, body: body, createdAt: Date.now() });
+      }
+    });
+
+    if (ok) {
+      closeSheets();
+      toast(targetId ? '메모를 고쳤습니다.' : '메모를 추가했습니다.');
+    }
+  }
+
+  function deleteNoteFromSheet() {
+    if (!editingNoteId) return;
+    var id = editingNoteId;
+    closeSheets();
+    askConfirm('메모 지우기', '이 메모를 지웁니다. 되돌릴 수 없습니다.', '지우기', function () {
+      var ok = commit(function () {
+        state.notes = state.notes.filter(function (x) { return x.id !== id; });
+      });
+      if (ok) toast('메모를 지웠습니다.');
+    });
+  }
+
+  function askDelete(kind, id) {
+    if (kind === 'sched') {
+      var s = state.sched.filter(function (x) { return x.id === id; })[0];
+      askConfirm('공정 지우기', '「' + (s ? s.name : '공정') + '」을(를) 지웁니다.', '지우기', function () {
+        var ok = commit(function () { state.sched = state.sched.filter(function (x) { return x.id !== id; }); });
+        if (ok) toast('공정을 지웠습니다.');
+      });
+    } else if (kind === 'note') {
+      var n = state.notes.filter(function (x) { return x.id === id; })[0];
+      askConfirm('메모 지우기', '「' + (n ? n.title : '메모') + '」을(를) 지웁니다.', '지우기', function () {
+        var ok = commit(function () { state.notes = state.notes.filter(function (x) { return x.id !== id; }); });
+        if (ok) toast('메모를 지웠습니다.');
+      });
+    }
+  }
+
+  /* ══════════ 사진 확대 ══════════ */
+  function openPhoto(logId, idx) {
+    var log = state.logs.filter(function (l) { return l.id === logId; })[0];
+    if (!log || !log.photos || !log.photos[idx]) return;
+    $('#photo-modal-img').src = log.photos[idx];
+    $('#photo-modal-caption').textContent = fmtDate(log.date) + ' · ' + (log.process || '현장 사진');
+    $('#photo-modal').classList.add('open');
+    document.body.classList.add('no-scroll');
+  }
+
+  function closePhoto() {
+    $('#photo-modal').classList.remove('open');
+    if ($('#backdrop').hidden) document.body.classList.remove('no-scroll');
+  }
+
+  /* ══════════ 샘플 / 초기화 ══════════ */
+  function hasData() {
+    return !!(state.logs.length || state.sched.length || state.notes.length ||
+      state.site.company || state.site.project || state.site.start || state.site.end);
+  }
+
+  function samplePhoto(title, hue) {
+    var W = 800, H = 600;
+    var c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    var x = c.getContext('2d');
+
+    var wall = x.createLinearGradient(0, 0, 0, H * 0.72);
+    wall.addColorStop(0, 'hsl(' + hue + ',18%,93%)');
+    wall.addColorStop(1, 'hsl(' + hue + ',14%,83%)');
+    x.fillStyle = wall;
+    x.fillRect(0, 0, W, H * 0.72);
+
+    var floor = x.createLinearGradient(0, H * 0.72, 0, H);
+    floor.addColorStop(0, 'hsl(' + hue + ',10%,74%)');
+    floor.addColorStop(1, 'hsl(' + hue + ',8%,58%)');
+    x.fillStyle = floor;
+    x.fillRect(0, H * 0.72, W, H * 0.28);
+
+    x.fillStyle = 'hsl(' + hue + ',30%,97%)';
+    x.strokeStyle = 'rgba(15,23,42,.18)';
+    x.lineWidth = 6;
+    x.fillRect(80, 90, 260, 200);
+    x.strokeRect(80, 90, 260, 200);
+    x.beginPath();
+    x.moveTo(210, 90); x.lineTo(210, 290);
+    x.moveTo(80, 190); x.lineTo(340, 190);
+    x.stroke();
+
+    x.fillStyle = 'rgba(15,23,42,.45)';
+    x.font = '700 34px -apple-system, "Noto Sans KR", sans-serif';
+    x.textAlign = 'center';
+    x.fillText(title, W / 2, H * 0.72 + 78);
+
+    x.fillStyle = 'rgba(255,255,255,.9)';
+    x.font = '700 24px -apple-system, "Noto Sans KR", sans-serif';
+    x.fillText('샘플 사진', W / 2, H * 0.72 + 26);
+
+    return c.toDataURL('image/jpeg', 0.7);
+  }
+
+  function buildSample() {
+    var today = todayISO();
+    var start = addDays(today, -6);
+    var end = addDays(today, 14);
+    var at = function (n) { return addDays(start, n); };
+
+    return {
+      site: { company: '샘플인테리어', project: '샘플아파트 101동 1203호 (32평형)', start: start, end: end },
+      logs: [
+        {
+          id: uid(), date: at(0), process: '철거 · 폐기물 반출',
+          body: '기존 마감재를 걷어내고 폐기물을 반출했습니다. 다음 날부터 창호(샷시) 공정이 들어갑니다.',
+          photos: [samplePhoto('거실 철거 후', 210), samplePhoto('주방 철거 후', 30)],
+          createdAt: Date.now() - 3000
+        },
+        {
+          id: uid(), date: at(2), process: '창호 · 샷시 교체',
+          body: '거실과 안방 창호를 새로 달았습니다. 외부 방수 테이프 마감까지 마쳤습니다.',
+          photos: [samplePhoto('거실 창호', 200)],
+          createdAt: Date.now() - 2000
+        },
+        {
+          id: uid(), date: at(4), process: '설비 배관 · 전기 배선',
+          body: '주방과 욕실 배관, 콘센트 위치를 도면대로 옮겼습니다. 추가로 원하시는 위치가 있으면 말씀해 주세요.',
+          photos: [],
+          createdAt: Date.now() - 1000
+        }
+      ],
+      sched: [
+        { id: uid(), date: at(0), name: '철거 · 폐기물 반출', status: '완료' },
+        { id: uid(), date: at(2), name: '창호 · 샷시', status: '완료' },
+        { id: uid(), date: at(4), name: '설비 · 전기', status: '진행 중' },
+        { id: uid(), date: at(6), name: '타일', status: '예정' },
+        { id: uid(), date: at(9), name: '도배', status: '예정' },
+        { id: uid(), date: addDays(end, -2), name: '마루 · 도장', status: '예정' },
+        { id: uid(), date: end, name: '준공 청소 · 인수인계', status: '예정' }
+      ],
+      notes: [
+        { id: uid(), type: '자재', title: '거실 바닥 마루 — 밝은 회색 톤', body: '두 가지 톤 중 밝은 쪽으로 정했습니다. (샘플)', createdAt: Date.now() - 3000 },
+        { id: uid(), type: '자재', title: '주방 상판 — 화이트 계열 인조대리석', body: '물방울 무늬 없는 무광으로 진행합니다. (샘플)', createdAt: Date.now() - 2000 },
+        { id: uid(), type: '특이사항', title: '욕실 환풍기 위치 확인 필요', body: '안방 쪽 벽체 위치는 현장에서 한 번 더 보고 정하기로 했습니다. (샘플)', createdAt: Date.now() - 1000 }
+      ]
+    };
+  }
+
+  function applyState(next) {
+    state = next;
+    saveNow();
+    renderAll();
+  }
+
+  function fillSample() {
+    var run = function () {
+      applyState(buildSample());
+      switchTab('log');
+      toast('샘플을 채웠습니다. 화면의 값을 직접 고쳐 보세요.');
+    };
+    if (hasData()) {
+      askConfirm('샘플 채우기', '지금 입력한 내용을 샘플로 바꿉니다. 계속할까요?', '샘플 채우기', run);
+    } else {
+      run();
+    }
+  }
+
+  function resetAll() {
+    if (!hasData()) { toast('지울 내용이 없습니다. 이미 빈 양식입니다.'); return; }
+    askConfirm('전체 초기화', '업체명·현장명·일지·공정·메모를 모두 지웁니다. 되돌릴 수 없습니다.', '모두 지우기', function () {
+      if (STORAGE_OK) { try { localStorage.removeItem(LS_KEY); } catch (e) { /* 무시 */ } }
+      state = emptyState();
+      renderAll();
+      switchTab('log');
+      toast('모두 지웠습니다. 빈 양식에서 다시 시작합니다.');
+    });
+  }
+
+  /* ══════════ 기본 정보 입력 ══════════ */
+  function bindSiteInput(id, key) {
+    var el = document.getElementById(id);
+    el.addEventListener('input', function () {
+      state.site[key] = el.value;
+      renderHeader();
+      syncSettingsHintOnly();
+      queueSave();
+    });
+    el.addEventListener('change', function () {
+      state.site[key] = el.value;
+      renderHeader();
+      syncSettingsHintOnly();
+      queueSave();
+    });
+  }
+
+  function syncSettingsHintOnly() {
+    var hint = $('#s-hint');
+    if (state.site.start && state.site.end && isoToUTC(state.site.end) < isoToUTC(state.site.start)) {
+      hint.textContent = '⚠️ 완공일이 착공일보다 빠릅니다. 날짜를 다시 확인해 주세요.';
+      hint.style.color = '#b91c1c';
+    } else {
+      hint.textContent = '입력하면 맨 위 제목과 공정률·일차에 바로 반영됩니다. 비워 두면 빈 양식으로 표시됩니다.';
+      hint.style.color = '';
+    }
+  }
+
+  bindSiteInput('s-company', 'company');
+  bindSiteInput('s-project', 'project');
+  bindSiteInput('s-start', 'start');
+  bindSiteInput('s-end', 'end');
+
+  /* ══════════ 시작 ══════════ */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if ($('#photo-modal').classList.contains('open')) closePhoto();
+      else closeSheets();
+    }
+  });
+
+  load();
+  renderAll();
+
+  if (!STORAGE_OK) {
+    toast('이 브라우저에서는 저장이 막혀 있습니다. 일반 창에서 열어 주세요.');
+  }
+
+  window.openLogSheet = openLogSheet;
+  window.openSchedSheet = openSchedSheet;
+  window.openNoteSheet = openNoteSheet;
+  window.saveLog = saveLog;
+  window.saveSched = saveSched;
+  window.saveNote = saveNote;
+  window.deleteLogFromSheet = deleteLogFromSheet;
+  window.deleteSchedFromSheet = deleteSchedFromSheet;
+  window.deleteNoteFromSheet = deleteNoteFromSheet;
+  window.removeDraftPhoto = removeDraftPhoto;
+  window.cycleStatus = cycleStatus;
+  window.askDelete = askDelete;
+  window.switchTab = switchTab;
+  window.goSettings = goSettings;
+  window.closeSheets = closeSheets;
+  window.openPhoto = openPhoto;
+  window.closePhoto = closePhoto;
+  window.fillSample = fillSample;
+  window.resetAll = resetAll;
+})();
+</script>
+</body>
+</html>
