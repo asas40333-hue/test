@@ -24,7 +24,8 @@
   }
   *,*::before,*::after{box-sizing:border-box}
   *{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;-webkit-tap-highlight-color:transparent}
-  body{background:var(--bg);color:var(--text);font-size:15px;line-height:1.5;padding-bottom:44px;word-break:keep-all}
+  html{background:#eef1f6}
+  body{background:var(--bg);color:var(--text);font-size:15px;line-height:1.5;padding-bottom:44px;word-break:keep-all;max-width:560px;margin:0 auto;min-height:100vh;box-shadow:0 0 0 1px rgba(15,23,42,.06)}
   body.no-scroll{overflow:hidden}
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   input,textarea{font:inherit;color:inherit}
@@ -144,8 +145,8 @@
 
   /* ── 바텀 시트 ── */
   .sheet-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:60}
-  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:#fff;border-radius:18px 18px 0 0;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 -8px 30px rgba(15,23,42,.22);transform:translateY(14px);opacity:0;transition:transform .18s ease,opacity .18s ease}
-  .sheet.open{transform:none;opacity:1}
+  .sheet{position:fixed;left:50%;bottom:0;z-index:61;width:100%;max-width:560px;background:#fff;border-radius:18px 18px 0 0;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 -8px 30px rgba(15,23,42,.22);transform:translate(-50%,14px);opacity:0;transition:transform .18s ease,opacity .18s ease}
+  .sheet.open{transform:translate(-50%,0);opacity:1}
   .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 11px;border-bottom:1px solid var(--border)}
   .sheet-title{font-size:16px;font-weight:800}
   .sheet-body{padding:14px 16px;overflow-y:auto;-webkit-overflow-scrolling:touch}
