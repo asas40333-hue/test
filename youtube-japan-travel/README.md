@@ -7,7 +7,10 @@
 | `ep01-full/` | EP01 「첫날 필수 회화 20문장 (공항·이동·호텔)」 제작 틀 — 문장 데이터·음성 합성·영상·썸네일·검증 스크립트 + 배경 5장 |
 | `ep02-full/` | EP02 「온천·료칸 실전 20문장」 — 카드 하단 💡 한 줄 팁, 일본어 천천히(-15%)·실제 속도(+0%) |
 | `ep03-full/` | EP03 「식당·이자카야 실전 20문장」 — EP02 틀 복사, 공용 배경 `bg/`의 이자카야 골목·식당 카운터 사용 |
-| `bg/` | 여러 편이 같이 쓰는 공용 배경 (`bg_izakaya_alley.png`, `bg_japanese_counter.png`) |
+| `ep04-full/` | EP04 「교통·전철·택시 실전 20문장」 — 해 질 녘 역 승강장·역 앞 택시 배경, `render_all.py`·`run_ep04_windows.bat` 한 번에 실행 |
+| `ep05-full/` | EP05 「일본 골프장·클럽하우스 실전 20문장」 — 대표님 촬영 사진 배경, **도입부 15초 내레이션(`ep05_intro.wav` 자동 인식 = 복제 목소리)**, 썸네일·유튜브 메타 자동 생성 |
+| `ep05-shorts/` | EP05 세로 쇼츠 「일본 골프장 3문장」(1080×1920 · 31.3초 · BGM 없음) |
+| `bg/` | 여러 편이 같이 쓰는 공용 배경 (`bg_izakaya_alley.png`, `bg_japanese_counter.png`, `bg_japan_train_station.png`, `bg_japan_taxi_street.png`) |
 
 **노트북(Windows/Mac)에서 이어서 만드는 방법은 [`ep01-full/README_CLAUDE.md`](ep01-full/README_CLAUDE.md)를 먼저 읽어 주세요.**
 
