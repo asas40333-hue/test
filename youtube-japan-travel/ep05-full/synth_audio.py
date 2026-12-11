@@ -109,6 +109,9 @@ def dur(path):
 
 # ------------------------------------------------------------------ 도입부
 def find_intro_wav():
+    # EP05_AI_INTRO=1 이면 ep05_intro.wav가 있어도 무시하고 edge-tts로 도입부를 만든다
+    if os.environ.get("EP05_AI_INTRO") == "1":
+        return None
     for p in INTRO_CANDIDATES:
         if os.path.exists(p) and os.path.getsize(p) > 10000:
             return p
