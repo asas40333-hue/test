@@ -97,8 +97,10 @@
   .cards{display:grid;grid-template-columns:1fr;gap:12px}
 
   .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
-  .thumb{position:relative;background:#efe8dd;aspect-ratio:4/3;overflow:hidden;cursor:zoom-in}
-  .thumb img{width:100%;height:100%;object-fit:cover}
+  .thumb{position:relative;background:#f1eee8;aspect-ratio:4/3;overflow:hidden;cursor:zoom-in;display:flex;align-items:center;justify-content:center;padding:7px}
+  .thumb img{width:100%;height:100%;object-fit:contain;border-radius:9px}
+  .thumb::after{content:"⤢";position:absolute;right:12px;bottom:12px;width:24px;height:24px;border-radius:8px;background:rgba(255,253,249,.9);border:1px solid var(--line);color:var(--ink2);font-size:12px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;pointer-events:none;box-shadow:0 1px 3px rgba(60,45,25,.14)}
+  .thumb.nonebox::after{display:none}
   .thumb .none{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#b9b0a2;font-size:11.5px;font-weight:700;letter-spacing:.02em;background:repeating-linear-gradient(135deg,#f5efe5,#f5efe5 10px,#efe7da 10px,#efe7da 20px)}
   .thumb.nonebox{aspect-ratio:auto;height:58px;cursor:default}
   .body{padding:13px 14px 15px;display:flex;flex-direction:column;gap:6px;flex:1}
@@ -183,7 +185,6 @@
     .cards{grid-template-columns:repeat(3,1fr);gap:16px}
     main{padding-top:18px}
     .mat-name{font-size:17px}
-    .thumb{aspect-ratio:16/10}
   }
   @media (min-width:1280px){
     .cards{grid-template-columns:repeat(4,1fr)}
@@ -208,7 +209,8 @@
     .cat-head .cnt{font-size:7.6pt}
     .cards{display:grid!important;grid-template-columns:1fr 1fr!important;gap:3mm!important}
     .card{break-inside:avoid;box-shadow:none;border:.6pt solid #ddd3c3;border-radius:2.5mm;display:block}
-    .thumb{aspect-ratio:auto!important;height:28mm;cursor:default}
+    .thumb{aspect-ratio:auto!important;height:28mm;cursor:default;padding:3px}
+    .thumb::after{display:none}
     .thumb.nonebox{display:none}
     .body{padding:2.2mm 2.6mm 2.6mm;gap:1mm}
     .chip{font-size:6.8pt;padding:.4mm 1.6mm;border-radius:1mm}
@@ -409,15 +411,17 @@
 const CATS = ['현관·도어','창호·유리','벽지·바닥','욕실','주방·싱크대','전기·조명·기타'];
 const LS_KEY = 'mp_materials_v1';
 const PHOTO_FILL_V = 1;   // 기본 목록 사진 자동 채움 판(버전)
+const DEFAULT_SYNC_V = 2; // 기본 목록(한빛·다모아) 스펙·사진을 새 기준으로 맞추는 판(버전)
+let baselineUpdatedN = 0;  // 이번 실행에서 새 기준으로 맞춘 기본 항목 수
 const APP_TAG = 'mp-materials';
 
 /* ── 한빛 기준 목록 (검증된 확정 자재) ── */
 const HANBIT = [
   /* 현관·도어 */
-  {cat:'현관·도어', name:'현관 방화문 · 문틀 필름', brand:'현대필름 보닥', spec:'S209 그레이 · 무광 솔리드', note:'11/26~27 시공 완료 · 현관문 안쪽과 문틀', img:'images/cat_film_s176_s209.jpg', status:'확정'},
+  {cat:'현관·도어', name:'현관 방화문 · 문틀 필름', brand:'현대 L&C 보닥', spec:'S209 그레이 · 무광 솔리드', note:'11/26~27 시공 완료 · 현관문 안쪽과 문틀·현관문선까지 S209', img:'images/materials/cat_film_s179_s209.jpg', status:'확정'},
   {cat:'현관·도어', name:'현관 도어락', brand:'삼성 / 직방 (ZIGBANG)', spec:'SHP-DP740 · 푸시풀 (밀고 당기기)', note:'11/25 추가 확정(추가 25만 원) · 11/26 설치', img:'images/cat_doorlock_dp740.jpg', status:'확정'},
-  {cat:'현관·도어', name:'현관 중문', brand:'윈앤도어', spec:'초슬림 3연동 중문', note:'12/7 시공 완료 · 장부 반영 830,000원(VAT 별도)', img:'images/materials/hb_jungmun.jpg', status:'확정'},
-  {cat:'현관·도어', name:'실내 방문 (방·욕실문)', brand:'ABS 민자 도어', spec:'민자 매트 화이트 · 두께·규격 현장 확인', note:'12/7 시공 완료 · 제조사(영림/예림 계열) 최종 확인 필요', img:'images/materials/hb_room_door.jpg', status:'확정'},
+  {cat:'현관·도어', name:'현관 중문', brand:'윈앤도어', spec:'초슬림 3연동 중문', note:'12/7 시공 완료 · 장부 반영 830,000원(VAT 별도)', img:'images/materials/hb_jungmun_full.jpg', status:'확정'},
+  {cat:'현관·도어', name:'실내 방문 (방·욕실문)', brand:'ABS 민자 도어', spec:'민자 매트 화이트 · 두께·규격 현장 확인', note:'12/7 시공 완료 · 방문틀 필름 S179(기성 방문도 같은 색) · 제조사(영림/예림 계열) 최종 확인 필요', img:'images/materials/hb_room_door_full.jpg', status:'확정'},
   {cat:'현관·도어', name:'방문 손잡이', brand:'도무스 (DOMUS) 711', spec:'무광 샴페인 골드', note:'11/25 고객 확정 색상 · 12/7 설치', img:'images/mat_door_handle.jpg', status:'확정'},
   {cat:'현관·도어', name:'욕실 문턱 도어씰', brand:'BMC 인조대리석', spec:'55×80 · 750mm · 베네치안샌드', note:'거실·안방 욕실 2개 · 11/19 시공', img:'images/cat_bmc_sill_venetian.jpg', status:'확정'},
   {cat:'현관·도어', name:'현관문 철물', brand:'', spec:'도어체크 · 안전고리 · 말발굽 · 우유 투입구 마개 · 파킹', note:'11/26 교체 완료 · 제품명 미기재(현장 확인)', img:'images/materials/hb_door_hw.jpg', status:'확정'},
@@ -433,8 +437,8 @@ const HANBIT = [
   /* 벽지·바닥 */
   {cat:'벽지·바닥', name:'벽지 (거실·주방·침실)', brand:'서울벽지 카라 (KARA)', spec:'2347-3 뉴트럴 그레이 · 실크벽지', note:'11/30~12/1 도배 · 거래처 직공급 사양', img:'images/cat_wallpaper_kara2347.jpg', status:'확정'},
   {cat:'벽지·바닥', name:'천장 도배', brand:'실크 화이트 (무광)', spec:'무광 화이트 · 조명 반사 줄인 마감', note:'11/30~12/1 도배 · 브랜드·품번 미기재', img:'', status:'확정'},
-  {cat:'벽지·바닥', name:'바닥재 (강마루)', brand:'', spec:'7.5T × 165 × 1205mm · 플레인오크', note:'11/25 장판 2.7T → 강마루 변경(추가 150만 원) · 거실·주방·침실 전체 · 색상 플레인오크(브랜드명은 견적서 기준 미표기)', img:'images/materials/hb_flooring.jpg', status:'확정'},
-  {cat:'벽지·바닥', name:'문틀 · 파티션 필름', brand:'현대필름 보닥', spec:'S176 화이트 · 무광 솔리드', note:'방 문틀 · 중문 가벽 · 11/26~27 시공', img:'images/cat_film_s176_s209.jpg', status:'확정'},
+  {cat:'벽지·바닥', name:'바닥재 (강마루)', brand:'', spec:'7.5T × 165 × 1205mm · 플레인오크', note:'11/25 장판 2.7T → 강마루 변경(추가 150만 원) · 거실·주방·침실 전체 · 색상 플레인오크(브랜드명은 견적서 기준 미표기)', img:'images/materials/hb_flooring_wide.jpg', status:'확정'},
+  {cat:'벽지·바닥', name:'문틀 · 파티션 · 샤시 문선 필름', brand:'현대 L&C 보닥', spec:'S179 · 무광 솔리드', note:'방문틀·현관 파티션 필름 마감·샤시 문선·붙박이장 문틀까지 전체 S179 · 11/26~27 시공', img:'images/materials/cat_film_s179_s209.jpg', status:'확정', old:['벽지·바닥|문틀 · 파티션 필름']},
   {cat:'벽지·바닥', name:'몰딩 · 걸레받이', brand:'슬림 평몰딩', spec:'화이트 12mm', note:'장식 뺀 직선 마감 · 시공 사양 최종 확인', img:'images/materials/hb_skirting.jpg', status:'협의'},
 
   /* 욕실 */
@@ -444,7 +448,7 @@ const HANBIT = [
   {cat:'욕실', name:'거실 세면 수전', brand:'비반트 (VIVANT)', spec:'(40) VAR342 · 무광 니켈 · 33Ø 원홀', note:'STS304 · 거실 욕실 세면대', img:'images/cat_faucet_var342.jpg', status:'확정'},
   {cat:'욕실', name:'거실 샤워 수전', brand:'비반트 (VIVANT)', spec:'VA-600 · 무광 니켈 · 욕조 겸용', note:'수전 + 핸드샤워 + 호스 + 행거', img:'images/cat_shower_var600.jpg', status:'확정'},
   {cat:'욕실', name:'안방 샤워겸용 수전', brand:'아이녹스 (INOX)', spec:'(33) JT-A360N · 무광 니켈', note:'세면 + 핸드샤워 한 몸체 · SUS304', img:'images/cat_faucet_jta360n.jpg', status:'확정'},
-  {cat:'욕실', name:'거실 욕조', brand:'', spec:'아크릴 170cm → 실측 156cm 컷팅 · 민자형 치마 날개(에이프런)', note:'옆면 민자 마감 · 거실 욕실', img:'', status:'확정'},
+  {cat:'욕실', name:'거실 샤워 파티션', brand:'', spec:'브론즈 색상 강화유리 파티션', note:'초기 견적 욕조에서 브론즈 샤워 파티션으로 변경 · 거실 욕실', img:'images/materials/hb_shower_partition.jpg', status:'확정', old:['욕실|거실 욕조']},
   {cat:'욕실', name:'거실 욕실장 · 거울', brand:'', spec:'크림 플랩 상부장 + 골드 프레임 팔각 거울', note:'슬라이드장 전환 검토 중 — 고객 협의 대기', img:'images/materials/hb_bath_cab_living.jpg', status:'협의'},
   {cat:'욕실', name:'안방 욕실장 · 거울', brand:'HIDDEN', spec:'양문형 + 원형 거울 · 화이트', note:'11/17 확정 · 색상 화이트 확정(거울 표기 원형으로 정정)', img:'images/materials/hb_bath_cab_bed.jpg', status:'확정'},
   {cat:'욕실', name:'코너선반', brand:'(40) 실버 알루미늄', spec:'모서리 1단 · 거실 2개 · 안방 1개', note:'11/19 유리 → 알루미늄 변경', img:'images/materials/hb_corner_shelf.jpg', status:'확정'},
@@ -466,14 +470,14 @@ const HANBIT = [
   {cat:'주방·싱크대', name:'아일랜드 상판 매립 콘센트', brand:'', spec:'2구 · 팝업형 아님', note:'11/26 확정 · 상판에 매립', img:'', status:'확정'},
   {cat:'주방·싱크대', name:'주방 벽 타일', brand:'장인타일위생기 (6) 사하라 화이트', spec:'300×600 · 주방 벽', note:'11/17 확정', img:'images/cat_tile_sahara_white.jpg', status:'확정'},
   {cat:'주방·싱크대', name:'싱크대 거름망', brand:'한샘 프리미엄 올스텐 304', spec:'외경 134~145mm 겸용', note:'12/8 주문 · 12/10 현장 도착', img:'', status:'확정'},
-  {cat:'주방·싱크대', name:'붙박이장 · 신발장 문짝', brand:'45 듄그레이 (ASA)', spec:'안방·중방·입구방 붙박이장 · 신발장 하부 150mm 띄움+간접등 · 창고문', note:'12/2 설치 · 방 2칸은 기존 틀 철거 후 새 틀', img:'images/materials/hb_wardrobe.jpg', status:'확정'},
+  {cat:'주방·싱크대', name:'붙박이장 · 신발장 문짝', brand:'45 듄그레이 (ASA)', spec:'안방·중방·입구방 붙박이장 · 신발장 하부 150mm 띄움+간접등 · 창고문', note:'12/2 설치 · 방 2칸은 기존 틀 철거 후 새 틀 · 붙박이장 문틀 필름 S179', img:'images/materials/hb_wardrobe_full.jpg', status:'확정'},
   {cat:'주방·싱크대', name:'주방 평판등', brand:'', spec:'고객 협의 후 확정', note:'아직 미정 — 상담 시 선택', img:'', status:'예정'},
 
   /* 전기·조명·기타 */
-  {cat:'전기·조명·기타', name:'거실등', brand:'공간조명', spec:'시스템 LED 거실등 180W 플리커프리 · 6500K · 슬로디 타입', note:'11/26 확정 · 사각 패널 3등 연결형 · 국산', img:'images/materials/hb_living_light.jpg', status:'확정'},
-  {cat:'전기·조명·기타', name:'방등 (3개)', brand:'공간조명 마오 LED 방등 50W', spec:'6500K · 두께 6.5cm 슬림 · 광확산 아크릴', note:'안방·중방·입구방 각 1개 · 11/26 확정', img:'images/materials/hb_room_light.jpg', status:'확정'},
+  {cat:'전기·조명·기타', name:'거실등', brand:'공간조명', spec:'시스템 LED 거실등 180W 플리커프리 · 6500K · 슬로디 타입', note:'11/26 확정 · 사각 패널 3등 연결형 · 국산', img:'images/materials/hb_living_light_full.jpg', status:'확정'},
+  {cat:'전기·조명·기타', name:'방등 (3개)', brand:'공간조명 마오 LED 방등 50W', spec:'6500K · 두께 6.5cm 슬림 · 광확산 아크릴', note:'안방·중방·입구방 각 1개 · 11/26 확정', img:'images/materials/hb_room_light_full.jpg', status:'확정'},
   {cat:'전기·조명·기타', name:'다운라이트', brand:'엘티움라이팅 3인치 7W', spec:'주백색 4000K · 490lm · 타공 75mm · 플리커프리', note:'식탁 위 3개 + 싱크대 위 6개 · 거실·주방·욕실 공통', img:'images/mat_downlight.jpg', status:'확정'},
-  {cat:'전기·조명·기타', name:'인터폰 위 벽등', brand:'라바 LED 벽등', spec:'화이트 · 3000K · 벽부형', note:'11/25 확정 · 현관 인터폰 위 포인트 조명', img:'images/cat_wall_lamp_lava.jpg', status:'확정'},
+  {cat:'전기·조명·기타', name:'인터폰 위 벽등', brand:'공간조명 아이렌 LED 시계 벽등 15W', spec:'플리커프리 · 화이트 & 원목', note:'인터폰 위 벽등 (기존 라바 벽등에서 변경)', img:'images/materials/hb_wall_clock_light.jpg', status:'확정'},
   {cat:'전기·조명·기타', name:'스위치 · 콘센트', brand:'와이드 화이트 배선기구', spec:'넓은 판형 · 무광 화이트', note:'스위치 플레이트 12/8 반영', img:'images/materials/hb_switch.jpg', status:'확정'},
   {cat:'전기·조명·기타', name:'현관 바닥 타일', brand:'장인타일위생기 (6) 에픽 6603', spec:'600×600 · 포세린', note:'11/17 확정 · 현관 145×160cm', img:'images/cat_tile_epic_6603.jpg', status:'확정'},
   {cat:'전기·조명·기타', name:'발코니 바닥 타일', brand:'장인타일위생기 (6) 3360', spec:'300×300 · 논슬립', note:'11/17 확정 · 앞·뒤 발코니', img:'images/cat_tile_3360.jpg', status:'확정'},
@@ -500,6 +504,7 @@ function defaultState(){
   return {
     v:1,
     photoFillV:PHOTO_FILL_V,
+    defaultSyncV:DEFAULT_SYNC_V,
     mode:'consult',
     cat:'전체',
     current:'hanbit',
@@ -528,6 +533,42 @@ function fillMissingPhotos(s){
   return s;
 }
 
+/* 기본 목록 맞추기 — 앱을 새로 배포하면 한빛·다모아 기본 목록을 새 기준(S179 필름·브론즈 샤워 파티션·새 사진)으로 맞춘다.
+   · 한빛·다모아 기본 목록의 기본 품목만 바꾼다. 사용자가 만든 현장과 직접 추가한 품목은 그대로 둔다.
+   · 사용자가 기기에서 직접 올린 사진(data:)은 지우지 않는다.
+   · 예전 이름으로 저장된 품목(거실 욕조 → 거실 샤워 파티션 등)도 HANBIT의 old 목록으로 찾아 함께 바꾼다. */
+function syncBaseline(s){
+  if((s.defaultSyncV||0) >= DEFAULT_SYNC_V) return s;
+  const byName = new Map();
+  HANBIT.forEach(it=>{
+    byName.set(it.cat+'|'+it.name, it);
+    (it.old||[]).forEach(k=>byName.set(k, it));
+  });
+  const isPreset = st => st.id==='hanbit' || st.id==='damoa'
+    || /한빛아파트 129동 1406호/.test(st.name||'') || /다모아아파트 111동/.test(st.name||'');
+  s.sites.forEach(st=>{
+    if(!isPreset(st)) return;
+    (st.items||[]).forEach(it=>{
+      const base = byName.get(it.cat+'|'+it.name);
+      if(!base) return;
+      const userPhoto = /^data:/.test(it.img||'');
+      const next = {
+        cat: base.cat,
+        name: base.name,
+        brand: base.brand||'',
+        spec: base.spec||'',
+        note: base.note||'',
+        status: base.status||'확정',
+        img: userPhoto ? it.img : (base.img||'')
+      };
+      if(Object.keys(next).some(k=>it[k]!==next[k])) baselineUpdatedN++;
+      Object.assign(it, next);
+    });
+  });
+  s.defaultSyncV = DEFAULT_SYNC_V;
+  return s;
+}
+
 function load(){
   try{
     const raw = localStorage.getItem(LS_KEY);
@@ -549,6 +590,7 @@ function load(){
         if(!s.sites.some(x=>x.id===s.current)) s.current = s.sites[0].id;
         if(!CATS.includes(s.cat) && s.cat!=='전체') s.cat='전체';
         s.mode = s.mode==='edit' ? 'edit' : 'consult';
+        syncBaseline(s);
         return fillMissingPhotos(s);
       }
     }
@@ -969,6 +1011,7 @@ document.addEventListener('keydown', e=>{
 state = load();
 render();
 save();
+if(baselineUpdatedN) toast('자재 기준을 새 내용(S179 필름 · 브론즈 샤워 파티션)으로 맞췄습니다');
 </script>
 </body>
 </html>
