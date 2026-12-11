@@ -154,6 +154,52 @@
   .step.open .caret{transform:rotate(90deg);color:var(--primary-light)}
   .tl-note{margin:8px 8px 8px;padding:9px 11px;background:#f8fafc;border:1px dashed var(--line);border-radius:10px;font-size:10.5px;color:var(--muted);line-height:1.55}
 
+  /* ── 4주 공정 달력 ── */
+  .cal-card{padding:12px 10px 10px}
+  .cal-range{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:-.2px;margin-bottom:8px;padding:0 2px;word-break:keep-all}
+  .cal-range b{color:var(--primary);font-weight:900}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+  .cal-dow{text-align:center;font-size:10px;font-weight:800;color:var(--muted);padding:2px 0 4px}
+  .cal-dow.sat{color:#2563eb}
+  .cal-dow.sun{color:#dc2626}
+  .cal-week{grid-column:1/-1;display:flex;align-items:baseline;gap:5px;margin:7px 0 1px;font-size:10.5px;font-weight:900;color:#334155;letter-spacing:-.3px;line-height:1.35}
+  .cal-week i{font-style:normal;font-weight:700;color:#94a3b8;font-size:9.8px;letter-spacing:-.3px}
+  .cal-cell{position:relative;min-height:60px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:4px 3px 3px;display:flex;flex-direction:column;gap:2px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .cal-cell:active{opacity:.82}
+  .cal-cell.done{background:#f8fafc;border-color:#e7edf6}
+  .cal-cell.off{background:#f8fafc;border-style:dashed}
+  .cal-cell.today{box-shadow:0 0 0 2px rgba(37,99,235,.55)}
+  .cal-day{font-size:10.5px;font-weight:900;color:var(--text);line-height:1.1;letter-spacing:-.3px}
+  .cal-cell.done .cal-day{color:#94a3b8}
+  .cal-cell.today .cal-day{color:#1d4ed8}
+  .cal-chip{align-self:flex-start;font-size:7px;font-weight:900;line-height:1.4;padding:0 3px;border-radius:3px;background:#0f172a;color:#fff;letter-spacing:-.2px;white-space:nowrap}
+  .cal-work{font-size:8.5px;font-weight:800;line-height:1.26;letter-spacing:-.35px;word-break:keep-all;color:#0f172a;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .cal-cell.done .cal-work{color:#94a3b8;font-weight:700}
+  .cal-sub{display:none;font-size:9.5px;font-weight:600;line-height:1.3;letter-spacing:-.3px;word-break:keep-all}
+  .cal-off-text{font-size:8.5px;font-weight:600;color:#94a3b8;letter-spacing:-.3px}
+  .cal-ok{position:absolute;right:3px;top:2px;font-size:8px;font-weight:900;color:#10b981;line-height:1}
+  @media (min-width:481px){
+    .cal-cell{min-height:74px;padding:6px 6px 5px}
+    .cal-day{font-size:12px}
+    .cal-chip{font-size:8.5px;padding:1px 4px}
+    .cal-work{font-size:10.5px}
+    .cal-sub{display:block}
+    .cal-off-text{font-size:10px}
+    .cal-dow{font-size:11px}
+    .cal-range{font-size:12px}
+    .cal-week{font-size:11.5px;margin-top:9px}
+    .cal-week i{font-size:10.5px}
+  }
+  .cal-legend{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:10px;padding:0 2px}
+  .cal-legend span{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:700;color:#475569;letter-spacing:-.3px}
+  .cal-legend i{width:8px;height:8px;border-radius:3px;flex:0 0 auto}
+  .cal-detail{margin-top:10px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 11px}
+  .cal-detail .dh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:10.5px;font-weight:800;color:var(--muted);line-height:1.4}
+  .cal-detail .dh b{font-size:12px;font-weight:900;color:var(--primary);letter-spacing:-.3px}
+  .cal-detail .dt{margin-top:3px;font-size:12px;font-weight:900;letter-spacing:-.3px;line-height:1.4}
+  .cal-detail .dn{margin-top:2px;font-size:10.5px;color:var(--muted);line-height:1.55}
+  .cal-hint{margin-top:9px;padding:8px 10px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;font-size:10.5px;color:var(--muted);line-height:1.55;word-break:keep-all}
+
   /* ── 현장 일지 ── */
   .log{padding:15px;margin-bottom:12px}
   .log-top{display:flex;align-items:center;gap:7px}
@@ -282,7 +328,7 @@
   <h1>우리 집 공사,<br>매일 <em>사진과 기록으로.</em></h1>
   <p class="lede">착공부터 완공까지, 매일의 공정과 확정 자재를 링크 하나로 투명하게 공유합니다. 궁금할 때 열어 보면 오늘 어디까지 왔는지 그대로 보입니다.</p>
   <div class="owner"><span class="num">30년</span>경력 대표 김성수 직접 현장 관리</div>
-  <p class="hero-subject">대전 30평대 아파트 리모델링 · 공유 앱 예시 (SAMPLE)</p>
+  <p class="hero-subject">대전 30평대 아파트 리모델링 · 4주(28일) 공정 · 공유 앱 예시 (SAMPLE)</p>
   <p class="hero-tip">아래 탭에서 <b>일정·일지·자재·계약</b>을 골라 보세요</p>
 </section>
 
@@ -316,16 +362,16 @@
     <div class="progress">
       <div class="pg-top">
         <span class="pg-label">현재 공정</span>
-        <span class="pg-day">총 15일 일정</span>
+        <span class="pg-day">총 4주 (28일) 일정</span>
       </div>
-      <div class="pg-title"><b>73</b>%</div>
-      <div class="pg-stage"><b style="color:#1e3a8a">11일차 진행 중</b> · 도배 마감 → 강마루 순서</div>
-      <div class="bar"><i id="bar" data-w="73%"></i></div>
-      <div class="pg-foot"><span>착공 <b>D+11</b></span><span>인도까지 <b>4일</b> 남음</span></div>
+      <div class="pg-title"><b>64</b>%</div>
+      <div class="pg-stage"><b style="color:#1e3a8a">18일차(3주차) 진행 중</b> · 도배 마감 → 강마루 순서</div>
+      <div class="bar"><i id="bar" data-w="64%"></i></div>
+      <div class="pg-foot"><span>착공 <b>D+18</b></span><span>입주까지 <b>10일</b> 남음</span></div>
     </div>
 
     <div class="facts">
-      <div class="fact"><b>15일</b><span>표준 공정</span></div>
+      <div class="fact"><b>28일</b><span>4주 표준 공정</span></div>
       <div class="fact"><b>매일</b><span>사진 일지</span></div>
       <div class="fact"><b>확정</b><span>자재 스펙</span></div>
     </div>
@@ -341,59 +387,95 @@
   <section class="sec">
     <div class="sec-head">
       <div>
+        <div class="sec-kicker">Calendar</div>
+        <div class="sec-title">4주 공정 달력</div>
+      </div>
+      <div class="sec-desc">월~토 시공<br>일요일 휴무</div>
+    </div>
+    <div class="card cal-card">
+      <div class="cal-range">
+        <span><b>예시 4주 공정 달력</b> · 1주차~4주차</span>
+        <span>총 28일 · 시공 24일</span>
+      </div>
+      <div class="cal-grid" id="calGrid" aria-label="4주 공정 달력 (예시)"></div>
+      <div class="cal-legend" aria-hidden="true">
+        <span><i style="background:#dc2626"></i>철거</span>
+        <span><i style="background:#0284c7"></i>설비</span>
+        <span><i style="background:#2563eb"></i>창호</span>
+        <span><i style="background:#d97706"></i>목공</span>
+        <span><i style="background:#0d9488"></i>욕실</span>
+        <span><i style="background:#0891b2"></i>타일</span>
+        <span><i style="background:#7c3aed"></i>도장·필름</span>
+        <span><i style="background:#059669"></i>도배</span>
+        <span><i style="background:#ea580c"></i>마루</span>
+        <span><i style="background:#ca8a04"></i>조명·가구</span>
+        <span><i style="background:#b45309"></i>준공·입주</span>
+      </div>
+      <div class="cal-detail" id="calDetail" aria-live="polite">
+        <div class="dh"><b>18일차</b><span>3주차 · 오늘</span></div>
+        <div class="dt">도배 — 실크벽지 정배</div>
+        <div class="dn">실크벽지 정배. 콘센트·스위치 주변까지 다시 정리합니다.</div>
+      </div>
+      <div class="cal-hint">날짜 칸을 누르면 그날 공정과 확인할 것이 아래에 표시됩니다.<br>회색 ✓ 는 지난 공정, 파란 테두리는 오늘(D+18), 색이 있는 칸은 남은 공정입니다. 일요일은 휴무입니다.<br>예시 화면이라 실제 날짜·주소는 넣지 않았습니다.</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div>
         <div class="sec-kicker">Schedule</div>
         <div class="sec-title">공정·일정</div>
       </div>
-      <div class="sec-desc">15일 공정을<br>단계별로</div>
+      <div class="sec-desc">4주 공정을<br>단계별로</div>
     </div>
     <div class="card timeline">
 
       <div class="step done" onclick="toggleStep(this)">
         <span class="dot"></span>
-        <div class="step-top"><span class="step-day">1–2일차</span><span class="step-t">철거 · 설비</span><span class="chip done">완료</span><span class="caret">›</span></div>
+        <div class="step-top"><span class="step-day">1–3일차</span><span class="step-t">철거 · 설비</span><span class="chip done">완료</span><span class="caret">›</span></div>
         <div class="step-detail">가구 반출과 욕실 철거, 전기·수도 배관 정리까지. 소음이 큰 구간은 하루 전에 미리 알려 드립니다.</div>
       </div>
 
       <div class="step done" onclick="toggleStep(this)">
         <span class="dot"></span>
-        <div class="step-top"><span class="step-day">3일차</span><span class="step-t">창호 교체</span><span class="chip done">완료</span><span class="caret">›</span></div>
+        <div class="step-top"><span class="step-day">4–6일차</span><span class="step-t">창호 교체</span><span class="chip done">완료</span><span class="caret">›</span></div>
         <div class="step-detail">KCC 로이 복층유리 이중창으로 교체했습니다. 외부 소음과 단열을 함께 잡는 구간이라 창틀 수평과 실리콘 마감을 특히 확인합니다.</div>
       </div>
 
       <div class="step done" onclick="toggleStep(this)">
         <span class="dot"></span>
-        <div class="step-top"><span class="step-day">4–5일차</span><span class="step-t">목공</span><span class="chip done">완료</span><span class="caret">›</span></div>
+        <div class="step-top"><span class="step-day">8–9일차</span><span class="step-t">목공</span><span class="chip done">완료</span><span class="caret">›</span></div>
         <div class="step-detail">천장 몰딩, 문틀, 벽체 보강과 중문 가벽. 문이 닫히는 소리와 틈까지 맞춰 두면 나중에 손볼 일이 줄어듭니다.</div>
       </div>
 
       <div class="step done" onclick="toggleStep(this)">
         <span class="dot"></span>
-        <div class="step-top"><span class="step-day">6–9일차</span><span class="step-t">욕실 · 타일</span><span class="chip done">완료</span><span class="caret">›</span></div>
+        <div class="step-top"><span class="step-day">10–13일차</span><span class="step-t">욕실 · 타일</span><span class="chip done">완료</span><span class="caret">›</span></div>
         <div class="step-detail">방수 2회, 벽·바닥 타일, 메지와 실리콘 마감. 물 빠짐 구배와 배수 위치를 잡고 나서 타일을 올립니다.</div>
       </div>
 
       <div class="step done" onclick="toggleStep(this)">
         <span class="dot"></span>
-        <div class="step-top"><span class="step-day">10일차</span><span class="step-t">도장 · 필름</span><span class="chip done">완료</span><span class="caret">›</span></div>
+        <div class="step-top"><span class="step-day">15–16일차</span><span class="step-t">도장 · 필름</span><span class="chip done">완료</span><span class="caret">›</span></div>
         <div class="step-detail">발코니 수성 도장과 현관·문틀 필름 마감. 모서리와 이음매처럼 눈에 잘 띄는 곳부터 다시 봅니다.</div>
       </div>
 
       <div class="step now open" onclick="toggleStep(this)">
         <span class="dot"></span>
-        <div class="step-top"><span class="step-day">11–13일차</span><span class="step-t">도배 · 마루</span><span class="chip now">진행 중 · 73%</span><span class="caret">›</span></div>
+        <div class="step-top"><span class="step-day">17–20일차</span><span class="step-t">도배 · 마루</span><span class="chip now">진행 중 · 64%</span><span class="caret">›</span></div>
         <div class="step-detail">바탕 초배 후 실크벽지, 이어서 강마루 시공. 걸레받이와 문선 라인을 맞춰 마감하면 벽과 바닥 경계가 깔끔하게 떨어집니다.</div>
       </div>
 
       <div class="step" onclick="toggleStep(this)">
         <span class="dot"></span>
-        <div class="step-top"><span class="step-day">14일차</span><span class="step-t">조명 · 가구</span><span class="chip todo">예정</span><span class="caret">›</span></div>
+        <div class="step-top"><span class="step-day">22–25일차</span><span class="step-t">조명 · 가구</span><span class="chip todo">예정</span><span class="caret">›</span></div>
         <div class="step-detail">LED 매립등·스위치·콘센트 마감, 싱크대와 붙박이장 설치. 가구 문짝 간격과 높낮이를 마지막에 다시 조정합니다.</div>
       </div>
 
       <div class="step" onclick="toggleStep(this)">
         <span class="dot"></span>
-        <div class="step-top"><span class="step-day">15일차</span><span class="step-t">준공 청소 · 인수인계</span><span class="chip todo">예정</span><span class="caret">›</span></div>
-        <div class="step-detail">전문 입주청소 후 대표가 직접 최종 점검하고, 고객님과 함께 하나씩 확인하며 인수인계합니다.</div>
+        <div class="step-top"><span class="step-day">26–28일차</span><span class="step-t">준공 청소 · 인수인계</span><span class="chip todo">예정</span><span class="caret">›</span></div>
+        <div class="step-detail">전문 입주청소 후 대표가 직접 최종 점검하고, 고객님과 함께 하나씩 확인하며 인수인계합니다. 마지막 날은 고객님 입주일입니다.</div>
       </div>
 
       <div class="tl-note">단계를 누르면 그 공정에서 무엇을 확인하는지 펼쳐집니다. 실제 현장에서는 날짜·진행률이 매일 갱신됩니다.</div>
@@ -418,7 +500,7 @@
     </div>
 
     <article class="log card">
-      <div class="log-top"><span class="log-day">D+11</span><span class="log-tag">도배 마감</span></div>
+      <div class="log-top"><span class="log-day">D+18</span><span class="log-tag">도배 마감</span></div>
       <h3 class="log-title">벽지 이음매와 콘센트 주변까지 다시 봤습니다</h3>
       <p class="log-body">거실과 방 벽지를 모두 올리고, 이음매가 눈에 띄는 곳과 콘센트·스위치 주변을 다시 정리했습니다. 문틀과 몰딩은 테이프로 감싸 두었다가 마감 후 깨끗하게 벗겨 냅니다. 다음은 강마루입니다.</p>
       <div class="photos">
@@ -434,7 +516,7 @@
     </article>
 
     <article class="log card">
-      <div class="log-top"><span class="log-day">D+9</span><span class="log-tag">욕실 마감</span></div>
+      <div class="log-top"><span class="log-day">D+13</span><span class="log-tag">욕실 마감</span></div>
       <h3 class="log-title">샤워 파티션과 세면기, 자리부터 다시 맞췄습니다</h3>
       <p class="log-body">브론즈 샤워 파티션을 달고 물이 밖으로 새지 않는지 확인했습니다. 반다리 세면기는 벽 속 배관 위치에 맞춰 높이를 잡았고, 수전과 배수도 함께 점검했습니다.</p>
       <div class="photos">
@@ -450,7 +532,7 @@
     </article>
 
     <article class="log card">
-      <div class="log-top"><span class="log-day">D+3</span><span class="log-tag">창호 교체</span></div>
+      <div class="log-top"><span class="log-day">D+5</span><span class="log-tag">창호 교체</span></div>
       <h3 class="log-title">로이 복층유리 이중창, 창틀 수평부터 잡았습니다</h3>
       <p class="log-body">기존 샷시를 걷어내고 새 창호를 앉혔습니다. 창틀 수평과 단열재 충진, 안쪽 실리콘까지 마쳐야 겨울에 결로가 생기지 않습니다. 철거 소음이 큰 날은 미리 알려 드렸습니다.</p>
       <div class="photos one">
@@ -551,7 +633,7 @@
       <div class="paper-sub">실제 도급계약서에 적히는 항목을 같은 순서로 보여 드립니다.</div>
       <div class="kv">
         <div><dt>현장</dt><dd>대전 30평대 아파트 전체 리모델링</dd></div>
-        <div><dt>공기</dt><dd>예상 15작업일 <span class="mut">(철거~준공청소)</span></dd></div>
+        <div><dt>공기</dt><dd>예상 4주(28일) <span class="mut">(철거~인수인계 · 일요일 휴무)</span></dd></div>
         <div><dt>총괄</dt><dd>대표 김성수 직접 관리 <span class="mut">(30년 경력)</span></dd></div>
         <div><dt>계약 형태</dt><dd>도급계약 · 자재 확정 후 착공</dd></div>
       </div>
@@ -638,13 +720,138 @@
   // 진행 바 애니메이션
   window.addEventListener('load', function () {
     var bar = document.getElementById('bar');
-    if (bar) setTimeout(function () { bar.style.width = bar.dataset.w || '73%'; }, 220);
+    if (bar) setTimeout(function () { bar.style.width = bar.dataset.w || '64%'; }, 220);
   });
 
   // 타임라인 단계 펼치기
   function toggleStep(el) {
     el.classList.toggle('open');
   }
+
+  /* ── 4주(28일) 공정 달력 (홍보용 예시 · 실제 날짜 없음) ── */
+  var CAL_TODAY = 18;   // 오늘 = 18일차(3주차)
+  var CAL_TONE = {
+    red:    { bg: '#fef2f2', bd: '#fecaca', tx: '#b91c1c', chip: '#dc2626' },
+    sky:    { bg: '#f0f9ff', bd: '#bae6fd', tx: '#0369a1', chip: '#0284c7' },
+    blue:   { bg: '#eff6ff', bd: '#bfdbfe', tx: '#1d4ed8', chip: '#2563eb' },
+    amber:  { bg: '#fffbeb', bd: '#fde68a', tx: '#b45309', chip: '#d97706' },
+    teal:   { bg: '#f0fdfa', bd: '#99f6e4', tx: '#0f766e', chip: '#0d9488' },
+    cyan:   { bg: '#ecfeff', bd: '#a5f3fc', tx: '#0e7490', chip: '#0891b2' },
+    indigo: { bg: '#eef2ff', bd: '#c7d2fe', tx: '#4338ca', chip: '#4f46e5' },
+    violet: { bg: '#f5f3ff', bd: '#ddd6fe', tx: '#6d28d9', chip: '#7c3aed' },
+    green:  { bg: '#ecfdf5', bd: '#a7f3d0', tx: '#047857', chip: '#059669' },
+    orange: { bg: '#fff7ed', bd: '#fed7aa', tx: '#c2410c', chip: '#ea580c' },
+    yellow: { bg: '#fefce8', bd: '#fde68a', tx: '#a16207', chip: '#ca8a04' },
+    slate:  { bg: '#f1f5f9', bd: '#cbd5e1', tx: '#334155', chip: '#475569' },
+    gold:   { bg: '#fef3c7', bd: '#f59e0b', tx: '#92400e', chip: '#b45309' }
+  };
+  // w = 휴대폰 칸에 들어가는 짧은 이름, s = 넓은 화면에서 함께 보이는 설명, n = 누를 때 설명
+  var CAL = [
+    { d: 1,  w: '철거', s: '가구 반출·욕실 철거', c: 'red', tag: '소음', n: '가구를 먼저 반출하고 욕실·문틀을 철거합니다. 소음이 큰 구간이라 하루 전에 미리 알려 드립니다.' },
+    { d: 2,  w: '철거', s: '욕실·문틀 철거', c: 'red', tag: '소음', n: '욕실 젠다이와 문틀을 뜯습니다. 먼지가 많이 나는 날이라 보양과 환기를 먼저 확인합니다.' },
+    { d: 3,  w: '설비', s: '전기·수도 배관', c: 'sky', n: '전기 배선과 급·배수 배관을 정리합니다. 콘센트 위치는 이날까지 정해 두면 좋습니다.' },
+    { d: 4,  w: '창호', s: '샷시 철거', c: 'blue', n: '기존 샷시를 걷어내고 새 창호 자리를 잡습니다.' },
+    { d: 5,  w: '창호', s: '창틀 수평·단열', c: 'blue', n: 'KCC 로이 복층유리 이중창을 앉히고 창틀 수평과 단열재 충진을 확인합니다.' },
+    { d: 6,  w: '창호', s: '실리콘 마감', c: 'blue', n: '안쪽 실리콘까지 마감해 겨울 결로를 막습니다.' },
+    { d: 7 },
+    { d: 8,  w: '목공', s: '천장 몰딩', c: 'amber', n: '천장 몰딩과 벽체 보강. 문이 닫히는 소리와 틈까지 맞춰 둡니다.' },
+    { d: 9,  w: '목공', s: '문틀·중문 가벽', c: 'amber', n: '문틀과 중문 가벽을 세우고 수직·수평을 잡습니다.' },
+    { d: 10, w: '욕실', s: '방수 1차', c: 'teal', n: '욕실 방수를 올립니다. 물 빠짐 구배와 배수 위치를 먼저 잡습니다.' },
+    { d: 11, w: '타일', s: '욕실 벽 타일', c: 'cyan', n: '벽 타일을 올리고 줄눈 간격을 맞춥니다.' },
+    { d: 12, w: '타일', s: '바닥 타일·메지', c: 'cyan', n: '바닥 타일과 메지(줄눈) 작업입니다.' },
+    { d: 13, w: '타일', s: '실리콘·기구', c: 'cyan', n: '실리콘 마감과 세면기·수전 등 욕실 기구를 세팅합니다.' },
+    { d: 14 },
+    { d: 15, w: '필름', s: '현관·문틀 필름', c: 'indigo', n: '현관문·문틀 필름 마감. 모서리와 이음매부터 다시 봅니다.' },
+    { d: 16, w: '도장', s: '발코니 수성 도장', c: 'violet', n: '발코니 수성 도장. 환기와 건조 시간을 넉넉히 둡니다.' },
+    { d: 17, w: '도배', s: '바탕 초배', c: 'green', n: '벽면 퍼티 정리 후 초배. 이음매가 보이지 않게 바탕을 잡습니다.' },
+    { d: 18, w: '도배', s: '실크벽지 정배', c: 'green', n: '실크벽지 정배. 콘센트·스위치 주변까지 다시 정리합니다.' },
+    { d: 19, w: '마루', s: '강마루 시공', c: 'orange', n: '강마루 시공. 바닥 상태를 먼저 확인하고 깝니다.' },
+    { d: 20, w: '마루', s: '걸레받이·문선', c: 'orange', n: '걸레받이와 문선 라인을 맞춰 마감합니다.' },
+    { d: 21 },
+    { d: 22, w: '조명', s: '매립등·스위치', c: 'yellow', n: 'LED 매립등·스위치·콘센트를 마감합니다.' },
+    { d: 23, w: '가구', s: '싱크대 세팅', c: 'yellow', n: '싱크대와 주방 가구를 세팅합니다.' },
+    { d: 24, w: '가구', s: '붙박이장 설치', c: 'yellow', n: '붙박이장과 현관 신발장을 설치합니다.' },
+    { d: 25, w: '가구', s: '문짝·높이 조정', c: 'yellow', n: '가구 문짝 간격과 높낮이를 마지막에 다시 조정합니다.' },
+    { d: 26, w: '청소', s: '준공 정밀 청소', c: 'slate', n: '전문 입주청소로 마감 먼지를 정리합니다.' },
+    { d: 27, w: '인수', s: '검수·인수인계', c: 'gold', tag: '완공', n: '대표가 직접 최종 점검하고 고객님과 하나씩 확인하며 인수인계합니다.' },
+    { d: 28, w: '입주', s: '고객 입주일', c: 'gold', tag: '입주', n: '공사를 마친 뒤 고객님 입주일입니다.' }
+  ];
+  var CAL_WEEKS = [
+    { label: '1주차 · 1~6일차', sub: '철거 · 설비 · 창호' },
+    { label: '2주차 · 8~13일차', sub: '목공 · 욕실 · 타일' },
+    { label: '3주차 · 15~20일차', sub: '도장 · 필름 · 도배 · 마루' },
+    { label: '4주차 · 22~28일차', sub: '조명 · 가구 · 준공' }
+  ];
+
+  function calItem(d) {
+    for (var i = 0; i < CAL.length; i++) if (CAL[i].d === d) return CAL[i];
+    return { d: d };
+  }
+
+  function calCellHTML(item) {
+    var d = item.d;
+    var tone = item.c ? CAL_TONE[item.c] : null;
+    var day = '<span class="cal-day">' + d + '</span>';
+    if (!item.w) {
+      return '<div class="cal-cell off" title="' + d + '일차 · 일요일 휴무" onclick="calPick(' + d + ')">' + day + '<span class="cal-off-text">휴무</span></div>';
+    }
+    var cls = 'cal-cell';
+    var style = '';
+    var past = d < CAL_TODAY;
+    if (past) {
+      cls += ' done';
+      style = 'background:#f8fafc;border-color:#e7edf6;';
+    } else if (tone) {
+      style = 'background:' + tone.bg + ';border-color:' + tone.bd + ';';
+    }
+    var inner = day + (past ? '<span class="cal-ok">✓</span>' : '');
+    if (d === CAL_TODAY) {
+      cls += ' today';
+      inner += '<span class="cal-chip" style="background:#1d4ed8;">오늘</span>';
+    } else if (item.tag && !past) {
+      inner += '<span class="cal-chip" style="background:' + (tone ? tone.chip : '#0f172a') + ';">' + item.tag + '</span>';
+    }
+    var tx = tone ? tone.tx : '#334155';
+    inner += '<span class="cal-work"' + (past ? '' : ' style="color:' + tx + ';"') + '>' + item.w + '</span>';
+    if (item.s) inner += '<span class="cal-sub" style="color:' + tx + ';">' + item.s + '</span>';
+    return '<div class="' + cls + '" style="' + style + '" onclick="calPick(' + d + ')">' + inner + '</div>';
+  }
+
+  function renderCal() {
+    var grid = document.getElementById('calGrid');
+    if (!grid) return;
+    var dow = ['월', '화', '수', '목', '금', '토', '일'];
+    var html = '';
+    dow.forEach(function (label, i) {
+      html += '<div class="cal-dow' + (i === 5 ? ' sat' : (i === 6 ? ' sun' : '')) + '">' + label + '</div>';
+    });
+    for (var w = 0; w < 4; w++) {
+      html += '<div class="cal-week">' + CAL_WEEKS[w].label + ' <i>' + CAL_WEEKS[w].sub + '</i></div>';
+      for (var i = 1; i <= 7; i++) html += calCellHTML(calItem(w * 7 + i));
+    }
+    grid.innerHTML = html;
+  }
+
+  function calPick(d) {
+    var box = document.getElementById('calDetail');
+    if (!box) return;
+    var item = calItem(d);
+    var week = Math.ceil(d / 7);
+    var state = d < CAL_TODAY ? '지난 공정' : (d === CAL_TODAY ? '오늘' : '예정');
+    var html;
+    if (!item.w) {
+      html = '<div class="dh"><b>' + d + '일차</b><span>' + week + '주차 · 휴무</span></div>' +
+             '<div class="dt">일요일 휴무</div>' +
+             '<div class="dn">소음이 나는 작업은 평일 09:00~18:00에 진행합니다.</div>';
+    } else {
+      html = '<div class="dh"><b>' + d + '일차</b><span>' + week + '주차 · ' + state + '</span></div>' +
+             '<div class="dt">' + item.w + (item.s ? ' — ' + item.s : '') + '</div>' +
+             '<div class="dn">' + (item.n || '세부 내용은 현장 상황에 따라 조정될 수 있습니다.') + '</div>';
+    }
+    box.innerHTML = html;
+  }
+
+  renderCal();
 
   /* ── 탭 보기 전환 ── */
   var VIEWS = ['schedule', 'log', 'spec', 'contract'];
