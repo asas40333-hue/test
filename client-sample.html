@@ -121,7 +121,8 @@
   .step-detail{display:none;margin-top:6px;font-size:11.5px;line-height:1.62;color:var(--muted)}
   .step.open .step-detail{display:block}
   .step .more{display:inline-block;margin-top:4px;font-size:10.5px;font-weight:800;color:var(--primary-light)}
-  .step.open .more{display:none}
+  .caret{margin-left:auto;font-size:16px;line-height:1;color:#94a3b8;transition:transform .2s;padding:0 2px}
+  .step.open .caret{transform:rotate(90deg);color:var(--primary-light)}
   .tl-note{margin:8px 8px 8px;padding:9px 11px;background:#f8fafc;border:1px dashed var(--line);border-radius:10px;font-size:10.5px;color:var(--muted);line-height:1.55}
 
   /* ── 현장 일지 ── */
@@ -246,58 +247,50 @@
 
     <div class="step done" onclick="toggleStep(this)">
       <span class="dot"></span>
-      <div class="step-top"><span class="step-day">1–2일차</span><span class="step-t">철거 · 설비</span><span class="chip done">완료</span></div>
+      <div class="step-top"><span class="step-day">1–2일차</span><span class="step-t">철거 · 설비</span><span class="chip done">완료</span><span class="caret">›</span></div>
       <div class="step-detail">가구 반출과 욕실 철거, 전기·수도 배관 정리까지. 소음이 큰 구간은 하루 전에 미리 알려 드립니다.</div>
-      <span class="more">자세히 +</span>
     </div>
 
     <div class="step done" onclick="toggleStep(this)">
       <span class="dot"></span>
-      <div class="step-top"><span class="step-day">3일차</span><span class="step-t">창호 교체</span><span class="chip done">완료</span></div>
+      <div class="step-top"><span class="step-day">3일차</span><span class="step-t">창호 교체</span><span class="chip done">완료</span><span class="caret">›</span></div>
       <div class="step-detail">KCC 로이유리 3중창으로 교체했습니다. 외부 소음과 단열을 함께 잡는 구간이라 창틀 수평과 실리콘 마감을 특히 확인합니다.</div>
-      <span class="more">자세히 +</span>
     </div>
 
     <div class="step done" onclick="toggleStep(this)">
       <span class="dot"></span>
-      <div class="step-top"><span class="step-day">4–5일차</span><span class="step-t">목공</span><span class="chip done">완료</span></div>
+      <div class="step-top"><span class="step-day">4–5일차</span><span class="step-t">목공</span><span class="chip done">완료</span><span class="caret">›</span></div>
       <div class="step-detail">천장 몰딩, 문틀, 벽체 보강과 중문 가벽. 문이 닫히는 소리와 틈까지 맞춰 두면 나중에 손볼 일이 줄어듭니다.</div>
-      <span class="more">자세히 +</span>
     </div>
 
     <div class="step done" onclick="toggleStep(this)">
       <span class="dot"></span>
-      <div class="step-top"><span class="step-day">6–9일차</span><span class="step-t">욕실 · 타일</span><span class="chip done">완료</span></div>
+      <div class="step-top"><span class="step-day">6–9일차</span><span class="step-t">욕실 · 타일</span><span class="chip done">완료</span><span class="caret">›</span></div>
       <div class="step-detail">방수 2회, 벽·바닥 타일, 메지와 실리콘 마감. 물 빠짐 구배와 배수 위치를 잡고 나서 타일을 올립니다.</div>
-      <span class="more">자세히 +</span>
     </div>
 
     <div class="step done" onclick="toggleStep(this)">
       <span class="dot"></span>
-      <div class="step-top"><span class="step-day">10일차</span><span class="step-t">도장 · 필름</span><span class="chip done">완료</span></div>
+      <div class="step-top"><span class="step-day">10일차</span><span class="step-t">도장 · 필름</span><span class="chip done">완료</span><span class="caret">›</span></div>
       <div class="step-detail">발코니 수성 도장과 현관·문틀 필름 마감. 모서리와 이음매처럼 눈에 잘 띄는 곳부터 다시 봅니다.</div>
-      <span class="more">자세히 +</span>
     </div>
 
     <div class="step now open" onclick="toggleStep(this)">
       <span class="dot"></span>
-      <div class="step-top"><span class="step-day">11–13일차</span><span class="step-t">도배 · 마루</span><span class="chip now">진행 중 · 73%</span></div>
+      <div class="step-top"><span class="step-day">11–13일차</span><span class="step-t">도배 · 마루</span><span class="chip now">진행 중 · 73%</span><span class="caret">›</span></div>
       <div class="step-detail">바탕 초배 후 실크벽지, 이어서 강마루 시공. 걸레받이와 문선 라인을 맞춰 마감하면 벽과 바닥 경계가 깔끔하게 떨어집니다.</div>
-      <span class="more">자세히 +</span>
     </div>
 
     <div class="step" onclick="toggleStep(this)">
       <span class="dot"></span>
-      <div class="step-top"><span class="step-day">14일차</span><span class="step-t">조명 · 가구</span><span class="chip todo">예정</span></div>
+      <div class="step-top"><span class="step-day">14일차</span><span class="step-t">조명 · 가구</span><span class="chip todo">예정</span><span class="caret">›</span></div>
       <div class="step-detail">LED 매립등·스위치·콘센트 마감, 싱크대와 붙박이장 설치. 가구 문짝 간격과 높낮이를 마지막에 다시 조정합니다.</div>
-      <span class="more">자세히 +</span>
     </div>
 
     <div class="step" onclick="toggleStep(this)">
       <span class="dot"></span>
-      <div class="step-top"><span class="step-day">15일차</span><span class="step-t">준공 청소 · 인수인계</span><span class="chip todo">예정</span></div>
+      <div class="step-top"><span class="step-day">15일차</span><span class="step-t">준공 청소 · 인수인계</span><span class="chip todo">예정</span><span class="caret">›</span></div>
       <div class="step-detail">전문 입주청소 후 대표가 직접 최종 점검하고, 고객님과 함께 하나씩 확인하며 인수인계합니다.</div>
-      <span class="more">자세히 +</span>
     </div>
 
     <div class="tl-note">단계를 누르면 그 공정에서 무엇을 확인하는지 펼쳐집니다. 실제 현장에서는 날짜·진행률이 매일 갱신됩니다.</div>
@@ -405,7 +398,7 @@
     </div>
     <div class="spec">
       <div class="im" data-full="images/materials/hb_room_light_full.jpg" data-cap="실크벽지 도배 마감">
-        <img src="images/materials/hb_room_light_full.jpg" alt="실크벽지로 마감한 방" loading="lazy"><span class="tag">도배</span>
+        <img src="images/materials/hb_room_light_full.jpg" alt="실크벽지로 마감한 방" loading="lazy" style="object-position:top"><span class="tag">도배</span>
       </div>
       <div class="txt"><b>실크벽지 · 초배</b><span>바탕 초배 후 정배</span><span class="ok">✓ 확정</span></div>
     </div>
