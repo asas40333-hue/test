@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="월평동 다모아아파트 111동 509호 (31평형) 상담용 자재 리스트 — 확정 자재 스펙을 상담·인쇄용으로 정리한 앱">
+<meta name="theme-color" content="#2b2723">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="다모아 자재 리스트">
+<meta name="application-name" content="다모아 자재 리스트">
+<meta name="mobile-web-app-capable" content="yes">
+<title>다모아 자재 리스트</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<style>
+  :root{
+    --bg:#f7f2ea;
+    --bg2:#efe7db;
+    --card:#fffdf9;
+    --ink:#26221d;
+    --ink2:#5f5a51;
+    --ink3:#8d867b;
+    --line:#e6dccd;
+    --gold:#a97f45;
+    --gold-soft:#f0e2c9;
+    --terra:#b05f3c;
+    --green:#3f7a5c;
+    --navy:#25313f;
+    --shadow:0 2px 10px rgba(69,54,35,.07);
+    --radius:16px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  *{margin:0;padding:0;font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-tap-highlight-color:transparent}
+  html{background:var(--bg2)}
+  body{background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;word-break:keep-all;min-height:100vh;padding-bottom:40px}
+  body.no-scroll{overflow:hidden}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  input,select,textarea{font:inherit;color:inherit}
+  img{display:block}
+  [hidden]{display:none!important}
+
+  /* ── 상단 바 ── */
+  .topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#f6efe3;padding:11px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 14px rgba(20,16,10,.18)}
+  .brand{flex:1;min-width:0;line-height:1.25}
+  .brand b{display:block;font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--gold-soft);text-transform:uppercase}
+  .brand span{display:block;font-size:17px;font-weight:800;letter-spacing:-.4px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top-actions{display:flex;gap:7px;flex:0 0 auto}
+  .tbtn{min-height:38px;padding:0 13px;border-radius:11px;background:rgba(255,255,255,.12);color:#f9f4ea;font-size:13px;font-weight:800;border:1px solid rgba(255,255,255,.18);white-space:nowrap}
+  .tbtn.gold{background:var(--gold);border-color:var(--gold);color:#fffaf2}
+  .tbtn:active{filter:brightness(.94)}
+
+  .wrap{max-width:1280px;margin:0 auto;padding:0 14px}
+
+  /* ── 현장 선택 ── */
+  .sitebar{padding:12px 0 0}
+  .site-row{display:flex;gap:8px;align-items:stretch}
+  .site-select{flex:1;min-width:0;position:relative}
+  .site-select select{width:100%;appearance:none;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:11px 38px 11px 14px;font-size:15px;font-weight:800;letter-spacing:-.3px;box-shadow:var(--shadow);text-overflow:ellipsis}
+  .site-select::after{content:"▾";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink3);pointer-events:none;font-size:13px}
+  .site-meta{padding:7px 2px 0;font-size:12.5px;color:var(--ink2);font-weight:600}
+  .site-tools{display:flex;gap:6px;flex-wrap:wrap;padding:9px 0 0}
+  .sbtn{min-height:34px;padding:0 11px;border-radius:9px;background:var(--gold-soft);color:#7d5a26;font-size:12.5px;font-weight:800;border:1px solid #e6d3ae}
+  .sbtn.ghost{background:#fff;color:var(--ink2);border-color:var(--line)}
+  .sbtn.danger{background:#fbeae3;color:#a2431f;border-color:#f0cfc1}
+  .sbtn:active{filter:brightness(.96)}
+
+  /* ── 필터 ── */
+  .filters{padding:12px 0 4px}
+  .pills{display:flex;gap:7px;overflow-x:auto;padding:0 0 4px;scrollbar-width:none}
+  .pills::-webkit-scrollbar{display:none}
+  .pill{flex:0 0 auto;min-height:36px;padding:0 13px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink2);font-size:13px;font-weight:700;white-space:nowrap}
+  .pill b{font-weight:800;color:var(--ink3);margin-left:3px;font-size:11.5px}
+  .pill.on{background:var(--navy);border-color:var(--navy);color:#fbf6ec}
+  .pill.on b{color:#d9c49d}
+  .search-row{display:flex;gap:8px;padding:8px 0 0}
+  .search{flex:1;position:relative;min-width:0}
+  .search input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 36px 11px 13px;font-size:14.5px}
+  .search input::placeholder{color:#b0a89c}
+  input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+  .search .ico{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--ink3);font-size:14px}
+  .search .clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:8px;color:var(--ink3);font-size:15px;font-weight:800}
+  .acts{display:flex;gap:6px;flex:0 0 auto}
+  .abtn{min-height:42px;padding:0 12px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:800;color:var(--ink2);white-space:nowrap}
+  .abtn.primary{background:var(--terra);border-color:var(--terra);color:#fff}
+  .abtn:active{filter:brightness(.96)}
+
+  .summary{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:10px 2px 0;font-size:12.5px;color:var(--ink2);font-weight:700}
+  .summary b{color:var(--ink);font-weight:800}
+  .summary .warn{color:var(--terra)}
+  .storewarn{margin:10px 0 0;background:#fdf1e6;border:1px solid #f0d3bd;color:#94451f;border-radius:11px;padding:9px 12px;font-size:12.5px;font-weight:700;line-height:1.45}
+
+  /* ── 목록 ── */
+  main{padding:14px 0 30px}
+  .cat-section{margin-bottom:22px}
+  .cat-head{display:flex;align-items:center;gap:9px;padding:2px 2px 10px}
+  .cat-head h2{font-size:15px;font-weight:800;letter-spacing:-.3px;color:var(--navy)}
+  .cat-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+  .cat-head .cnt{font-size:11.5px;font-weight:800;color:var(--ink3)}
+  .cards{display:grid;grid-template-columns:1fr;gap:12px}
+
+  .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+  .thumb{position:relative;background:#f1eee8;aspect-ratio:4/3;overflow:hidden;cursor:zoom-in;display:flex;align-items:center;justify-content:center;padding:7px}
+  .thumb img{width:100%;height:100%;object-fit:contain;border-radius:9px}
+  .thumb::after{content:"⤢";position:absolute;right:12px;bottom:12px;width:24px;height:24px;border-radius:8px;background:rgba(255,253,249,.9);border:1px solid var(--line);color:var(--ink2);font-size:12px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;pointer-events:none;box-shadow:0 1px 3px rgba(60,45,25,.14)}
+  .thumb.nonebox::after{display:none}
+  .thumb .none{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#b9b0a2;font-size:11.5px;font-weight:700;letter-spacing:.02em;background:repeating-linear-gradient(135deg,#f5efe5,#f5efe5 10px,#efe7da 10px,#efe7da 20px)}
+  .thumb.nonebox{aspect-ratio:auto;height:58px;cursor:default}
+  .body{padding:13px 14px 15px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .chips{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+  .chip{font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:3px 8px;border-radius:6px;border:1px solid transparent}
+  .chip.cat{background:#f1ece2;color:#7a6f5e;border-color:#e6dccd}
+  .chip.ok{background:#eaf3ed;color:var(--green);border-color:#cfe3d6}
+  .chip.talk{background:#fdf2e3;color:#96642a;border-color:#eed9b8}
+  .chip.todo{background:#fbeae3;color:#a2431f;border-color:#f0cfc1}
+  .mat-name{font-size:16.5px;font-weight:800;letter-spacing:-.45px;line-height:1.32;color:var(--ink)}
+  .mat-brand{font-size:12.5px;font-weight:700;color:var(--gold);letter-spacing:-.1px}
+  .mat-spec{font-size:13px;color:var(--ink2);font-weight:600;line-height:1.45}
+  .mat-note{font-size:12px;color:var(--ink3);line-height:1.5;padding-top:7px;margin-top:2px;border-top:1px dashed #e8dfd0}
+  .mat-note.empty{display:none}
+  .edit-only{display:none}
+  body.editing .edit-only{display:flex}
+  .card-actions{position:absolute;top:8px;right:8px;gap:5px;z-index:3}
+  .ibtn{width:34px;height:34px;border-radius:9px;background:rgba(255,253,249,.95);border:1px solid var(--line);font-size:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(60,45,25,.14)}
+  .ibtn.del{color:#a2431f}
+  .empty-state{text-align:center;padding:52px 18px;color:var(--ink3);font-size:14px;font-weight:700;line-height:1.7}
+  .empty-state b{display:block;font-size:16px;color:var(--ink2);margin-bottom:6px}
+
+  /* ── 인쇄 머리 ── */
+  .print-head{display:none}
+
+  /* ── 모달 ── */
+  .overlay{position:fixed;inset:0;background:rgba(32,26,18,.55);z-index:100;display:flex;align-items:flex-end;justify-content:center;padding:0}
+  .modal{width:100%;max-width:560px;max-height:92vh;background:var(--card);border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -8px 30px rgba(0,0,0,.2)}
+  .modal-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);background:#fdfaf4}
+  .modal-head h3{flex:1;font-size:16px;font-weight:800;letter-spacing:-.3px}
+  .xbtn{width:36px;height:36px;border-radius:10px;background:#f3ece0;color:var(--ink2);font-size:16px;font-weight:800}
+  .modal-body{padding:14px 16px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+  .field{display:flex;flex-direction:column;gap:5px}
+  .field label{font-size:12px;font-weight:800;color:var(--ink2);letter-spacing:.01em}
+  .field input,.field select,.field textarea{width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14.5px}
+  .field textarea{min-height:70px;resize:vertical;line-height:1.5}
+  .field .hint{font-size:11px;color:var(--ink3);font-weight:600}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .photo-box{display:flex;gap:10px;align-items:flex-start}
+  .photo-prev{width:104px;height:78px;border-radius:10px;border:1px solid var(--line);background:#f3ece1;overflow:hidden;flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#b3aa9c;font-size:11px;font-weight:700}
+  .photo-prev img{width:100%;height:100%;object-fit:cover}
+  .photo-ctl{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+  .mini{min-height:34px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:800;color:var(--ink2);padding:0 10px;text-align:left}
+  .mini.warn{color:#a2431f;border-color:#f0cfc1;background:#fbeae3}
+  .modal-foot{display:flex;gap:8px;padding:12px 16px 16px;border-top:1px solid var(--line);background:#fdfaf4}
+  .fbtn{flex:1;min-height:46px;border-radius:12px;font-size:15px;font-weight:800;background:#f1ece2;color:var(--ink2);border:1px solid var(--line)}
+  .fbtn.save{background:var(--navy);border-color:var(--navy);color:#fbf6ec;flex:1.6}
+  .fbtn:active{filter:brightness(.95)}
+
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(14px);background:rgba(37,49,63,.95);color:#fbf6ec;font-size:13px;font-weight:700;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.22s;z-index:200;max-width:88vw;text-align:center;line-height:1.45}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  .zoom{position:fixed;inset:0;background:rgba(20,16,10,.92);z-index:150;display:flex;align-items:center;justify-content:center;padding:14px;cursor:zoom-out}
+  .zoom img{max-width:100%;max-height:88vh;object-fit:contain;border-radius:8px}
+  .zoom .zx{position:absolute;top:12px;right:14px;color:#f4ecdd;font-size:26px;font-weight:300}
+
+  /* ── 좁은 화면: 현장 선택은 한 줄 가득, 관리 버튼은 다음 줄 ── */
+  @media (max-width:599px){
+    .site-row{flex-wrap:wrap}
+    .site-select{flex:1 1 100%}
+    .site-tools{padding-top:8px}
+  }
+
+  /* ── 태블릿·노트북 ── */
+  @media (min-width:600px){
+    .cards{grid-template-columns:repeat(2,1fr);gap:14px}
+    .site-row{flex-wrap:wrap}
+    .top-actions .tbtn{padding:0 16px}
+  }
+  @media (min-width:980px){
+    body{font-size:15.5px}
+    .topbar{padding:13px 26px}
+    .brand span{font-size:19px}
+    .wrap{padding:0 26px}
+    .sitebar{padding-top:18px}
+    .site-row{flex-wrap:nowrap;align-items:center}
+    .site-select{max-width:520px}
+    .site-tools{padding:0}
+    .filters{padding-top:16px}
+    .search-row{align-items:center;flex-wrap:wrap}
+    .search{max-width:420px;flex:0 1 420px}
+    .cards{grid-template-columns:repeat(3,1fr);gap:16px}
+    main{padding-top:18px}
+    .mat-name{font-size:17px}
+  }
+  @media (min-width:1280px){
+    .cards{grid-template-columns:repeat(4,1fr)}
+  }
+
+  /* ── A4 인쇄 ── */
+  @media print{
+    @page{size:A4;margin:11mm 10mm}
+    html,body{background:#fff!important}
+    body{padding:0;font-size:9.6pt}
+    .topbar,.sitebar,.filters,.card-actions,.toast,.zoom,.overlay{display:none!important}
+    .wrap{max-width:none;padding:0}
+    main{padding:0}
+    .print-head{display:block;margin-bottom:6mm;border-bottom:1.4pt solid #25313f;padding-bottom:3mm}
+    .print-head .ph-brand{font-size:8pt;letter-spacing:.22em;color:#a97f45;font-weight:800}
+    .print-head h1{font-size:15pt;font-weight:800;letter-spacing:-.3pt;margin-top:1.5mm;color:#25313f}
+    .print-head .ph-meta{font-size:8.6pt;color:#5f5a51;margin-top:1.5mm;font-weight:600}
+    .print-head .ph-foot{font-size:7.6pt;color:#8d867b;margin-top:1.5mm}
+    .cat-section{margin-bottom:4mm;break-inside:auto}
+    .cat-head{padding:0 0 2mm;break-after:avoid}
+    .cat-head h2{font-size:10pt}
+    .cat-head .cnt{font-size:7.6pt}
+    .cards{display:grid!important;grid-template-columns:1fr 1fr!important;gap:3mm!important}
+    .card{break-inside:avoid;box-shadow:none;border:.6pt solid #ddd3c3;border-radius:2.5mm;display:block}
+    .thumb{aspect-ratio:auto!important;height:28mm;cursor:default;padding:3px}
+    .thumb::after{display:none}
+    .thumb.nonebox{display:none}
+    .body{padding:2.2mm 2.6mm 2.6mm;gap:1mm}
+    .chip{font-size:6.8pt;padding:.4mm 1.6mm;border-radius:1mm}
+    .mat-name{font-size:9.4pt}
+    .mat-brand{font-size:7.6pt}
+    .mat-spec{font-size:7.8pt;line-height:1.4}
+    .mat-note{font-size:6.9pt;padding-top:1.4mm;color:#6e675c}
+    .empty-state{display:none}
+  }
+
+  /* 다모아 전용: 현장 표시 카드 */
+  .proj-card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px 15px}
+  .proj-kicker{font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+  .proj-title{font-size:18px;font-weight:800;letter-spacing:-.5px;line-height:1.35;margin-top:5px;color:var(--navy)}
+  .proj-card .site-meta{padding-top:7px}
+  @media (min-width:980px){ .proj-title{font-size:21px} }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <b>Maison Plus</b>
+    <span>다모아 자재 리스트</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="modeBtn">편집 모드</button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="sitebar">
+    <div class="proj-card">
+      <div class="proj-kicker">Maison Plus · 상담용 자재 리스트</div>
+      <h1 class="proj-title">월평동 다모아아파트 111동 509호 (31평형)</h1>
+      <div class="site-meta" id="siteMeta">31평형 · 상담용 자재 리스트 · 금액은 표시하지 않습니다(상담 후 확정)</div>
+    </div>
+  </section>
+
+  <section class="filters">
+    <div class="pills" id="pills"></div>
+    <div class="search-row">
+      <div class="search">
+        <input id="q" type="search" placeholder="품목 · 브랜드 · 규격 검색" oninput="onSearch(this.value)" autocomplete="off">
+        <button class="clr" id="qClear" onclick="clearSearch()" hidden aria-label="검색 지우기">✕</button>
+      </div>
+      <div class="acts">
+        <button class="abtn primary edit-only" onclick="openItem(null)">+ 항목</button>
+        <button class="abtn" onclick="window.print()">🖨 인쇄</button>
+        <button class="abtn" onclick="openTools()" aria-label="도구">⋯</button>
+      </div>
+    </div>
+    <div class="summary" id="summary"></div>
+    <div class="storewarn" id="storeWarn" hidden>이 기기에 저장하지 못했습니다(저장 공간 부족). 사진을 줄이거나 사진 없이 저장해 주세요. 화면에 있는 내용은 지금 창을 닫으면 사라집니다.</div>
+  </section>
+
+  <main>
+    <div class="print-head">
+      <div class="ph-brand">MAISON PLUS · 다모아 자재 리스트</div>
+      <h1 id="phTitle"></h1>
+      <div class="ph-meta" id="phMeta"></div>
+      <div class="ph-foot" id="phFoot"></div>
+    </div>
+    <div id="list"></div>
+  </main>
+</div>
+
+<!-- 품목 편집 -->
+<div class="overlay" id="itemOverlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="itemTitle">
+    <div class="modal-head">
+      <h3 id="itemTitle">품목 수정</h3>
+      <button class="xbtn" onclick="closeItem()" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="fCat">구분</label>
+        <select id="fCat"></select>
+      </div>
+      <div class="field">
+        <label for="fStatus">상태</label>
+        <select id="fStatus">
+          <option value="확정">확정</option>
+          <option value="협의">협의 중</option>
+          <option value="예정">선택 예정</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fName">품목명 *</label>
+        <input id="fName" type="text" placeholder="예) 거실 실링팬" maxlength="80">
+      </div>
+      <div class="field">
+        <label for="fBrand">브랜드 · 모델</label>
+        <input id="fBrand" type="text" placeholder="예) 대림바스 CC-283" maxlength="120">
+        <div class="hint">확인된 브랜드·모델만 적고, 모르면 비워 두세요.</div>
+      </div>
+      <div class="field">
+        <label for="fSpec">규격 · 색상</label>
+        <input id="fSpec" type="text" placeholder="예) 600×600각 포세린" maxlength="160">
+      </div>
+      <div class="field">
+        <label>사진</label>
+        <div class="photo-box">
+          <div class="photo-prev" id="fPrev">없음</div>
+          <div class="photo-ctl">
+            <input type="file" id="fFile" accept="image/*" hidden onchange="pickPhoto(this)">
+            <label class="mini" for="fFile" style="display:flex;align-items:center;cursor:pointer">📷 사진 선택 (800px 자동 축소)</label>
+            <input id="fImgUrl" type="text" placeholder="또는 이미지 주소 (https://…, images/…)" oninput="previewUrl(this.value)">
+            <button class="mini warn" onclick="clearPhoto()">사진 지우기</button>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fNote">메모 · 시공 메모</label>
+        <textarea id="fNote" placeholder="예) 상담 시 색상 선택" maxlength="400"></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="fbtn" onclick="closeItem()">취소</button>
+      <button class="fbtn save" onclick="saveItem()">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 도구 -->
+<div class="overlay" id="toolsOverlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="toolsTitle">
+    <div class="modal-head">
+      <h3 id="toolsTitle">도구 · 기기 간 옮기기</h3>
+      <button class="xbtn" onclick="closeTools()" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label>기기 저장</label>
+        <div class="hint">이 브라우저(localStorage)에만 저장됩니다. 폰과 노트북을 옮길 때는 아래 JSON 파일을 주고받으세요.</div>
+      </div>
+      <div class="field">
+        <label>내보내기</label>
+        <button class="mini" onclick="exportJson()">⬇ JSON 파일로 내보내기</button>
+      </div>
+      <div class="field">
+        <label>불러오기</label>
+        <input type="file" id="importFile" accept=".json,application/json" hidden onchange="importJson(this)">
+        <button class="mini" onclick="document.getElementById('importFile').click()">⬆ JSON 파일 불러오기 (현재 목록을 바꿈)</button>
+      </div>
+      <div class="field">
+        <label>처음 상태로</label>
+        <button class="mini warn" onclick="resetDefaults()">다모아 기본 목록으로 초기화</button>
+        <div class="hint">상담용 기본 목록으로 되돌립니다. 직접 추가·수정한 내용은 지워집니다.</div>
+      </div>
+      <div class="field">
+        <label>금액</label>
+        <div class="hint">이 목록에는 금액을 넣지 않습니다. 금액은 상담 후 견적서로 확정합니다.</div>
+      </div>
+      <div class="field">
+        <label>인쇄 안내</label>
+        <div class="hint">인쇄는 지금 화면에 보이는 구분·검색 결과만 A4 2단으로 나옵니다. 전체를 인쇄하려면 구분을 ‘전체’로, 검색을 비우세요.</div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="fbtn save" onclick="closeTools()">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+/* ── 월평동 다모아아파트 111동 509호 (31평형) · 상담용 자재 ──
+   고객 견적문의서(한다연 님) 요청 사양 + 메종플러스 표준 사양
+   · 금액은 넣지 않는다 → 상담 후 확정
+   · 확인되지 않은 브랜드·모델은 비우고 '상담 시 선택'으로 둔다 */
+const DAMOA = [
+  /* 현관·도어 */
+  {cat:'현관·도어', name:'현관 중문', brand:'', spec:'슬라이드형(3연동) 3도어 + 고정 파티션 상부 투명유리', note:'현관 폭 실측 후 겹침 방향 결정 · 하부레일은 마루 시공 전에 먼저 깔아 단차 없이 마감', img:'images/materials/damoa_jungmun.jpg', status:'확정'},
+  {cat:'현관·도어', name:'현관문 교체', brand:'', spec:'방화문 교체 (문틀 포함) · 도어체크·안전고리', note:'차열·차음 성능 확인 · 문 색상·손잡이는 상담 시 선택', img:'', status:'확정'},
+  {cat:'현관·도어', name:'현관 신발장', brand:'', spec:'하부 150mm 띄움 + 센서등(간접조명) · 문 한쪽 전신거울', note:'문짝 색상은 상담 시 선택 · 하부 띄움 공간에 자주 신는 신발 수납', img:'', status:'확정'},
+  {cat:'현관·도어', name:'현관 하프장 · 벤치장', brand:'', spec:'거실 쪽 하프장 + 벤치장 · 상부 투명유리', note:'신발장과 한 몸으로 제작해 현관과 거실 경계를 정리', img:'images/materials/hb_wardrobe_full.jpg', status:'확정'},
+  {cat:'현관·도어', name:'현관 바닥 타일', brand:'', spec:'600×600 포세린', note:'현관 실측 후 수량 산출 · 줄눈은 타일색과 통일 · 사진은 600각 포세린 예시', img:'images/cat_tile_epic_6603.jpg', status:'확정'},
+  {cat:'현관·도어', name:'문틀 · 문선 필름', brand:'', spec:'인테리어 필름 (무광)', note:'새 방문·중문·샷시 문선 마감 · 색상 상담 시 선택', img:'images/cat_film_s176_s209.jpg', status:'협의'},
+
+  /* 창호·유리 */
+  {cat:'창호·유리', name:'거실 베란다 확장', brand:'', spec:'거실 베란다 확장 (철거·단열·마감 포함)', note:'베란다 끝부분에 수납 설치, 하단은 청소기 자리 · 좌측 빨래걸이 없이', img:'', status:'확정'},
+  {cat:'창호·유리', name:'거실 이중창 샷시', brand:'', spec:'이중창 · 로이 복층유리(그린 로이)', note:'단열·결로 개선 · 프로파일과 색상은 상담 시 선택 · 거실 새로 시공', img:'images/cat_window_viewframe.jpg', status:'확정'},
+  {cat:'창호·유리', name:'기존 샷시 필름', brand:'', spec:'필요한 곳만 필름 마감', note:'거실 새 샷시 외 나머지 샷시는 상태 확인 후 필요한 곳만', img:'images/cat_film_s176_s209.jpg', status:'협의'},
+  {cat:'창호·유리', name:'주방 뒷발코니 확장', brand:'', spec:'주방 뒤 발코니 확장 · 문 포함', note:'확장 후 벽지·타일 마감 · 신고는 거실·작은방2 확장과 함께', img:'', status:'확정'},
+  {cat:'창호·유리', name:'확장 신고', brand:'', spec:'거실 베란다 · 작은방2 확장 신고', note:'관리사무소·구청 절차 확인 후 진행 (작은방2는 이미 확장된 상태)', img:'', status:'확정'},
+
+  /* 벽지·바닥 */
+  {cat:'벽지·바닥', name:'벽지 (실크벽지)', brand:'', spec:'실크벽지 · 거실·주방·침실·발코니 전체', note:'색상·품번은 상담 시 선택 · 사진은 톤 참고용', img:'images/cat_wallpaper_kara2347.jpg', status:'확정'},
+  {cat:'벽지·바닥', name:'천장 도배', brand:'', spec:'무광 화이트', note:'조명 반사를 줄인 무광 마감', img:'', status:'확정'},
+  {cat:'벽지·바닥', name:'바닥재 (강마루)', brand:'', spec:'강마루 · 거실·주방·침실 전체', note:'색상은 상담 시 선택 · 사진은 플레인오크 톤 예시', img:'images/materials/hb_flooring_wide.jpg', status:'확정'},
+  {cat:'벽지·바닥', name:'몰딩 · 걸레받이', brand:'', spec:'슬림 평몰딩 화이트 12mm', note:'장식 뺀 직선 마감 · 시공 사양 최종 확인', img:'images/materials/hb_skirting.jpg', status:'협의'},
+  {cat:'벽지·바닥', name:'줄눈', brand:'', spec:'타일 들어가는 곳 모두 같은 타일색 줄눈', note:'욕실·주방·발코니·현관 통일 · 물때 덜 보이는 마감', img:'', status:'확정'},
+
+  /* 욕실 */
+  {cat:'욕실', name:'거실 욕실 일체형 욕조', brand:'', spec:'일체형 욕조 · 아크릴(강화 고광택) / 오닉스 · 1500~1600mm', note:'욕실 실측 후 규격 확정 · 샤워 파티션 대신 욕조로 시공', img:'images/materials/damoa_bathtub.jpg', status:'확정'},
+  {cat:'욕실', name:'양변기 (거실·안방)', brand:'대림바스 (DAELIM BATH)', spec:'CC-283 · 림리스 하이탱크 원피스 · 400×700×680mm · 평균 사용수량 5L', note:'두 욕실 같은 모델 · CC-284(사각형) 등 형태 선택 가능 · 부속(시트·앵글밸브) 포함', img:'images/materials/damoa_toilet_cc283.jpg', status:'확정'},
+  {cat:'욕실', name:'거실 세면 수전', brand:'', spec:'무광 니켈 · 원홀 세면 수전', note:'무광 수전으로 통일 · 모델은 상담 시 선택', img:'images/materials/damoa_matte_faucet.jpg', status:'확정'},
+  {cat:'욕실', name:'거실 샤워 · 욕조 수전', brand:'', spec:'무광 니켈 · 샤워 + 욕조 겸용 (핸드샤워·호스·행거 포함)', note:'욕조 위치에 맞춰 높이 결정', img:'images/cat_shower_var600.jpg', status:'확정'},
+  {cat:'욕실', name:'안방 세면 수전', brand:'', spec:'무광 니켈 · 원홀 세면 수전', note:'거실과 같은 무광 계열로 통일', img:'images/materials/damoa_matte_faucet.jpg', status:'확정'},
+  {cat:'욕실', name:'청소용 수전 (거실·안방)', brand:'', spec:'청소건 + 코일 호스 · 무광', note:'두 욕실 모두 설치 · 변기 옆 위치 상담 시 확정', img:'images/acc_sg100.jpg', status:'확정'},
+  {cat:'욕실', name:'욕실 타일 (벽·바닥)', brand:'', spec:'600×600각 포세린 · 벽·바닥', note:'바닥은 논슬립 권장 · 줄눈은 타일색과 통일', img:'images/cat_tile_epic_6603.jpg', status:'확정'},
+  {cat:'욕실', name:'안방 화장대 (입구 단차부 제작)', brand:'', spec:'입구 쪽 단차 부분 화장대로 제작 · 인조대리석 상판', note:'수납 포함 · 거울·조명은 상담 시 선택', img:'images/mat_top_f304.jpg', status:'확정'},
+  {cat:'욕실', name:'일자형 배수구 커버 (유가)', brand:'', spec:'안방 욕실 바닥 일자형 배수구 커버', note:'바닥 타일 마감과 함께 시공 · 길이 실측 후 제작', img:'', status:'확정'},
+  {cat:'욕실', name:'거실 욕실 환풍기 (휴젠뜨)', brand:'힘펠 휴젠뜨 2.5 (FHD-P150S1)', spec:'환기 + 온풍 + 제습·건조 + 드라이 · 타공 405×265mm', note:'단독 220V 전열 라인 필요 · 안방 욕실은 별도 모델 상담', img:'images/cat_hugent.jpg', status:'확정'},
+  {cat:'욕실', name:'욕실 문턱 도어씰', brand:'BMC 인조대리석', spec:'55×80 · 베네치안샌드', note:'거실·안방 욕실 2개', img:'images/cat_bmc_sill_venetian.jpg', status:'확정'},
+  {cat:'욕실', name:'욕실장 · 거울', brand:'', spec:'거실·안방 욕실장 + 거울', note:'수납형·슬라이드 여부 상담 시 선택', img:'', status:'예정'},
+  {cat:'욕실', name:'수건걸이 · 휴지걸이', brand:'', spec:'SUS304 무광 스테인리스', note:'거실·안방 공통 · 위치 상담 시 확정', img:'images/cat_acc_1009.jpg', status:'예정'},
+
+  /* 주방·싱크대 */
+  {cat:'주방·싱크대', name:'싱크대 상·하부장', brand:'', spec:'싱크대 상·하부장 · 도어 색상 상담 시 선택', note:'사진은 도어 색상 예시 · 주방 실측 후 배치 확정', img:'images/mat_door_dunegray45.jpg', status:'확정'},
+  {cat:'주방·싱크대', name:'싱크대 상판', brand:'인조대리석 F-304', spec:'레이니스카이 · 이음새 최소화', note:'표준 사양 · 색상 상담 시 선택', img:'images/mat_top_f304.jpg', status:'협의'},
+  {cat:'주방·싱크대', name:'싱크볼 (개수대)', brand:'백조씽크 (BAEKJO)', spec:'콰이어트 860 엠보 · 사각볼', note:'엠보 무늬로 긁힘·물자국이 덜 보임 · 상담 시 확정', img:'images/materials/hb_sink_bowl.jpg', status:'협의'},
+  {cat:'주방·싱크대', name:'주방 수전', brand:'', spec:'폭포형 토수구 · STS304 · 3단 절수 카트리지', note:'사각볼에 맞춤 · 모델 상담 시 선택', img:'images/materials/hb_kitchen_faucet.jpg', status:'협의'},
+  {cat:'주방·싱크대', name:'후드', brand:'MSYS 하이드 빌트인 후드 600 (HDB-MSHD63M)', spec:'상부장 매립형 · 폭 600mm · 스테인리스', note:'전동댐퍼·덕트 포함 · 주방 배치 확정 후 마감', img:'images/materials/hb_hood_official.jpg', status:'협의'},
+  {cat:'주방·싱크대', name:'인덕션', brand:'', spec:'빌트인 인덕션 (3구) · 220V', note:'설치 자리와 전기 용량 확인 후 모델 선택', img:'', status:'예정'},
+  {cat:'주방·싱크대', name:'식기세척기 자리', brand:'', spec:'빌트인 식기세척기 자리 확보 (12인용 기준)', note:'수전·배수·전원 위치를 상담 시 확정', img:'', status:'예정'},
+  {cat:'주방·싱크대', name:'로봇청소기 자리', brand:'', spec:'싱크대 하부 로봇청소기 공간 확보', note:'충전 스테이션 전원 위치 포함', img:'', status:'확정'},
+  {cat:'주방·싱크대', name:'냉장고장', brand:'', spec:'냉장고장 (사이드 패널 + 상부장)', note:'냉장고 모델·크기 실측 후 제작', img:'', status:'확정'},
+  {cat:'주방·싱크대', name:'주방 벽 타일', brand:'', spec:'300×600 벽 타일 (또는 600각) · 상판~상부장 사이', note:'줄눈은 타일색과 통일 · 사진은 톤 예시', img:'images/cat_tile_sahara_white.jpg', status:'협의'},
+  {cat:'주방·싱크대', name:'붙박이장 (안방·작은방1)', brand:'', spec:'안방 붙박이장 · 작은방1 미닫이 붙박이장', note:'문짝 색상 상담 시 선택 · 사진은 색상 예시', img:'images/materials/hb_wardrobe_full.jpg', status:'확정'},
+  {cat:'주방·싱크대', name:'거실 베란다 수납장', brand:'', spec:'베란다 끝부분 수납장 · 하단 청소기 자리', note:'확장 후 생긴 공간 활용 · 빨래걸이 없이 정리', img:'', status:'확정'},
+
+  /* 전기·조명·기타 */
+  {cat:'전기·조명·기타', name:'시스템에어컨', brand:'LG전자 휘센 (LG WHISEN)', spec:'천장형 시스템에어컨 4대 · 거실·안방·작은방1·작은방2', note:'4Way 천장형 카세트 · 실외기 1대 연결 · 삼성 무풍 선택 가능', img:'images/materials/damoa_lg_ac.jpg', status:'확정'},
+  {cat:'전기·조명·기타', name:'실링팬 (거실)', brand:'', spec:'거실 실링팬 · 초슬림 화이트/우드 · 132cm급', note:'사진은 화이트·우드 톤 예시(루씨에어 레이더3) · 브랜드·색상 상담 시 선택', img:'images/materials/damoa_ceiling_fan.jpg', status:'확정'},
+  {cat:'전기·조명·기타', name:'다운라이트', brand:'', spec:'매립 다운라이트 · 거실·안방·주방', note:'색온도(4000K / 5700K)와 개수 상담 시 확정', img:'images/mat_downlight.jpg', status:'확정'},
+  {cat:'전기·조명·기타', name:'TV 반매립', brand:'', spec:'거실 TV 반매립 (벽체 매립 박스)', note:'TV 크기 실측 후 박스 제작 · 배선 정리 포함', img:'', status:'확정'},
+  {cat:'전기·조명·기타', name:'스위치 · 콘센트', brand:'', spec:'와이드 화이트 배선기구 · 무광', note:'거실·방 전체 교체 · 콘센트 위치 상담 시 확정', img:'images/materials/hb_switch.jpg', status:'협의'},
+  {cat:'전기·조명·기타', name:'배관세척', brand:'', spec:'전체 배관 세척', note:'노후 배관·수압 확인 후 진행 · 공사 전 실시', img:'', status:'확정'},
+  {cat:'전기·조명·기타', name:'자동확산소화기', brand:'', spec:'주방 상부 설치', note:'모델·용량 상담 시 선택', img:'images/materials/hb_extinguisher.jpg', status:'예정'}
+];
+
+
+const CATS = ['현관·도어','창호·유리','벽지·바닥','욕실','주방·싱크대','전기·조명·기타'];
+const LS_KEY = 'mp_materials_damoa_v1';
+const APP_TAG = 'mp-materials-damoa';
+const PROJECT = {
+  name:'월평동 다모아아파트 111동 509호 (31평형)',
+  meta:'31평형 · 상담용 자재 리스트 · 금액은 표시하지 않습니다(상담 후 확정)'
+};
+
+let state = null;
+let editing = null;      // 편집 중 품목 id (신규면 null)
+let photoData = null;    // 현재 모달의 사진(dataURL 또는 URL)
+let photoTouched = false;
+let storeFailing = false;
+
+function uid(p){ return (p||'i') + Math.random().toString(36).slice(2,8) + Date.now().toString(36).slice(-3); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function damoaItems(){ return DAMOA.map(it=>({ id:uid('d'), cat:it.cat, name:it.name, brand:it.brand||'', spec:it.spec||'', note:it.note||'', img:it.img||'', status:it.status||'확정' })); }
+
+function defaultState(){
+  return { v:1, mode:'consult', cat:'전체', items:damoaItems() };
+}
+
+function load(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(raw){
+      const s = JSON.parse(raw);
+      if(s && s.v===1 && Array.isArray(s.items) && s.items.length){
+        s.items = s.items.map(it=>({
+          id: it.id || uid(),
+          cat: CATS.includes(it.cat) ? it.cat : CATS[0],
+          name: it.name || '(이름 없음)',
+          brand: it.brand || '',
+          spec: it.spec || '',
+          note: it.note || '',
+          img: it.img || '',
+          status: it.status || '확정'
+        }));
+        if(!CATS.includes(s.cat) && s.cat!=='전체') s.cat='전체';
+        s.mode = s.mode==='edit' ? 'edit' : 'consult';
+        return s;
+      }
+    }
+  }catch(e){ console.warn('저장된 목록을 읽지 못했습니다', e); }
+  return defaultState();
+}
+
+function save(){
+  try{
+    localStorage.setItem(LS_KEY, JSON.stringify(state));
+    if(storeFailing){ storeFailing=false; document.getElementById('storeWarn').hidden = true; }
+    return true;
+  }catch(e){
+    storeFailing = true;
+    document.getElementById('storeWarn').hidden = false;
+    return false;
+  }
+}
+
+/* ── 그리기 ── */
+function counts(){
+  const c = {}; CATS.forEach(k=>c[k]=0);
+  state.items.forEach(it=>{ if(c[it.cat]!=null) c[it.cat]++; });
+  return c;
+}
+
+function renderPills(){
+  const c = counts();
+  let h = `<button class="pill ${state.cat==='전체'?'on':''}" onclick="setCat('전체')">전체 <b>${state.items.length}</b></button>`;
+  CATS.forEach(k=>{
+    h += `<button class="pill ${state.cat===k?'on':''}" onclick="setCat('${esc(k)}')">${esc(k)} <b>${c[k]}</b></button>`;
+  });
+  document.getElementById('pills').innerHTML = h;
+}
+
+function filtered(){
+  const q = (document.getElementById('q').value||'').trim().toLowerCase();
+  return state.items.filter(it=>{
+    if(state.cat!=='전체' && it.cat!==state.cat) return false;
+    if(!q) return true;
+    return [it.name,it.brand,it.spec,it.note,it.cat,it.status].join(' ').toLowerCase().includes(q);
+  });
+}
+
+function statusChip(st){
+  if(st==='예정') return '<span class="chip todo">선택 예정</span>';
+  if(st==='협의') return '<span class="chip talk">협의 중</span>';
+  return '<span class="chip ok">확정</span>';
+}
+
+function cardHtml(it){
+  const img = it.img
+    ? `<div class="thumb" onclick="zoom('${esc(it.img).replace(/'/g,'%27')}')"><img src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy" onerror="this.parentNode.innerHTML='<div class=&quot;none&quot;>사진 없음</div>'"></div>`
+    : `<div class="thumb nonebox"><div class="none">사진 준비 중</div></div>`;
+  return `<article class="card" data-id="${esc(it.id)}">
+    ${img}
+    <div class="card-actions edit-only">
+      <button class="ibtn" onclick="openItem('${esc(it.id)}')" aria-label="수정">✎</button>
+      <button class="ibtn del" onclick="delItem('${esc(it.id)}')" aria-label="삭제">🗑</button>
+    </div>
+    <div class="body">
+      <div class="chips"><span class="chip cat">${esc(it.cat)}</span>${statusChip(it.status)}</div>
+      <h3 class="mat-name">${esc(it.name)}</h3>
+      ${it.brand?`<div class="mat-brand">${esc(it.brand)}</div>`:''}
+      ${it.spec?`<div class="mat-spec">${esc(it.spec)}</div>`:''}
+      <div class="mat-note ${it.note?'':'empty'}">${esc(it.note||'')}</div>
+    </div>
+  </article>`;
+}
+
+function render(){
+  renderPills();
+
+  const list = document.getElementById('list');
+  const its = filtered();
+  const groups = (state.cat==='전체' ? CATS : [state.cat]);
+
+  let h = '';
+  groups.forEach(c=>{
+    const arr = its.filter(i=>i.cat===c);
+    if(!arr.length) return;
+    h += `<section class="cat-section">
+      <div class="cat-head"><h2>${esc(c)}</h2><span class="cnt">${arr.length}</span><span class="rule"></span></div>
+      <div class="cards">${arr.map(cardHtml).join('')}</div>
+    </section>`;
+  });
+
+  if(!h){
+    h = `<div class="empty-state"><b>표시할 자재가 없습니다</b>${
+      state.items.length===0
+        ? '목록이 비어 있습니다. 오른쪽 위 <b>편집 모드</b>에서 항목을 추가하세요.'
+        : '검색어나 구분을 바꿔 보세요.'
+    }</div>`;
+  }
+  list.innerHTML = h;
+
+  const all = state.items;
+  const n = k => all.filter(i=>i.status===k).length;
+  document.getElementById('summary').innerHTML =
+    `전체 <b>${all.length}</b>개 · 확정 <b>${n('확정')}</b> · 협의 <b>${n('협의')}</b> · <span class="${n('예정')?'warn':''}">선택 예정 <b>${n('예정')}</b></span>` +
+    (state.cat!=='전체' ? ` · 지금 보기 <b>${its.length}</b>개` : '');
+
+  // 인쇄 머리
+  document.getElementById('phTitle').textContent = PROJECT.name;
+  document.getElementById('phMeta').textContent = '자재 ' + all.length + '개 · 금액 미표기(상담 후 확정)';
+  const d = new Date();
+  const pad = v=>String(v).padStart(2,'0');
+  document.getElementById('phFoot').textContent =
+    `출력 ${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} · 메종플러스 현장 경험 30년 · ${(state.cat==='전체'?'전체 구분':state.cat)}${document.getElementById('q').value?' · 검색: '+document.getElementById('q').value:''}`;
+
+  document.body.classList.toggle('editing', state.mode==='edit');
+  document.getElementById('modeBtn').textContent = state.mode==='edit' ? '상담 보기' : '편집 모드';
+  document.getElementById('modeBtn').classList.toggle('gold', state.mode==='edit');
+}
+
+/* ── 동작 ── */
+function setCat(c){ state.cat=c; save(); render(); }
+
+function onSearch(v){
+  document.getElementById('qClear').hidden = !v;
+  render();
+}
+function clearSearch(){
+  const q = document.getElementById('q'); q.value=''; onSearch(''); q.focus();
+}
+
+function toggleMode(){
+  state.mode = state.mode==='edit' ? 'consult' : 'edit';
+  save(); render();
+  if(state.mode==='edit') toast('편집 모드 — 품목을 눌러 고칠 수 있습니다');
+}
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(t._t); t._t = setTimeout(()=>t.classList.remove('on'), 2200);
+}
+
+/* ── 품목 편집 ── */
+function openItem(id){
+  if(state.mode!=='edit'){ toast('편집 모드에서 고칠 수 있습니다'); return; }
+  editing = id || null;
+  const it = id ? state.items.find(x=>x.id===id) : null;
+
+  const catSel = document.getElementById('fCat');
+  catSel.innerHTML = CATS.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  catSel.value = it ? it.cat : (state.cat==='전체'?CATS[0]:state.cat);
+
+  document.getElementById('itemTitle').textContent = it ? '품목 수정' : '품목 추가';
+  document.getElementById('fStatus').value = it ? it.status : '확정';
+  document.getElementById('fName').value = it ? it.name : '';
+  document.getElementById('fBrand').value = it ? it.brand : '';
+  document.getElementById('fSpec').value = it ? it.spec : '';
+  document.getElementById('fNote').value = it ? it.note : '';
+  document.getElementById('fImgUrl').value = (it && it.img && it.img.indexOf('data:')!==0) ? it.img : '';
+  photoData = it ? (it.img||'') : '';
+  photoTouched = false;
+  renderPrev();
+
+  document.getElementById('itemOverlay').hidden = false;
+  document.body.classList.add('no-scroll');
+  setTimeout(()=>document.getElementById('fName').focus(), 60);
+}
+
+function closeItem(){
+  document.getElementById('itemOverlay').hidden = true;
+  document.body.classList.remove('no-scroll');
+  editing = null; photoData = null; photoTouched = false;
+  document.getElementById('fFile').value = '';
+}
+
+function renderPrev(){
+  const p = document.getElementById('fPrev');
+  if(photoData){
+    p.innerHTML = `<img src="${esc(photoData)}" alt="미리보기">`;
+  }else{
+    p.textContent = '없음';
+  }
+}
+
+function previewUrl(v){
+  if(!v){ if(!photoTouched){ photoData=''; renderPrev(); } return; }
+  photoData = v; photoTouched = true; renderPrev();
+}
+
+function clearPhoto(){
+  photoData = ''; photoTouched = true;
+  document.getElementById('fImgUrl').value='';
+  document.getElementById('fFile').value='';
+  renderPrev();
+}
+
+function pickPhoto(input){
+  const f = input.files && input.files[0];
+  if(!f) return;
+  if(!/^image\//.test(f.type)){ toast('사진 파일만 넣을 수 있습니다'); return; }
+  const fr = new FileReader();
+  fr.onload = ()=>{
+    const img = new Image();
+    img.onload = ()=>{
+      const max = 800;
+      let w = img.width, h = img.height;
+      const r = Math.min(1, max/Math.max(w,h));
+      w = Math.round(w*r); h = Math.round(h*r);
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0,0,w,h);
+      ctx.drawImage(img,0,0,w,h);
+      photoData = c.toDataURL('image/jpeg', 0.72);
+      photoTouched = true;
+      document.getElementById('fImgUrl').value = '';
+      renderPrev();
+    };
+    img.onerror = ()=>toast('사진을 읽지 못했습니다');
+    img.src = fr.result;
+  };
+  fr.readAsDataURL(f);
+}
+
+function saveItem(){
+  const name = document.getElementById('fName').value.trim();
+  if(!name){ toast('품목명을 적어 주세요'); document.getElementById('fName').focus(); return; }
+  const data = {
+    cat: document.getElementById('fCat').value,
+    status: document.getElementById('fStatus').value,
+    name,
+    brand: document.getElementById('fBrand').value.trim(),
+    spec: document.getElementById('fSpec').value.trim(),
+    note: document.getElementById('fNote').value.trim(),
+    img: photoData || ''
+  };
+  if(editing){
+    const it = state.items.find(x=>x.id===editing);
+    if(it) Object.assign(it, data);
+  }else{
+    state.items.push({ id:uid(), ...data });
+  }
+  const ok = save();
+  closeItem(); render();
+  toast(ok ? '저장했습니다' : '이 기기에 저장하지 못했습니다(용량 초과)');
+}
+
+function delItem(id){
+  if(state.mode!=='edit') return;
+  const it = state.items.find(x=>x.id===id);
+  if(!it) return;
+  if(!confirm(`“${it.name}” 항목을 이 목록에서 지울까요?`)) return;
+  state.items = state.items.filter(x=>x.id!==id);
+  save(); render(); toast('지웠습니다');
+}
+
+/* ── 도구 ── */
+function openTools(){ document.getElementById('toolsOverlay').hidden=false; document.body.classList.add('no-scroll'); }
+function closeTools(){ document.getElementById('toolsOverlay').hidden=true; document.body.classList.remove('no-scroll'); }
+
+function exportJson(){
+  const payload = { app:APP_TAG, v:1, project:PROJECT, exportedAt:new Date().toISOString(), items:state.items };
+  const blob = new Blob([JSON.stringify(payload,null,2)], {type:'application/json'});
+  const d = new Date(); const pad=v=>String(v).padStart(2,'0');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `다모아_자재리스트_${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1500);
+  toast('JSON 파일로 내보냈습니다');
+}
+
+function importJson(input){
+  const f = input.files && input.files[0];
+  if(!f) return;
+  const fr = new FileReader();
+  fr.onload = ()=>{
+    try{
+      const data = JSON.parse(fr.result);
+      if(!data || !Array.isArray(data.items) || !data.items.length) throw new Error('형식이 다릅니다');
+      if(!confirm(`파일의 자재 ${data.items.length}개로 지금 목록을 바꿉니다.\n계속할까요? (지금 이 기기의 목록은 사라집니다)`)){ input.value=''; return; }
+      data.items.forEach(it=>{
+        if(!it.id) it.id = uid();
+        it.cat = CATS.includes(it.cat)?it.cat:CATS[0];
+        it.name = it.name||'(이름 없음)'; it.brand = it.brand||''; it.spec = it.spec||''; it.note = it.note||'';
+        it.img = it.img||''; it.status = it.status||'확정';
+      });
+      state.items = data.items;
+      state.cat = '전체';
+      document.getElementById('q').value=''; document.getElementById('qClear').hidden=true;
+      const ok = save(); render(); closeTools();
+      toast(ok ? '불러왔습니다' : '불러왔지만 이 기기에 저장하지 못했습니다(용량 초과)');
+    }catch(e){
+      alert('불러오지 못했습니다. 이 앱에서 내보낸 JSON 파일인지 확인해 주세요.');
+    }
+    input.value='';
+  };
+  fr.readAsText(f);
+}
+
+function resetDefaults(){
+  if(!confirm('다모아 상담용 기본 목록으로 되돌립니다.\n직접 고치거나 추가한 내용은 사라집니다. 계속할까요?')) return;
+  const mode = state.mode;
+  state = defaultState();
+  state.mode = mode;
+  document.getElementById('q').value=''; document.getElementById('qClear').hidden=true;
+  localStorage.removeItem(LS_KEY);
+  save(); closeTools(); render();
+  toast('기본 목록으로 돌렸습니다');
+}
+
+/* ── 사진 크게 보기 ── */
+function zoom(src){
+  const d = document.createElement('div');
+  d.className = 'zoom';
+  d.innerHTML = `<span class="zx">✕</span><img src="${esc(src)}" alt="">`;
+  d.onclick = ()=>d.remove();
+  document.body.appendChild(d);
+}
+
+/* ── 시작 ── */
+document.getElementById('modeBtn').addEventListener('click', toggleMode);
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape'){
+    if(!document.getElementById('itemOverlay').hidden) closeItem();
+    else if(!document.getElementById('toolsOverlay').hidden) closeTools();
+    else { const z=document.querySelector('.zoom'); if(z) z.remove(); }
+  }
+});
+['itemOverlay','toolsOverlay'].forEach(id=>{
+  const el = document.getElementById(id);
+  el.addEventListener('click', e=>{ if(e.target===el){ id==='itemOverlay'?closeItem():closeTools(); } });
+});
+
+state = load();
+render();
+save();
+
+</script>
+</body>
+</html>
