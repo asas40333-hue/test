@@ -155,6 +155,13 @@
   .zoom img{max-width:100%;max-height:88vh;object-fit:contain;border-radius:8px}
   .zoom .zx{position:absolute;top:12px;right:14px;color:#f4ecdd;font-size:26px;font-weight:300}
 
+  /* ── 좁은 화면: 현장 선택은 한 줄 가득, 관리 버튼은 다음 줄 ── */
+  @media (max-width:599px){
+    .site-row{flex-wrap:wrap}
+    .site-select{flex:1 1 100%}
+    .site-tools{padding-top:8px}
+  }
+
   /* ── 태블릿·노트북 ── */
   @media (min-width:600px){
     .cards{grid-template-columns:repeat(2,1fr);gap:14px}
