@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>메종플러스 현장공유</title>
+<meta name="description" content="착공부터 완공까지, 매일의 공정과 확정 자재를 링크 하나로 투명하게 공유하는 메종플러스 고객 전용 현장 공유 앱 예시 화면입니다.">
+<meta name="theme-color" content="#1e3a8a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="현장공유 샘플">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:type" content="website">
+<meta property="og:title" content="메종플러스 현장공유 · 예시 화면">
+<meta property="og:description" content="착공부터 완공까지, 매일의 공정과 확정 자재를 링크 하나로. 30년 경력 대표가 직접 관리합니다.">
+<meta property="og:image" content="https://asas40333-hue.github.io/test/images/materials/hb_living_light.jpg">
+<meta property="og:url" content="https://asas40333-hue.github.io/test/client-sample.html">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --primary:#1e3a8a;
+    --primary-mid:#2563eb;
+    --primary-light:#3b82f6;
+    --accent:#10b981;
+    --accent-dark:#047857;
+    --bg:#f5f7fb;
+    --card:#ffffff;
+    --text:#0f172a;
+    --muted:#64748b;
+    --line:#e2e8f0;
+    --radius:16px;
+    --shadow:0 6px 18px rgba(15,23,42,.06);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  *{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;-webkit-tap-highlight-color:transparent}
+  html{background:#e9edf4}
+  body{background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;max-width:560px;margin:0 auto;min-height:100vh;box-shadow:0 0 0 1px rgba(15,23,42,.05);padding-bottom:0;word-break:keep-all}
+  body.lock{overflow:hidden}
+  img{display:block;max-width:100%}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  a{color:inherit;text-decoration:none}
+  [hidden]{display:none !important}
+
+  /* ── 상단 바 ── */
+  .topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+  .logo{font-size:14px;font-weight:800;letter-spacing:.6px;color:var(--primary)}
+  .logo span{color:var(--primary-light);font-weight:800}
+  .sample-chip{flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:.2px;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;border-radius:20px;padding:3px 9px;white-space:nowrap}
+
+  /* ── 안내 바 ── */
+  .notice{margin:10px 16px 0;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 11px;font-size:11.5px;line-height:1.5;color:#92400e;display:flex;gap:7px;align-items:flex-start}
+  .notice b{color:#78350f}
+  .notice .i{font-size:13px;line-height:1.3}
+
+  /* ── 히어로 ── */
+  .hero{padding:22px 20px 78px;background:linear-gradient(160deg,#16295c 0%,#1e3a8a 46%,#2563eb 100%);color:#fff;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-70px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.55),rgba(59,130,246,0) 70%);pointer-events:none}
+  .eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.4px;color:#bfdbfe;background:rgba(255,255,255,.12);border:1px solid rgba(191,219,254,.32);border-radius:20px;padding:4px 10px}
+  .hero h1{margin-top:14px;font-size:26px;line-height:1.34;font-weight:900;letter-spacing:-.8px}
+  .hero h1 em{font-style:normal;color:#6ee7b7}
+  .lede{margin-top:10px;font-size:13.5px;line-height:1.66;color:#dbeafe;word-break:keep-all}
+  .owner{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:12.5px;font-weight:700;color:#eff6ff}
+  .owner .num{display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#065f46;background:#6ee7b7;border-radius:6px;padding:3px 7px;letter-spacing:-.2px}
+  .hero-subject{margin-top:14px;font-size:11px;color:#93c5fd;letter-spacing:-.1px}
+  .hero-subject span{opacity:.8}
+
+  /* ── 진행 카드 ── */
+  .wrap{padding:0 16px}
+  .progress{margin-top:-60px;position:relative;z-index:5;background:var(--card);border-radius:18px;padding:16px 16px 14px;box-shadow:0 12px 30px rgba(15,23,42,.14);border:1px solid rgba(226,232,240,.9)}
+  .pg-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .pg-label{font-size:11.5px;font-weight:800;color:var(--primary-light);letter-spacing:.2px}
+  .pg-day{font-size:11px;font-weight:800;color:var(--muted);background:#f1f5f9;border-radius:20px;padding:3px 9px;white-space:nowrap}
+  .pg-title{margin-top:5px;font-size:19px;font-weight:900;letter-spacing:-.6px}
+  .pg-title b{color:var(--primary);font-size:23px;margin-right:2px}
+  .pg-stage{margin-top:2px;font-size:12px;color:var(--muted);font-weight:600}
+  .bar{margin-top:11px;height:9px;border-radius:5px;background:#e8eefb;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#2563eb,#10b981);width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+  .pg-foot{display:flex;justify-content:space-between;gap:8px;margin-top:9px;font-size:11px;color:var(--muted);font-weight:600}
+  .pg-foot b{color:#334155;font-weight:800}
+
+  /* ── 기본 정보 스트립 ── */
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0}
+  .fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center}
+  .fact b{display:block;font-size:14px;font-weight:900;color:var(--primary);letter-spacing:-.3px}
+  .fact span{display:block;font-size:10.5px;color:var(--muted);margin-top:1px;font-weight:600}
+  .showcase{margin:12px 16px 0}
+  .showcase .ph{aspect-ratio:16/7.6;border-radius:14px;box-shadow:0 6px 18px rgba(15,23,42,.10)}
+  .showcase .ph .cap{font-size:10.5px;padding:18px 10px 8px}
+
+  /* ── 섹션 공통 ── */
+  .sec{padding:26px 16px 0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .sec-kicker{font-size:10.5px;font-weight:900;letter-spacing:1.2px;color:var(--primary-light);text-transform:uppercase}
+  .sec-title{margin-top:2px;font-size:19px;font-weight:900;letter-spacing:-.6px;line-height:1.3}
+  .sec-desc{font-size:11.5px;color:var(--muted);font-weight:600;text-align:right;line-height:1.45;flex:0 0 auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .hint{font-size:11px;color:var(--muted);margin-top:9px;text-align:right}
+
+  /* ── 공정 타임라인 ── */
+  .timeline{padding:6px 14px 4px}
+  .step{position:relative;padding:12px 8px 12px 30px;border-radius:12px;cursor:pointer;transition:background .18s}
+  .step::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:#e5eaf3}
+  .step:first-child::before{top:22px}
+  .step:last-child::before{bottom:auto;height:22px}
+  .step .dot{position:absolute;left:3px;top:17px;width:12px;height:12px;border-radius:50%;background:#cbd5e1;border:2px solid #fff;box-shadow:0 0 0 2px #e5eaf3;z-index:1}
+  .step.done .dot{background:var(--accent);box-shadow:0 0 0 2px #d1fae5}
+  .step.now{background:#eff6ff}
+  .step.now .dot{background:var(--primary-mid);box-shadow:0 0 0 3px #bfdbfe;animation:pulse 1.9s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 3px #bfdbfe}50%{box-shadow:0 0 0 6px rgba(191,219,254,.45)}}
+  .step-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .step-day{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:-.1px}
+  .step-t{font-size:13.5px;font-weight:800;letter-spacing:-.3px}
+  .step.now .step-t{color:var(--primary)}
+  .chip{font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:20px;white-space:nowrap;letter-spacing:-.1px}
+  .chip.done{background:#ecfdf5;color:#047857}
+  .chip.now{background:#1e3a8a;color:#fff}
+  .chip.todo{background:#f1f5f9;color:#64748b}
+  .step-detail{display:none;margin-top:6px;font-size:11.5px;line-height:1.62;color:var(--muted)}
+  .step.open .step-detail{display:block}
+  .step .more{display:inline-block;margin-top:4px;font-size:10.5px;font-weight:800;color:var(--primary-light)}
+  .step.open .more{display:none}
+  .tl-note{margin:8px 8px 8px;padding:9px 11px;background:#f8fafc;border:1px dashed var(--line);border-radius:10px;font-size:10.5px;color:var(--muted);line-height:1.55}
+
+  /* ── 현장 일지 ── */
+  .log{padding:15px;margin-bottom:12px}
+  .log-top{display:flex;align-items:center;gap:7px}
+  .log-day{font-size:10.5px;font-weight:900;color:#fff;background:var(--primary);border-radius:6px;padding:3px 8px;letter-spacing:.2px;white-space:nowrap}
+  .log-tag{font-size:10.5px;font-weight:700;color:var(--accent-dark);background:#ecfdf5;border-radius:20px;padding:3px 8px;white-space:nowrap}
+  .log-title{margin-top:8px;font-size:15.5px;font-weight:900;letter-spacing:-.4px;line-height:1.35}
+  .log-body{margin-top:6px;font-size:12.5px;line-height:1.72;color:#475569}
+  .log-body b{color:#1e293b;font-weight:800}
+  .photos{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px}
+  .photos.one{grid-template-columns:1fr}
+  .photos.one .ph{aspect-ratio:4/3}
+  .ph{position:relative;border-radius:10px;overflow:hidden;background:#e2e8f0;aspect-ratio:1/1;cursor:zoom-in;border:1px solid rgba(15,23,42,.05)}
+  .ph img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+  .ph:active img{transform:scale(1.02)}
+  .ph .cap{position:absolute;left:0;right:0;bottom:0;padding:14px 7px 5px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.62));color:#fff;font-size:9.5px;font-weight:700;letter-spacing:-.2px;line-height:1.3}
+  .ph .zoom{position:absolute;right:5px;top:5px;width:20px;height:20px;border-radius:6px;background:rgba(15,23,42,.5);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center}
+
+  /* ── 자재 ── */
+  .spec-banner{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:11px 13px;font-size:11.5px;line-height:1.62;color:#065f46;margin-bottom:11px}
+  .spec-banner b{color:#047857}
+  .spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .spec{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 3px 10px rgba(15,23,42,.04)}
+  .spec .im{position:relative;aspect-ratio:4/3;background:#eef2f7;cursor:zoom-in}
+  .spec .im img{width:100%;height:100%;object-fit:cover}
+  .spec .tag{position:absolute;left:6px;top:6px;background:rgba(15,23,42,.66);color:#fff;font-size:9px;font-weight:800;border-radius:5px;padding:2px 6px;letter-spacing:-.1px}
+  .spec .txt{padding:8px 9px 10px}
+  .spec .txt b{display:block;font-size:11.8px;font-weight:900;letter-spacing:-.3px;line-height:1.35}
+  .spec .txt span{display:block;margin-top:2px;font-size:10px;color:var(--muted);line-height:1.45}
+  .spec .ok{display:inline-flex;align-items:center;gap:3px;margin-top:5px;font-size:9px;font-weight:900;color:#047857}
+  .safe{display:flex;gap:11px;align-items:center;margin-top:10px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+  .safe img{width:64px;height:64px;object-fit:cover;border-radius:9px;flex:0 0 auto}
+  .safe .t b{display:block;font-size:12.5px;font-weight:900;letter-spacing:-.3px}
+  .safe .t span{display:block;margin-top:2px;font-size:10.5px;color:var(--muted);line-height:1.5}
+  .spec-note{margin-top:10px;font-size:10.5px;color:var(--muted);line-height:1.6}
+
+  /* ── CTA ── */
+  .cta{margin:26px 0 0;background:linear-gradient(160deg,#16295c,#1e3a8a 60%,#1d4ed8);color:#fff;padding:26px 20px 22px;text-align:center}
+  .cta .line{font-size:19px;font-weight:900;line-height:1.45;letter-spacing:-.6px}
+  .cta .line em{font-style:normal;color:#6ee7b7}
+  .btn-call{display:flex;align-items:center;justify-content:center;gap:7px;margin:16px auto 0;max-width:340px;background:#fff;color:var(--primary);border-radius:12px;padding:14px 16px;font-size:15px;font-weight:900;letter-spacing:-.2px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+  .btn-call:active{transform:translateY(1px)}
+  .addr{margin-top:14px;font-size:11px;line-height:1.7;color:#bfdbfe}
+  .addr b{color:#fff;font-weight:800}
+  .foot{padding:12px 20px 26px;background:#0f1f45;color:#94a3b8;font-size:10px;line-height:1.6;text-align:center}
+  .foot b{color:#cbd5e1}
+
+  /* ── 라이트박스 ── */
+  .lb{position:fixed;inset:0;z-index:100;background:rgba(8,15,32,.94);display:none;align-items:center;justify-content:center;padding:14px}
+  .lb.open{display:flex}
+  .lb-fig{max-width:640px;width:100%;text-align:center}
+  .lb img{width:100%;max-height:76vh;object-fit:contain;border-radius:8px;margin:0 auto}
+  .lb-cap{margin-top:10px;color:#e2e8f0;font-size:12.5px;line-height:1.5}
+  .lb-count{margin-top:4px;color:#94a3b8;font-size:11px;font-weight:700}
+  .lb-x{position:absolute;right:12px;top:10px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center}
+  .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center}
+  .lb-prev{left:10px}.lb-next{right:10px}
+  @media (max-width:360px){.lb-nav{width:36px;height:36px;font-size:17px}}
+  @media (min-width:561px){body{border-radius:0}.hero{padding-top:28px}}
+</style>
+</head>
+<body>
+
+<!-- 상단 바 -->
+<header class="topbar">
+  <div class="logo">MAISON <span>PLUS</span></div>
+  <div class="sample-chip">예시 화면 (SAMPLE)</div>
+</header>
+
+<div class="notice">
+  <span class="i">ⓘ</span>
+  <div>아래 일지와 사진은 <b>실제 고객님 댁이 아닌 예시 화면</b>입니다. 주소·연락처·계약 금액은 표시되지 않습니다.</div>
+</div>
+
+<!-- 히어로 -->
+<section class="hero">
+  <span class="eyebrow">MAISON PLUS · 고객 전용 현장 공유 앱 (예시)</span>
+  <h1>우리 집 공사,<br>매일 <em>사진과 기록으로.</em></h1>
+  <p class="lede">착공부터 완공까지, 매일의 공정과 확정 자재를 링크 하나로 투명하게 공유합니다. 궁금할 때 열어 보면 오늘 어디까지 왔는지 그대로 보입니다.</p>
+  <div class="owner"><span class="num">30년</span>경력 대표 김성수 직접 현장 관리</div>
+  <p class="hero-subject">대전 30평대 아파트 리모델링 · 공유 앱 예시 (SAMPLE)</p>
+</section>
+
+<!-- 진행 카드 -->
+<div class="wrap">
+  <div class="progress">
+    <div class="pg-top">
+      <span class="pg-label">현재 공정</span>
+      <span class="pg-day">총 15일 일정</span>
+    </div>
+    <div class="pg-title"><b>73</b>%</div>
+    <div class="pg-stage"><b style="color:#1e3a8a">11일차 진행 중</b> · 도배 마감 → 강마루 순서</div>
+    <div class="bar"><i id="bar" data-w="73%"></i></div>
+    <div class="pg-foot"><span>착공 <b>D+11</b></span><span>인도까지 <b>4일</b> 남음</span></div>
+  </div>
+
+  <div class="facts">
+    <div class="fact"><b>15일</b><span>표준 공정</span></div>
+    <div class="fact"><b>매일</b><span>사진 일지</span></div>
+    <div class="fact"><b>확정</b><span>자재 스펙</span></div>
+  </div>
+
+  <div class="showcase">
+    <div class="ph" data-full="images/materials/hb_living_light.jpg" data-cap="거실 전경 · 마감 예시 (30평대 리모델링)">
+      <img src="images/materials/hb_living_light.jpg" alt="마감을 마친 거실 전경과 새 창호, LED 매립등" loading="lazy">
+      <span class="zoom">⌕</span><span class="cap">거실 전경 · 완공 예시</span>
+    </div>
+  </div>
+</div>
+
+<!-- 공정 타임라인 -->
+<section class="sec" id="schedule">
+  <div class="sec-head">
+    <div>
+      <div class="sec-kicker">Schedule</div>
+      <div class="sec-title">공정·일정</div>
+    </div>
+    <div class="sec-desc">15일 공정을<br>단계별로</div>
+  </div>
+  <div class="card timeline">
+
+    <div class="step done" onclick="toggleStep(this)">
+      <span class="dot"></span>
+      <div class="step-top"><span class="step-day">1–2일차</span><span class="step-t">철거 · 설비</span><span class="chip done">완료</span></div>
+      <div class="step-detail">가구 반출과 욕실 철거, 전기·수도 배관 정리까지. 소음이 큰 구간은 하루 전에 미리 알려 드립니다.</div>
+      <span class="more">자세히 +</span>
+    </div>
+
+    <div class="step done" onclick="toggleStep(this)">
+      <span class="dot"></span>
+      <div class="step-top"><span class="step-day">3일차</span><span class="step-t">창호 교체</span><span class="chip done">완료</span></div>
+      <div class="step-detail">KCC 로이유리 3중창으로 교체했습니다. 외부 소음과 단열을 함께 잡는 구간이라 창틀 수평과 실리콘 마감을 특히 확인합니다.</div>
+      <span class="more">자세히 +</span>
+    </div>
+
+    <div class="step done" onclick="toggleStep(this)">
+      <span class="dot"></span>
+      <div class="step-top"><span class="step-day">4–5일차</span><span class="step-t">목공</span><span class="chip done">완료</span></div>
+      <div class="step-detail">천장 몰딩, 문틀, 벽체 보강과 중문 가벽. 문이 닫히는 소리와 틈까지 맞춰 두면 나중에 손볼 일이 줄어듭니다.</div>
+      <span class="more">자세히 +</span>
+    </div>
+
+    <div class="step done" onclick="toggleStep(this)">
+      <span class="dot"></span>
+      <div class="step-top"><span class="step-day">6–9일차</span><span class="step-t">욕실 · 타일</span><span class="chip done">완료</span></div>
+      <div class="step-detail">방수 2회, 벽·바닥 타일, 메지와 실리콘 마감. 물 빠짐 구배와 배수 위치를 잡고 나서 타일을 올립니다.</div>
+      <span class="more">자세히 +</span>
+    </div>
+
+    <div class="step done" onclick="toggleStep(this)">
+      <span class="dot"></span>
+      <div class="step-top"><span class="step-day">10일차</span><span class="step-t">도장 · 필름</span><span class="chip done">완료</span></div>
+      <div class="step-detail">발코니 수성 도장과 현관·문틀 필름 마감. 모서리와 이음매처럼 눈에 잘 띄는 곳부터 다시 봅니다.</div>
+      <span class="more">자세히 +</span>
+    </div>
+
+    <div class="step now open" onclick="toggleStep(this)">
+      <span class="dot"></span>
+      <div class="step-top"><span class="step-day">11–13일차</span><span class="step-t">도배 · 마루</span><span class="chip now">진행 중 · 73%</span></div>
+      <div class="step-detail">바탕 초배 후 실크벽지, 이어서 강마루 시공. 걸레받이와 문선 라인을 맞춰 마감하면 벽과 바닥 경계가 깔끔하게 떨어집니다.</div>
+      <span class="more">자세히 +</span>
+    </div>
+
+    <div class="step" onclick="toggleStep(this)">
+      <span class="dot"></span>
+      <div class="step-top"><span class="step-day">14일차</span><span class="step-t">조명 · 가구</span><span class="chip todo">예정</span></div>
+      <div class="step-detail">LED 매립등·스위치·콘센트 마감, 싱크대와 붙박이장 설치. 가구 문짝 간격과 높낮이를 마지막에 다시 조정합니다.</div>
+      <span class="more">자세히 +</span>
+    </div>
+
+    <div class="step" onclick="toggleStep(this)">
+      <span class="dot"></span>
+      <div class="step-top"><span class="step-day">15일차</span><span class="step-t">준공 청소 · 인수인계</span><span class="chip todo">예정</span></div>
+      <div class="step-detail">전문 입주청소 후 대표가 직접 최종 점검하고, 고객님과 함께 하나씩 확인하며 인수인계합니다.</div>
+      <span class="more">자세히 +</span>
+    </div>
+
+    <div class="tl-note">단계를 누르면 그 공정에서 무엇을 확인하는지 펼쳐집니다. 실제 현장에서는 날짜·진행률이 매일 갱신됩니다.</div>
+  </div>
+</section>
+
+<!-- 현장 일지 -->
+<section class="sec" id="log">
+  <div class="sec-head">
+    <div>
+      <div class="sec-kicker">Daily Log</div>
+      <div class="sec-title">현장 일지</div>
+    </div>
+    <div class="sec-desc">대표가 직접<br>기록합니다</div>
+  </div>
+
+  <article class="log card">
+    <div class="log-top"><span class="log-day">D+11</span><span class="log-tag">도배 마감</span></div>
+    <h3 class="log-title">벽지 이음매와 콘센트 주변까지 다시 봤습니다</h3>
+    <p class="log-body">거실과 방 벽지를 모두 올리고, 이음매가 눈에 띄는 곳과 콘센트·스위치 주변을 다시 정리했습니다. 문틀과 몰딩은 테이프로 감싸 두었다가 마감 후 깨끗하게 벗겨 냅니다. 다음은 강마루입니다.</p>
+    <div class="photos">
+      <div class="ph" data-full="images/materials/hb_room_light_full.jpg" data-cap="도배를 마친 방 · LED 매립등과 창호 마감">
+        <img src="images/materials/hb_room_light_full.jpg" alt="도배를 마친 방의 벽면과 LED 매립등, 새 창호" loading="lazy">
+        <span class="zoom">⌕</span><span class="cap">도배 마감 · 방</span>
+      </div>
+      <div class="ph" data-full="images/materials/hb_skirting.jpg" data-cap="걸레받이와 문선 라인을 맞춘 마감">
+        <img src="images/materials/hb_skirting.jpg" alt="걸레받이와 문선을 따라 깔끔하게 마감된 벽과 바닥 경계" loading="lazy">
+        <span class="zoom">⌕</span><span class="cap">걸레받이 마감</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="log card">
+    <div class="log-top"><span class="log-day">D+9</span><span class="log-tag">욕실 마감</span></div>
+    <h3 class="log-title">샤워 파티션과 세면기, 자리부터 다시 맞췄습니다</h3>
+    <p class="log-body">브론즈 샤워 파티션을 달고 물이 밖으로 새지 않는지 확인했습니다. 반다리 세면기는 벽 속 배관 위치에 맞춰 높이를 잡았고, 수전과 배수도 함께 점검했습니다.</p>
+    <div class="photos">
+      <div class="ph" data-full="images/materials/hb_shower_partition.jpg" data-cap="브론즈 샤워 파티션 · 욕실 타일 마감">
+        <img src="images/materials/hb_shower_partition.jpg" alt="브론즈 샤워 파티션과 타일, 세면기와 변기가 설치된 욕실" loading="lazy">
+        <span class="zoom">⌕</span><span class="cap">샤워 파티션</span>
+      </div>
+      <div class="ph" data-full="images/materials/hb_bath_cab_living.jpg" data-cap="반다리 벽걸이 세면기와 수전">
+        <img src="images/materials/hb_bath_cab_living.jpg" alt="벽걸이 세면기와 수전, 거울과 수납장이 설치된 욕실" loading="lazy">
+        <span class="zoom">⌕</span><span class="cap">세면기 · 수전</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="log card">
+    <div class="log-top"><span class="log-day">D+3</span><span class="log-tag">창호 교체</span></div>
+    <h3 class="log-title">로이유리 3중창, 창틀 수평부터 잡았습니다</h3>
+    <p class="log-body">기존 샷시를 걷어내고 새 창호를 앉혔습니다. 창틀 수평과 단열재 충진, 안쪽 실리콘까지 마쳐야 겨울에 결로가 생기지 않습니다. 철거 소음이 큰 날은 미리 알려 드렸습니다.</p>
+    <div class="photos one">
+      <div class="ph" data-full="images/materials/hb_living_window.jpg" data-cap="KCC 로이유리 3중창 · 거실 창호">
+        <img src="images/materials/hb_living_window.jpg" alt="새로 교체한 거실 창호와 발코니, LED 매립등" loading="lazy">
+        <span class="zoom">⌕</span><span class="cap">거실 창호</span>
+      </div>
+    </div>
+  </article>
+  <p class="hint">📷 사진을 누르면 크게 볼 수 있습니다</p>
+</section>
+
+<!-- 확정 자재 -->
+<section class="sec" id="spec">
+  <div class="sec-head">
+    <div>
+      <div class="sec-kicker">Materials</div>
+      <div class="sec-title">확정 자재</div>
+    </div>
+    <div class="sec-desc">모델명·사진까지<br>계약 전 확정</div>
+  </div>
+
+  <div class="spec-banner"><b>우리 집에 들어가는 자재는 이름과 사진으로 남깁니다.</b><br>공사 중 바뀌면 바뀐 이유까지 같이 공유합니다. 견적서에 적힌 자재가 현장에서 다른 것으로 바뀌는 일이 없도록, 확정된 사양 그대로 시공합니다.</div>
+
+  <div class="spec-grid">
+    <div class="spec">
+      <div class="im" data-full="images/materials/hb_living_window.jpg" data-cap="KCC 로이유리 3중창 · 창호">
+        <img src="images/materials/hb_living_window.jpg" alt="KCC 로이유리 3중창 창호" loading="lazy"><span class="tag">창호</span>
+      </div>
+      <div class="txt"><b>KCC 로이유리 3중창</b><span>단열·소음 이중 마감</span><span class="ok">✓ 확정</span></div>
+    </div>
+    <div class="spec">
+      <div class="im" data-full="images/materials/hb_flooring.jpg" data-cap="강마루 · 거실 바닥 마감">
+        <img src="images/materials/hb_flooring.jpg" alt="문선을 따라 시공된 강마루 바닥" loading="lazy"><span class="tag">바닥</span>
+      </div>
+      <div class="txt"><b>강마루</b><span>걸레받이 라인 맞춤 시공</span><span class="ok">✓ 확정</span></div>
+    </div>
+    <div class="spec">
+      <div class="im" data-full="images/materials/hb_jungmun_full.jpg" data-cap="3연동 모루유리 중문">
+        <img src="images/materials/hb_jungmun_full.jpg" alt="모루유리를 넣은 3연동 중문" loading="lazy"><span class="tag">중문</span>
+      </div>
+      <div class="txt"><b>3연동 모루유리 중문</b><span>현관 앞 빛과 시선 정리</span><span class="ok">✓ 확정</span></div>
+    </div>
+    <div class="spec">
+      <div class="im" data-full="images/materials/hb_shower_partition.jpg" data-cap="브론즈 샤워 파티션">
+        <img src="images/materials/hb_shower_partition.jpg" alt="브론즈 샤워 파티션" loading="lazy"><span class="tag">욕실</span>
+      </div>
+      <div class="txt"><b>브론즈 샤워 파티션</b><span>물튀김·냉기 차단</span><span class="ok">✓ 확정</span></div>
+    </div>
+    <div class="spec">
+      <div class="im" data-full="images/materials/hb_sink_bowl.jpg" data-cap="주방 싱크볼과 수전">
+        <img src="images/materials/hb_sink_bowl.jpg" alt="주방 싱크볼과 수전" loading="lazy"><span class="tag">주방</span>
+      </div>
+      <div class="txt"><b>싱크볼 · 수전</b><span>상판 타공 전 위치 확인</span><span class="ok">✓ 확정</span></div>
+    </div>
+    <div class="spec">
+      <div class="im" data-full="images/materials/hb_room_light_full.jpg" data-cap="실크벽지 도배 마감">
+        <img src="images/materials/hb_room_light_full.jpg" alt="실크벽지로 마감한 방" loading="lazy"><span class="tag">도배</span>
+      </div>
+      <div class="txt"><b>실크벽지 · 초배</b><span>바탕 초배 후 정배</span><span class="ok">✓ 확정</span></div>
+    </div>
+  </div>
+
+  <div class="safe">
+    <img src="images/materials/hb_extinguisher.jpg" alt="주방 상부 수납 안에 설치된 자동확산소화기" loading="lazy">
+    <div class="t"><b>자동확산소화기 — 눈에 안 띄는 안전</b><span>주방 상부에 설치해 열을 감지하면 스스로 작동합니다. 손님은 몰라도, 집주인에게는 꼭 필요한 디테일.</span></div>
+  </div>
+  <p class="spec-note">※ 예시 화면입니다. 실제 자재는 견적·계약서에 적힌 모델명과 사진으로 확정하며, 금액은 공유 화면에 표시하지 않습니다.</p>
+</section>
+
+<!-- CTA -->
+<footer class="cta" id="contact">
+  <p class="line">우리 집 공사도<br><em>이렇게 매일 기록으로</em> 남습니다.</p>
+  <a class="btn-call" href="tel:0425343007">☎ 042-534-3007 전화 문의</a>
+  <p class="addr"><b>메종플러스 인테리어</b><br>대전 중구 유천로 95-1 · 30년 경력 대표 김성수</p>
+</footer>
+<div class="foot">
+  <b>이 화면은 홍보용 예시(SAMPLE)입니다.</b><br>실제 고객님의 주소·연락처·계약 금액은 공유 화면에 표시되지 않습니다.<br>© 메종플러스 인테리어
+</div>
+
+<!-- 라이트박스 -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <button class="lb-x" onclick="closeLb()" aria-label="닫기">✕</button>
+  <button class="lb-nav lb-prev" onclick="moveLb(-1)" aria-label="이전 사진">‹</button>
+  <button class="lb-nav lb-next" onclick="moveLb(1)" aria-label="다음 사진">›</button>
+  <figure class="lb-fig">
+    <img id="lbImg" src="" alt="">
+    <figcaption class="lb-cap" id="lbCap"></figcaption>
+    <div class="lb-count" id="lbCount"></div>
+  </figure>
+</div>
+
+<script>
+  // 진행 바 애니메이션
+  window.addEventListener('load', function () {
+    var bar = document.getElementById('bar');
+    if (bar) setTimeout(function () { bar.style.width = bar.dataset.w || '73%'; }, 220);
+  });
+
+  // 타임라인 단계 펼치기
+  function toggleStep(el) {
+    el.classList.toggle('open');
+  }
+
+  // 사진 확대
+  var gallery = [], cur = 0;
+  document.querySelectorAll('[data-full]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      gallery = Array.prototype.slice.call(document.querySelectorAll('[data-full]'));
+      cur = gallery.indexOf(el);
+      openLb();
+    });
+  });
+  function openLb() {
+    var el = gallery[cur]; if (!el) return;
+    document.getElementById('lbImg').src = el.dataset.full;
+    document.getElementById('lbImg').alt = el.dataset.cap || '';
+    document.getElementById('lbCap').textContent = el.dataset.cap || '';
+    document.getElementById('lbCount').textContent = (cur + 1) + ' / ' + gallery.length;
+    document.getElementById('lb').classList.add('open');
+    document.body.classList.add('lock');
+  }
+  function closeLb() {
+    document.getElementById('lb').classList.remove('open');
+    document.body.classList.remove('lock');
+  }
+  function moveLb(d) {
+    if (!gallery.length) return;
+    cur = (cur + d + gallery.length) % gallery.length;
+    openLb();
+  }
+  document.getElementById('lb').addEventListener('click', function (e) {
+    if (e.target === this) closeLb();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!document.getElementById('lb').classList.contains('open')) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') moveLb(-1);
+    if (e.key === 'ArrowRight') moveLb(1);
+  });
+
+  // 스와이프
+  (function () {
+    var x0 = null, lb = document.getElementById('lb');
+    lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 45) moveLb(dx < 0 ? 1 : -1);
+      x0 = null;
+    }, { passive: true });
+  })();
+</script>
+</body>
+</html>
