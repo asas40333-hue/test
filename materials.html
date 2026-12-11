@@ -411,14 +411,19 @@
 const CATS = ['현관·도어','창호·유리','벽지·바닥','욕실','주방·싱크대','전기·조명·기타'];
 const LS_KEY = 'mp_materials_v1';
 const PHOTO_FILL_V = 1;   // 기본 목록 사진 자동 채움 판(버전)
-const DEFAULT_SYNC_V = 2; // 기본 목록(한빛·다모아) 스펙·사진을 새 기준으로 맞추는 판(버전)
+const DEFAULT_SYNC_V = 3; // 기본 목록(한빛·다모아) 스펙·사진을 새 기준으로 맞추는 판(버전)
 let baselineUpdatedN = 0;  // 이번 실행에서 새 기준으로 맞춘 기본 항목 수
+let baselineRemovedN = 0;  // 이번 실행에서 기본 목록에서 덜어낸 항목 수
+/* 기본 목록에서 빼는 품목 — 사용자가 사진·내용을 직접 바꾼 품목은 남긴다 */
+const REMOVED_DEFAULTS = [
+  { cat:'주방·싱크대', name:'싱크대 거름망', brand:'한샘 프리미엄 올스텐 304', spec:'외경 134~145mm 겸용', note:'12/8 주문 · 12/10 현장 도착', status:'확정' }
+];
 const APP_TAG = 'mp-materials';
 
 /* ── 한빛 기준 목록 (검증된 확정 자재) ── */
 const HANBIT = [
   /* 현관·도어 */
-  {cat:'현관·도어', name:'현관 방화문 · 문틀 필름', brand:'현대 L&C 보닥', spec:'S209 그레이 · 무광 솔리드', note:'11/26~27 시공 완료 · 현관문 안쪽과 문틀·현관문선까지 S209', img:'images/materials/cat_film_s179_s209.jpg', status:'확정'},
+  {cat:'현관·도어', name:'현관 방화문 · 문틀 필름', brand:'현대 L&C 보닥', spec:'S209 그레이 · 무광 솔리드', note:'11/26~27 시공 완료 · 현관문 안쪽과 문틀·현관문선까지 S209', img:'images/materials/film_s209.jpg', status:'확정'},
   {cat:'현관·도어', name:'현관 도어락', brand:'삼성 / 직방 (ZIGBANG)', spec:'SHP-DP740 · 푸시풀 (밀고 당기기)', note:'11/25 추가 확정(추가 25만 원) · 11/26 설치', img:'images/cat_doorlock_dp740.jpg', status:'확정'},
   {cat:'현관·도어', name:'현관 중문', brand:'윈앤도어', spec:'초슬림 3연동 중문', note:'12/7 시공 완료 · 장부 반영 830,000원(VAT 별도)', img:'images/materials/hb_jungmun_full.jpg', status:'확정'},
   {cat:'현관·도어', name:'실내 방문 (방·욕실문)', brand:'ABS 민자 도어', spec:'민자 매트 화이트 · 두께·규격 현장 확인', note:'12/7 시공 완료 · 방문틀 필름 S179(기성 방문도 같은 색) · 제조사(영림/예림 계열) 최종 확인 필요', img:'images/materials/hb_room_door_full.jpg', status:'확정'},
@@ -438,7 +443,7 @@ const HANBIT = [
   {cat:'벽지·바닥', name:'벽지 (거실·주방·침실)', brand:'서울벽지 카라 (KARA)', spec:'2347-3 뉴트럴 그레이 · 실크벽지', note:'11/30~12/1 도배 · 거래처 직공급 사양', img:'images/cat_wallpaper_kara2347.jpg', status:'확정'},
   {cat:'벽지·바닥', name:'천장 도배', brand:'실크 화이트 (무광)', spec:'무광 화이트 · 조명 반사 줄인 마감', note:'11/30~12/1 도배 · 브랜드·품번 미기재', img:'', status:'확정'},
   {cat:'벽지·바닥', name:'바닥재 (강마루)', brand:'', spec:'7.5T × 165 × 1205mm · 플레인오크', note:'11/25 장판 2.7T → 강마루 변경(추가 150만 원) · 거실·주방·침실 전체 · 색상 플레인오크(브랜드명은 견적서 기준 미표기)', img:'images/materials/hb_flooring_wide.jpg', status:'확정'},
-  {cat:'벽지·바닥', name:'문틀 · 파티션 · 샤시 문선 필름', brand:'현대 L&C 보닥', spec:'S179 · 무광 솔리드', note:'방문틀·현관 파티션 필름 마감·샤시 문선·붙박이장 문틀까지 전체 S179 · 11/26~27 시공', img:'images/materials/cat_film_s179_s209.jpg', status:'확정', old:['벽지·바닥|문틀 · 파티션 필름']},
+  {cat:'벽지·바닥', name:'문틀 · 파티션 · 샤시 문선 필름', brand:'현대 L&C 보닥', spec:'S179 아이보리 · 무광 솔리드', note:'방문틀·현관 파티션 필름 마감·샤시 문선·붙박이장 문틀까지 전체 S179 · 11/26~27 시공', img:'images/materials/film_s179.jpg', status:'확정', old:['벽지·바닥|문틀 · 파티션 필름']},
   {cat:'벽지·바닥', name:'몰딩 · 걸레받이', brand:'슬림 평몰딩', spec:'화이트 12mm', note:'장식 뺀 직선 마감 · 시공 사양 최종 확인', img:'images/materials/hb_skirting.jpg', status:'협의'},
 
   /* 욕실 */
@@ -466,10 +471,9 @@ const HANBIT = [
   {cat:'주방·싱크대', name:'싱크대 상판', brand:'인조대리석 F-304', spec:'레이니스카이 · 싱크대·아일랜드 상판', note:'11/26 샘플 확정 · 이음새 최소화', img:'images/mat_top_f304.jpg', status:'확정'},
   {cat:'주방·싱크대', name:'싱크볼 (개수대)', brand:'백조씽크 (BAEKJO)', spec:'콰이어트 860 엠보 · 사각볼', note:'11/26 확정 · 엠보 무늬로 긁힘·물자국 덜 보임', img:'images/materials/hb_sink_bowl.jpg', status:'확정'},
   {cat:'주방·싱크대', name:'주방 수전', brand:'SK6004', spec:'폭포형 토수구 · 3단 절수 카트리지 · STS304', note:'11/26 확정 · 사각볼에 맞춤', img:'images/materials/hb_kitchen_faucet.jpg', status:'확정'},
-  {cat:'주방·싱크대', name:'후드', brand:'MSYS NEW 하이드 빌트인 후드 600 (HDB-MSHD63M)', spec:'상부장 매립형 · 폭 600mm · 스테인리스', note:'11/26 확정 · 카라 전동댐퍼 + 덕트 레듀샤(오정동 대전닥트)', img:'images/materials/hb_hood.jpg', status:'확정'},
+  {cat:'주방·싱크대', name:'후드', brand:'MSYS NEW 하이드 빌트인 후드 600 (HDB-MSHD63M)', spec:'상부장 매립형 · 폭 600mm · 스테인리스', note:'11/26 확정 · 카라 전동댐퍼 + 덕트 레듀샤(오정동 대전닥트)', img:'images/materials/hb_hood_official.jpg', status:'확정'},
   {cat:'주방·싱크대', name:'아일랜드 상판 매립 콘센트', brand:'', spec:'2구 · 팝업형 아님', note:'11/26 확정 · 상판에 매립', img:'', status:'확정'},
   {cat:'주방·싱크대', name:'주방 벽 타일', brand:'장인타일위생기 (6) 사하라 화이트', spec:'300×600 · 주방 벽', note:'11/17 확정', img:'images/cat_tile_sahara_white.jpg', status:'확정'},
-  {cat:'주방·싱크대', name:'싱크대 거름망', brand:'한샘 프리미엄 올스텐 304', spec:'외경 134~145mm 겸용', note:'12/8 주문 · 12/10 현장 도착', img:'', status:'확정'},
   {cat:'주방·싱크대', name:'붙박이장 · 신발장 문짝', brand:'45 듄그레이 (ASA)', spec:'안방·중방·입구방 붙박이장 · 신발장 하부 150mm 띄움+간접등 · 창고문', note:'12/2 설치 · 방 2칸은 기존 틀 철거 후 새 틀 · 붙박이장 문틀 필름 S179', img:'images/materials/hb_wardrobe_full.jpg', status:'확정'},
   {cat:'주방·싱크대', name:'주방 평판등', brand:'', spec:'고객 협의 후 확정', note:'아직 미정 — 상담 시 선택', img:'', status:'예정'},
 
@@ -536,7 +540,8 @@ function fillMissingPhotos(s){
 /* 기본 목록 맞추기 — 앱을 새로 배포하면 한빛·다모아 기본 목록을 새 기준(S179 필름·브론즈 샤워 파티션·새 사진)으로 맞춘다.
    · 한빛·다모아 기본 목록의 기본 품목만 바꾼다. 사용자가 만든 현장과 직접 추가한 품목은 그대로 둔다.
    · 사용자가 기기에서 직접 올린 사진(data:)은 지우지 않는다.
-   · 예전 이름으로 저장된 품목(거실 욕조 → 거실 샤워 파티션 등)도 HANBIT의 old 목록으로 찾아 함께 바꾼다. */
+   · 예전 이름으로 저장된 품목(거실 욕조 → 거실 샤워 파티션 등)도 HANBIT의 old 목록으로 찾아 함께 바꾼다.
+   · v3: 필름 사진을 S209·S179로 나누고, 후드 사진을 제품 사진으로 바꾸고, 기본 품목 '싱크대 거름망’을 덜어낸다. */
 function syncBaseline(s){
   if((s.defaultSyncV||0) >= DEFAULT_SYNC_V) return s;
   const byName = new Map();
@@ -548,6 +553,15 @@ function syncBaseline(s){
     || /한빛아파트 129동 1406호/.test(st.name||'') || /다모아아파트 111동/.test(st.name||'');
   s.sites.forEach(st=>{
     if(!isPreset(st)) return;
+    /* 기본 목록에서 뺀 품목은 사용자가 손대지 않은 것만 덜어낸다(직접 올린 사진·고친 내용이 있으면 남김) */
+    st.items = (st.items||[]).filter(it=>{
+      const r = REMOVED_DEFAULTS.find(x=>x.cat===it.cat && x.name===it.name);
+      if(!r) return true;
+      const untouched = !/^data:/.test(it.img||'')
+        && (it.brand||'')===r.brand && (it.spec||'')===r.spec;
+      if(untouched){ baselineRemovedN++; return false; }
+      return true;
+    });
     (st.items||[]).forEach(it=>{
       const base = byName.get(it.cat+'|'+it.name);
       if(!base) return;
@@ -1011,7 +1025,12 @@ document.addEventListener('keydown', e=>{
 state = load();
 render();
 save();
-if(baselineUpdatedN) toast('자재 기준을 새 내용(S179 필름 · 브론즈 샤워 파티션)으로 맞췄습니다');
+if(baselineUpdatedN || baselineRemovedN){
+  const parts = [];
+  if(baselineUpdatedN) parts.push('사진·내용');
+  if(baselineRemovedN) parts.push(`기본 품목 ${baselineRemovedN}개 정리(싱크대 거름망)`);
+  toast(`자재 기준을 새 내용(${parts.join(' · ')})으로 맞췄습니다`);
+}
 </script>
 </body>
 </html>
