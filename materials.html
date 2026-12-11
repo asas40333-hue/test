@@ -411,12 +411,14 @@
 const CATS = ['현관·도어','창호·유리','벽지·바닥','욕실','주방·싱크대','전기·조명·기타'];
 const LS_KEY = 'mp_materials_v1';
 const PHOTO_FILL_V = 1;   // 기본 목록 사진 자동 채움 판(버전)
-const DEFAULT_SYNC_V = 3; // 기본 목록(한빛·다모아) 스펙·사진을 새 기준으로 맞추는 판(버전)
+const DEFAULT_SYNC_V = 4; // 기본 목록(한빛·다모아) 스펙·사진을 새 기준으로 맞추는 판(버전)
 let baselineUpdatedN = 0;  // 이번 실행에서 새 기준으로 맞춘 기본 항목 수
 let baselineRemovedN = 0;  // 이번 실행에서 기본 목록에서 덜어낸 항목 수
 /* 기본 목록에서 빼는 품목 — 사용자가 사진·내용을 직접 바꾼 품목은 남긴다 */
 const REMOVED_DEFAULTS = [
-  { cat:'주방·싱크대', name:'싱크대 거름망', brand:'한샘 프리미엄 올스텐 304', spec:'외경 134~145mm 겸용', note:'12/8 주문 · 12/10 현장 도착', status:'확정' }
+  { cat:'주방·싱크대', name:'싱크대 거름망', brand:'한샘 프리미엄 올스텐 304', spec:'외경 134~145mm 겸용', note:'12/8 주문 · 12/10 현장 도착', status:'확정' },
+  { cat:'현관·도어', name:'현관문 철물', brand:'', spec:'도어체크 · 안전고리 · 말발굽 · 우유 투입구 마개 · 파킹', note:'11/26 교체 완료 · 제품명 미기재(현장 확인)', status:'확정' },
+  { cat:'주방·싱크대', name:'주방 평판등', brand:'', spec:'고객 협의 후 확정', note:'아직 미정 — 상담 시 선택', status:'예정' }
 ];
 const APP_TAG = 'mp-materials';
 
@@ -429,7 +431,6 @@ const HANBIT = [
   {cat:'현관·도어', name:'실내 방문 (방·욕실문)', brand:'ABS 민자 도어', spec:'민자 매트 화이트 · 두께·규격 현장 확인', note:'12/7 시공 완료 · 방문틀 필름 S179(기성 방문도 같은 색) · 제조사(영림/예림 계열) 최종 확인 필요', img:'images/materials/hb_room_door_full.jpg', status:'확정'},
   {cat:'현관·도어', name:'방문 손잡이', brand:'도무스 (DOMUS) 711', spec:'무광 샴페인 골드', note:'11/25 고객 확정 색상 · 12/7 설치', img:'images/mat_door_handle.jpg', status:'확정'},
   {cat:'현관·도어', name:'욕실 문턱 도어씰', brand:'BMC 인조대리석', spec:'55×80 · 750mm · 베네치안샌드', note:'거실·안방 욕실 2개 · 11/19 시공', img:'images/cat_bmc_sill_venetian.jpg', status:'확정'},
-  {cat:'현관·도어', name:'현관문 철물', brand:'', spec:'도어체크 · 안전고리 · 말발굽 · 우유 투입구 마개 · 파킹', note:'11/26 교체 완료 · 제품명 미기재(현장 확인)', img:'images/materials/hb_door_hw.jpg', status:'확정'},
 
   /* 창호·유리 */
   {cat:'창호·유리', name:'창호 (샷시 전면 교체)', brand:'LX지인 뷰프레임 (ViewFrame)', spec:'슬림 프레임 · 고단열·기밀 · 발코니 1:2:1 · 방·주방 정 2짝', note:'11/13 실측 확정 · 11/18 철거·시공 완료', img:'images/cat_window_viewframe.jpg', status:'확정'},
@@ -475,12 +476,11 @@ const HANBIT = [
   {cat:'주방·싱크대', name:'아일랜드 상판 매립 콘센트', brand:'', spec:'2구 · 팝업형 아님', note:'11/26 확정 · 상판에 매립', img:'', status:'확정'},
   {cat:'주방·싱크대', name:'주방 벽 타일', brand:'장인타일위생기 (6) 사하라 화이트', spec:'300×600 · 주방 벽', note:'11/17 확정', img:'images/cat_tile_sahara_white.jpg', status:'확정'},
   {cat:'주방·싱크대', name:'붙박이장 · 신발장 문짝', brand:'45 듄그레이 (ASA)', spec:'안방·중방·입구방 붙박이장 · 신발장 하부 150mm 띄움+간접등 · 창고문', note:'12/2 설치 · 방 2칸은 기존 틀 철거 후 새 틀 · 붙박이장 문틀 필름 S179', img:'images/materials/hb_wardrobe_full.jpg', status:'확정'},
-  {cat:'주방·싱크대', name:'주방 평판등', brand:'', spec:'고객 협의 후 확정', note:'아직 미정 — 상담 시 선택', img:'', status:'예정'},
 
   /* 전기·조명·기타 */
   {cat:'전기·조명·기타', name:'거실등', brand:'공간조명', spec:'시스템 LED 거실등 180W 플리커프리 · 6500K · 슬로디 타입', note:'11/26 확정 · 사각 패널 3등 연결형 · 국산', img:'images/materials/hb_living_light_full.jpg', status:'확정'},
   {cat:'전기·조명·기타', name:'방등 (3개)', brand:'공간조명 마오 LED 방등 50W', spec:'6500K · 두께 6.5cm 슬림 · 광확산 아크릴', note:'안방·중방·입구방 각 1개 · 11/26 확정', img:'images/materials/hb_room_light_full.jpg', status:'확정'},
-  {cat:'전기·조명·기타', name:'다운라이트', brand:'엘티움라이팅 3인치 7W', spec:'주백색 4000K · 490lm · 타공 75mm · 플리커프리', note:'식탁 위 3개 + 싱크대 위 6개 · 거실·주방·욕실 공통', img:'images/mat_downlight.jpg', status:'확정'},
+  {cat:'전기·조명·기타', name:'다운라이트 (매립등)', brand:'엘티움라이팅 3인치 7W', spec:'주방 할로겐(매립등) 6개 · 식탁 3인치 매립등 3구 (4000K)', note:'주방 평판등 대신 할로겐 매립등 6개로 시공 · 식탁 위 엘티움 3인치 7W 4000K 3구 · 거실·욕실 다운라이트 공통', img:'images/mat_downlight.jpg', status:'확정', old:['전기·조명·기타|다운라이트']},
   {cat:'전기·조명·기타', name:'인터폰 위 벽등', brand:'공간조명 아이렌 LED 시계 벽등 15W', spec:'플리커프리 · 화이트 & 원목', note:'인터폰 위 벽등 (기존 라바 벽등에서 변경)', img:'images/materials/hb_wall_clock_light.jpg', status:'확정'},
   {cat:'전기·조명·기타', name:'스위치 · 콘센트', brand:'와이드 화이트 배선기구', spec:'넓은 판형 · 무광 화이트', note:'스위치 플레이트 12/8 반영', img:'images/materials/hb_switch.jpg', status:'확정'},
   {cat:'전기·조명·기타', name:'현관 바닥 타일', brand:'장인타일위생기 (6) 에픽 6603', spec:'600×600 · 포세린', note:'11/17 확정 · 현관 145×160cm', img:'images/cat_tile_epic_6603.jpg', status:'확정'},
@@ -541,7 +541,8 @@ function fillMissingPhotos(s){
    · 한빛·다모아 기본 목록의 기본 품목만 바꾼다. 사용자가 만든 현장과 직접 추가한 품목은 그대로 둔다.
    · 사용자가 기기에서 직접 올린 사진(data:)은 지우지 않는다.
    · 예전 이름으로 저장된 품목(거실 욕조 → 거실 샤워 파티션 등)도 HANBIT의 old 목록으로 찾아 함께 바꾼다.
-   · v3: 필름 사진을 S209·S179로 나누고, 후드 사진을 제품 사진으로 바꾸고, 기본 품목 '싱크대 거름망’을 덜어낸다. */
+   · v3: 필름 사진을 S209·S179로 나누고, 후드 사진을 제품 사진으로 바꾸고, 기본 품목 '싱크대 거름망’을 덜어낸다.
+   · v4: 기본 품목 '현관문 철물'·'주방 평판등'을 덜어내고, 다운라이트 항목에 주방 할로겐(매립등) 6개 내용을 반영한다. */
 function syncBaseline(s){
   if((s.defaultSyncV||0) >= DEFAULT_SYNC_V) return s;
   const byName = new Map();
@@ -1028,7 +1029,7 @@ save();
 if(baselineUpdatedN || baselineRemovedN){
   const parts = [];
   if(baselineUpdatedN) parts.push('사진·내용');
-  if(baselineRemovedN) parts.push(`기본 품목 ${baselineRemovedN}개 정리(싱크대 거름망)`);
+  if(baselineRemovedN) parts.push(`기본 품목 ${baselineRemovedN}개 정리`);
   toast(`자재 기준을 새 내용(${parts.join(' · ')})으로 맞췄습니다`);
 }
 </script>
