@@ -421,6 +421,10 @@ const REMOVED_DEFAULTS = [
   { cat:'주방·싱크대', name:'주방 평판등', brand:'', spec:'고객 협의 후 확정', note:'아직 미정 — 상담 시 선택', status:'예정' }
 ];
 const APP_TAG = 'mp-materials';
+/* 사진 파일 이름만 바뀐 경우 — 예전 이름을 쓰는 저장 목록도 새 파일로 바꿔 준다 */
+const RENAMED_IMAGES = {
+  'images/materials/film_s209.jpg': 'images/materials/film_s209_grey.jpg'
+};
 
 /* ── 한빛 기준 목록 (검증된 확정 자재) ── */
 const HANBIT = [
@@ -584,6 +588,17 @@ function syncBaseline(s){
   return s;
 }
 
+/* 이름이 바뀐 사진 경로 맞추기 */
+function fixRenamedImages(s){
+  s.sites.forEach(st=>{
+    (st.items||[]).forEach(it=>{
+      const to = RENAMED_IMAGES[it.img];
+      if(to) it.img = to;
+    });
+  });
+  return s;
+}
+
 function load(){
   try{
     const raw = localStorage.getItem(LS_KEY);
@@ -606,6 +621,7 @@ function load(){
         if(!CATS.includes(s.cat) && s.cat!=='전체') s.cat='전체';
         s.mode = s.mode==='edit' ? 'edit' : 'consult';
         syncBaseline(s);
+        fixRenamedImages(s);
         return fillMissingPhotos(s);
       }
     }
