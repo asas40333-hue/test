@@ -52,7 +52,7 @@
   .sample-chip{flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:.2px;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;border-radius:20px;padding:3px 9px;white-space:nowrap}
 
   /* ── 탭 바 ── */
-  .tabsbar{position:sticky;top:var(--tb);z-index:45;padding:7px 12px 8px;background:rgba(245,247,251,.95);backdrop-filter:saturate(170%) blur(12px);border-bottom:1px solid rgba(226,232,240,.85)}
+  .tabsbar{position:sticky;top:var(--tb);z-index:45;padding:7px 12px 8px;background:rgba(245,247,251,.98);backdrop-filter:saturate(170%) blur(12px);border-bottom:1px solid rgba(226,232,240,.85)}
   .nav-tabs{display:flex;align-items:stretch;gap:4px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:4px;box-shadow:0 4px 14px rgba(15,23,42,.07)}
   .allbtn{flex:0 0 44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:11px;color:#475569;background:#eef2f7;transition:background .18s,color .18s,box-shadow .18s}
   .allbtn .ic{font-size:13px;line-height:1.05}
@@ -651,9 +651,12 @@
   var allBtn = document.getElementById('allBtn');
   var tabsbar = document.getElementById('tabsbar');
 
-  function scrollToBar() {
+  function scrollAfterSwitch(v) {
     var topbar = document.querySelector('.topbar');
-    var y = tabsbar.getBoundingClientRect().top + window.scrollY - (topbar ? topbar.offsetHeight : 0) - 2;
+    var offset = (topbar ? topbar.offsetHeight : 0) + tabsbar.offsetHeight + 4;
+    var target = (v === 'all') ? document.querySelector('main') : document.querySelector('.view.on');
+    if (!target) return;
+    var y = target.getBoundingClientRect().top + window.scrollY - offset;
     window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
   }
 
@@ -680,7 +683,7 @@
         history.replaceState(null, '', single ? '#' + v : location.pathname + location.search);
       } catch (e) {}
     }
-    if (opts.scroll !== false) scrollToBar();
+    if (opts.scroll !== false) scrollAfterSwitch(v);
   }
   window.setView = setView;
 
