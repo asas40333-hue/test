@@ -99,7 +99,8 @@
   .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
   .thumb{position:relative;background:#efe8dd;aspect-ratio:4/3;overflow:hidden;cursor:zoom-in}
   .thumb img{width:100%;height:100%;object-fit:cover}
-  .thumb .none{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#b9b0a2;font-size:12px;font-weight:700;background:repeating-linear-gradient(135deg,#f3ece1,#f3ece1 9px,#eee6d9 9px,#eee6d9 18px)}
+  .thumb .none{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#b9b0a2;font-size:11.5px;font-weight:700;letter-spacing:.02em;background:repeating-linear-gradient(135deg,#f5efe5,#f5efe5 10px,#efe7da 10px,#efe7da 20px)}
+  .thumb.nonebox{aspect-ratio:auto;height:58px;cursor:default}
   .body{padding:13px 14px 15px;display:flex;flex-direction:column;gap:6px;flex:1}
   .chips{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
   .chip{font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:3px 8px;border-radius:6px;border:1px solid transparent}
@@ -201,6 +202,7 @@
     .cards{display:grid!important;grid-template-columns:1fr 1fr!important;gap:3mm!important}
     .card{break-inside:avoid;box-shadow:none;border:.6pt solid #ddd3c3;border-radius:2.5mm;display:block}
     .thumb{aspect-ratio:auto!important;height:30mm;cursor:default}
+    .thumb.nonebox{height:9mm}
     .body{padding:2.2mm 2.6mm 2.6mm;gap:1mm}
     .chip{font-size:6.8pt;padding:.4mm 1.6mm;border-radius:1mm}
     .mat-name{font-size:9.4pt}
@@ -584,7 +586,7 @@ function statusChip(st){
 function cardHtml(it){
   const img = it.img
     ? `<div class="thumb" onclick="zoom('${esc(it.img).replace(/'/g,'%27')}')"><img src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy" onerror="this.parentNode.innerHTML='<div class=&quot;none&quot;>사진 없음</div>'"></div>`
-    : `<div class="thumb"><div class="none">사진 없음</div></div>`;
+    : `<div class="thumb nonebox"><div class="none">사진 준비 중</div></div>`;
   return `<article class="card" data-id="${esc(it.id)}">
     ${img}
     <div class="card-actions edit-only">
