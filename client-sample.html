@@ -56,14 +56,14 @@
   .nav-tabs{display:flex;align-items:stretch;gap:4px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:4px;box-shadow:0 4px 14px rgba(15,23,42,.07)}
   .allbtn{flex:0 0 44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:11px;color:#475569;background:#eef2f7;transition:background .18s,color .18s,box-shadow .18s}
   .allbtn .ic{font-size:13px;line-height:1.05}
-  .allbtn .lb{font-size:9.5px;font-weight:900;letter-spacing:-.3px}
+  .allbtn .lbl{font-size:9.5px;font-weight:900;letter-spacing:-.3px}
   .allbtn.active{background:#dbeafe;color:#1e3a8a;box-shadow:inset 0 0 0 1px #bfdbfe}
   .barsep{width:1px;background:var(--line);margin:7px 1px;flex:0 0 auto}
   .nav-tab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:5px 1px;border-radius:11px;color:#475569;transition:background .18s,color .18s,box-shadow .18s,transform .12s}
   .nav-tab .ic{font-size:14px;line-height:1.1}
-  .nav-tab .lb{font-size:10.5px;font-weight:900;letter-spacing:-.5px;white-space:nowrap}
+  .nav-tab .lbl{font-size:10.5px;font-weight:900;letter-spacing:-.5px;white-space:nowrap}
   .nav-tab.active{background:var(--primary);color:#fff;box-shadow:0 5px 12px rgba(30,58,138,.26)}
-  .nav-tab.active .lb{letter-spacing:-.4px}
+  .nav-tab.active .lbl{letter-spacing:-.4px}
   .nav-tab:active{transform:scale(.97)}
 
   /* ── 보기 전환 ── */
@@ -257,7 +257,7 @@
   @media (max-width:360px){
     .lb-nav{width:36px;height:36px;font-size:17px}
     .allbtn{flex-basis:40px}
-    .nav-tab .lb{font-size:9.8px;letter-spacing:-.6px}
+    .nav-tab .lbl{font-size:9.8px;letter-spacing:-.6px}
     .nav-tab .ic{font-size:13px}
   }
   @media (min-width:561px){body{border-radius:0}.hero{padding-top:28px}}
@@ -290,20 +290,20 @@
 <div class="tabsbar" id="tabsbar">
   <div class="nav-tabs" role="tablist" aria-label="현장 공유 항목 선택">
     <button class="allbtn active" id="allBtn" onclick="setView('all')" aria-pressed="true" title="전체 보기">
-      <span class="ic">▤</span><span class="lb">전체</span>
+      <span class="ic">▤</span><span class="lbl">전체</span>
     </button>
     <span class="barsep" aria-hidden="true"></span>
-    <button class="nav-tab" data-view="schedule" role="tab" aria-selected="false" aria-controls="schedule" onclick="setView('schedule')">
-      <span class="ic">📅</span><span class="lb">일정·공정</span>
+    <button class="nav-tab" data-view="schedule" role="tab" aria-selected="false" aria-controls="schedule" aria-label="일정·공정" onclick="setView('schedule')">
+      <span class="ic">📅</span><span class="lbl">일정·공정</span>
     </button>
-    <button class="nav-tab" data-view="log" role="tab" aria-selected="false" aria-controls="log" onclick="setView('log')">
-      <span class="ic">📸</span><span class="lb">현장 일지</span>
+    <button class="nav-tab" data-view="log" role="tab" aria-selected="false" aria-controls="log" aria-label="현장 일지" onclick="setView('log')">
+      <span class="ic">📸</span><span class="lbl">현장 일지</span>
     </button>
-    <button class="nav-tab" data-view="spec" role="tab" aria-selected="false" aria-controls="spec" onclick="setView('spec')">
-      <span class="ic">🧱</span><span class="lb">자재 스펙</span>
+    <button class="nav-tab" data-view="spec" role="tab" aria-selected="false" aria-controls="spec" aria-label="자재 스펙" onclick="setView('spec')">
+      <span class="ic">🧱</span><span class="lbl">자재 스펙</span>
     </button>
-    <button class="nav-tab" data-view="contract" role="tab" aria-selected="false" aria-controls="contract" onclick="setView('contract')">
-      <span class="ic">📑</span><span class="lb">계약·보증</span>
+    <button class="nav-tab" data-view="contract" role="tab" aria-selected="false" aria-controls="contract" aria-label="계약·보증" onclick="setView('contract')">
+      <span class="ic">📑</span><span class="lbl">계약·보증</span>
     </button>
   </div>
 </div>
