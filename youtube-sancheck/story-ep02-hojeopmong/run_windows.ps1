@@ -1,4 +1,4 @@
-# 장자의 나비 (story-ep02-hojeopmong) — 노트북에서 한 번에
+﻿# 장자의 나비 (story-ep02-hojeopmong) — 노트북에서 한 번에
 #   최신본 받기 → 패키지 확인 → 음성 합성 → 대본/업로드 정보 → 미리보기 → 본편 렌더 → 썸네일 → 검증
 # 실행: run_windows.bat 을 두 번 누르면 됩니다. 로그는 verify\run.log
 $ErrorActionPreference = "Continue"
