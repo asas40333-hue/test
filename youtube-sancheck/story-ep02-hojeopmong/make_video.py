@@ -157,11 +157,14 @@ class Renderer:
                 im = Image.open(os.path.join(BASE, s["bg"])).convert("RGB")
                 im = fit16x9(im)
                 self.imgs[s["bg"]] = im
-        # 자막 패치
+        # 자막 패치 (문장 사이가 짧으면 다음 문장이 시작할 때까지 이전 자막을 들고 있는다 — 읽는 사람 배려)
         self.subs = []
-        for l in self.plan["lines"]:
+        ln = self.plan["lines"]
+        for i, l in enumerate(ln):
             p = text_patch(wrap(l["text"]), F_SANS, 64, WHITE, line_h=1.32, stroke=4)
-            self.subs.append((l["start"], l["end"], p))
+            nxt = ln[i + 1]["start"] if i + 1 < len(ln) else None
+            hold = (nxt is not None and nxt - l["end"] <= 2.6)
+            self.subs.append((l["start"], l["end"], p, nxt - 0.12 if hold else None))
         # 상단 소제목 패치(구간별)
         self.titles = []
         for tt in self.plan["titles"]:
@@ -267,11 +270,15 @@ class Renderer:
         # 상하 그라데이션(소제목·자막 자리 확보)
         img = Image.alpha_composite(img.convert("RGBA"), self.top_shade)
         img = Image.alpha_composite(img, self.bot_shade).convert("RGB")
-        # 오프닝 카드
+        # 오프닝 카드 (카드가 떠 있는 동안은 배경만 살짝 죽인다 — 글자가 살아나고 얼굴을 덜 가린다)
+        card_a = 0.0
         if t < 9.0:
-            a = min(1.0, max(0.0, (t - 0.5) / 1.5)) * min(1.0, max(0.0, (8.4 - t) / 1.2))
-            self.paste(img, self.card_panel, W / 2, H / 2 + 10, a)
-            self.paste(img, self.card, W / 2, H / 2 - 8, a)
+            card_a = min(1.0, max(0.0, (t - 0.5) / 1.5)) * min(1.0, max(0.0, (8.4 - t) / 1.2))
+            if card_a > 0.003:
+                k = 1 - 0.36 * card_a
+                img = Image.eval(img, lambda v, kk=k: int(v * kk + 0.5))
+            self.paste(img, self.card_panel, W / 2, H / 2 + 10, card_a)
+            self.paste(img, self.card, W / 2, H / 2 - 8, card_a)
         # 상단 왼쪽 소제목: 1.5초에 나타나 9초 뒤 은은하게
         for t0, t1, p in self.titles:
             if t0 + XFADE / 2 - 0.2 <= t <= t1 - XFADE / 2 + 0.2:
@@ -289,11 +296,12 @@ class Renderer:
                 a *= min(1.0, max(0.0, (t1 - XFADE / 2 - t) / 1.2)) if t1 < self.total else 1.0
                 self.paste(img, p, 96 + p.size[0] / 2, 60 + p.size[1] / 2, max(0.0, a))
         # 자막
-        for st, en, p in self.subs:
-            if st - 0.01 <= t <= en + 0.3:
+        for st, en, p, hold_until in self.subs:
+            stop = hold_until if hold_until is not None else en + 0.3
+            if st - 0.01 <= t <= stop + 0.01:
                 if t < st + 0.35:
                     a = (t - st) / 0.35
-                elif t > en:
+                elif t > en and hold_until is None:
                     a = 1 - (t - en) / 0.30
                 else:
                     a = 1.0

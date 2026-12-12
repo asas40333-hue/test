@@ -14,7 +14,9 @@
 import json, os, re, subprocess, sys
 import numpy as np
 from PIL import Image
-from make_video import FF, BASE, OUT, OUT_NAME
+from make_video import FF, BASE, OUT as DEFAULT_OUT, OUT_NAME
+
+OUT = os.environ.get("VERIFY_MP4") or DEFAULT_OUT
 
 VDIR = os.path.join(BASE, "verify")
 FR = os.path.join(VDIR, "frames")
@@ -83,14 +85,21 @@ def main():
 
     # 자막 확인: 각 장면 중간 프레임에서 '아주 밝은 픽셀'(흰 글씨) 비율
     shots, sub_pct = [], []
+    lines = plan["lines"]
     for s in plan["sections"]:
-        t = s["t0"] + (s["t1"] - s["t0"]) * 0.55
+        # 그 장면 안에서 실제로 자막이 떠 있는 시각(문장 시작 + 0.6초)을 고른다
+        cand = [l for l in lines if s["t0"] <= l["start"] < s["t1"]]
+        t = (cand[0]["start"] + 0.6) if cand else s["t0"] + (s["t1"] - s["t0"]) * 0.55
+        t = min(t, s["t1"] - 0.2)
+        if t >= p["duration"] - 0.6:      # 시험 렌더(--limit)처럼 짧은 파일에서는 건너뜀
+            sub_pct.append({"scene": s["key"], "white_pct": None})
+            continue
         path = grab(t, f"scene_{s['key']}")
         a = np.asarray(Image.open(path).convert("L"), dtype=np.uint8)
         band = a[int(a.shape[0] * 0.78):, :]          # 하단 22% = 자막 자리
         sub_pct.append({"scene": s["key"], "white_pct": round(float((band >= 235).mean() * 100), 3)})
         shots.append(path)
-    ok("6_subtitles", all(0.15 <= x["white_pct"] <= 12 for x in sub_pct), {"프레임": sub_pct})
+    ok("6_subtitles", all(x["white_pct"] is None or 0.15 <= x["white_pct"] <= 12 for x in sub_pct), {"프레임": sub_pct})
 
     last = grab(p["duration"] - 0.5, "zz_last")
     lm = float(np.asarray(Image.open(last).convert("L")).mean())
