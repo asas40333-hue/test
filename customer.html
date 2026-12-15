@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>고객 공유 앱</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <style>
+      :root {
+        --bg: #eef0ec;
+        --surface: #ffffff;
+        --surface-2: #f6f7f4;
+        --ink: #1c2420;
+        --ink-2: #5b665f;
+        --line: #dde2db;
+        --accent: #2f5d50;
+        --accent-ink: #ffffff;
+        --accent-soft: #e3ede8;
+        --wood: #a9743f;
+        --amber: #b07d1e;
+        --amber-soft: #f7ecd4;
+        --blue: #3c6391;
+        --blue-soft: #e2ebf5;
+        --danger: #b23a2e;
+        --shadow: 0 1px 3px rgba(28, 36, 32, 0.08), 0 8px 24px rgba(28, 36, 32, 0.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121614;
+          --surface: #1c221f;
+          --surface-2: #232a26;
+          --ink: #ecefec;
+          --ink-2: #a3aea6;
+          --line: #303a34;
+          --accent: #7fb8a4;
+          --accent-ink: #10201a;
+          --accent-soft: #24382f;
+          --wood: #cf9a5f;
+          --amber: #e0b45c;
+          --amber-soft: #3a2f18;
+          --blue: #93b8dd;
+          --blue-soft: #22344a;
+          --danger: #e08a7d;
+          --shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Pretendard Variable", Pretendard, -apple-system, "Malgun Gothic", sans-serif;
+        line-height: 1.55;
+        padding-bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      body.viewing { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+      button, select, input, textarea { font: inherit; color: inherit; }
+      button { cursor: pointer; }
+      .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+
+      .topbar {
+        position: sticky; top: 0; z-index: 30;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; }
+      .brand { font-weight: 800; letter-spacing: -0.02em; font-size: 1.02rem; }
+      .brand span { color: var(--wood); }
+      .mode-toggle { display: flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+      .mode-toggle button {
+        border: 0; background: transparent; border-radius: 999px;
+        padding: 8px 16px; min-height: 38px; font-weight: 700; font-size: 0.92rem; color: var(--ink-2);
+      }
+      .mode-toggle button.on { background: var(--accent); color: var(--accent-ink); }
+
+      .hero {
+        margin-top: 18px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 20px; box-shadow: var(--shadow); padding: 24px 22px 20px;
+      }
+      .hero .kicker { color: var(--wood); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.04em; }
+      .site-name { font-size: clamp(1.5rem, 4.5vw, 2.1rem); font-weight: 850; letter-spacing: -0.03em; margin: 4px 0 2px; word-break: keep-all; }
+      .site-sub { color: var(--ink-2); margin: 0; }
+      .meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 20px; margin-top: 18px; }
+      @media (min-width: 640px) { .meta-grid { grid-template-columns: repeat(4, 1fr); } }
+      .meta dt { font-size: 0.8rem; color: var(--ink-2); font-weight: 700; margin-bottom: 2px; }
+      .meta dd { margin: 0; font-weight: 650; word-break: keep-all; }
+      .progress-row { display: flex; align-items: baseline; justify-content: space-between; margin-top: 22px; gap: 12px; flex-wrap: wrap; }
+      .progress-label { font-weight: 800; }
+      .progress-pct { font-size: 1.6rem; font-weight: 850; color: var(--accent); letter-spacing: -0.02em; }
+      .progress-track { height: 12px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+      .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--wood)); border-radius: 999px; transition: width 0.5s ease; }
+      .progress-now { color: var(--ink-2); font-size: 0.92rem; margin: 8px 0 0; }
+
+      .edit-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+      @media (max-width: 560px) { .edit-fields { grid-template-columns: 1fr; } }
+      .field label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--ink-2); margin-bottom: 4px; }
+      .field input, .field select, .field textarea, .add-form input, .add-form select, .add-form textarea {
+        width: 100%; min-height: 44px; padding: 10px 12px;
+        border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2);
+      }
+      .field textarea, .add-form textarea { min-height: 96px; resize: vertical; }
+      input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+      .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 4px; }
+      .chips a {
+        text-decoration: none; color: var(--ink); font-weight: 700; font-size: 0.92rem;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+        padding: 9px 16px; min-height: 40px; display: inline-flex; align-items: center;
+      }
+
+      section.card {
+        margin-top: 16px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 20px; box-shadow: var(--shadow); padding: 22px;
+        scroll-margin-top: 76px;
+      }
+      section.card h2 { margin: 0 0 4px; font-size: 1.22rem; letter-spacing: -0.02em; }
+      .sec-desc { color: var(--ink-2); font-size: 0.92rem; margin: 0 0 16px; }
+      .empty { color: var(--ink-2); background: var(--surface-2); border: 1px dashed var(--line); border-radius: 14px; padding: 18px; text-align: center; margin: 0; }
+
+      /* 현장 소식 (글) */
+      .post { padding: 16px 0; border-bottom: 1px solid var(--line); }
+      .post:first-of-type { padding-top: 2px; }
+      .post:last-of-type { border-bottom: 0; padding-bottom: 2px; }
+      .post-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+      .post-date { color: var(--wood); font-weight: 800; font-size: 0.85rem; flex: none; }
+      .post-title { font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em; flex: 1; min-width: 0; }
+      .post-body { white-space: pre-wrap; margin: 8px 0 0; word-break: keep-all; }
+      .post img { width: 100%; max-height: 420px; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); margin-top: 12px; display: block; cursor: zoom-in; }
+
+      /* 공정 단계 */
+      .stage-list { list-style: none; margin: 0; padding: 0; }
+      .stage { display: flex; align-items: center; gap: 12px; padding: 11px 2px; border-bottom: 1px solid var(--line); }
+      .stage:last-child { border-bottom: 0; }
+      .stage-dot {
+        flex: none; width: 30px; height: 30px; border-radius: 50%;
+        display: grid; place-items: center; font-size: 0.85rem; font-weight: 800;
+        border: 2px solid var(--line); color: var(--ink-2); background: var(--surface-2);
+      }
+      .stage.s1 .stage-dot { border-color: var(--amber); color: var(--amber); background: var(--amber-soft); }
+      .stage.s2 .stage-dot { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+      .stage-name { flex: 1; font-weight: 650; min-width: 0; }
+      .stage.s2 .stage-name { color: var(--ink-2); }
+      .status-btn {
+        flex: none; border: 1px solid var(--line); background: var(--surface-2);
+        border-radius: 999px; padding: 7px 14px; min-height: 38px; font-weight: 750; font-size: 0.88rem;
+      }
+      .stage.s1 .status-btn { background: var(--amber-soft); color: var(--amber); border-color: transparent; }
+      .stage.s2 .status-btn { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+      body.viewing .status-btn { pointer-events: none; }
+      .del-btn {
+        flex: none; width: 38px; height: 38px; border-radius: 10px; border: 0;
+        background: transparent; color: var(--ink-2); font-size: 1.05rem; line-height: 1;
+      }
+      .del-btn:hover { color: var(--danger); background: var(--surface-2); }
+
+      .add-form { display: grid; gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+      .add-form .row { display: grid; gap: 10px; }
+      @media (min-width: 640px) {
+        .add-form .row.cols-2 { grid-template-columns: 1fr 1fr; }
+        .add-form .row.cols-3 { grid-template-columns: 1fr 1.4fr 1.4fr; }
+        .add-form .row.cols-4 { grid-template-columns: 0.9fr 1.3fr 1.3fr 0.9fr; }
+      }
+      .btn {
+        border: 0; border-radius: 12px; min-height: 46px; padding: 11px 18px;
+        font-weight: 800; font-size: 0.95rem; background: var(--accent); color: var(--accent-ink);
+      }
+      .btn.secondary { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+      .btn:active { transform: translateY(1px); }
+
+      /* 사진 */
+      .photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      @media (min-width: 640px) { .photo-grid { grid-template-columns: repeat(3, 1fr); } }
+      figure.photo { margin: 0; }
+      figure.photo img {
+        width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block;
+        border-radius: 14px; border: 1px solid var(--line); cursor: zoom-in; background: var(--surface-2);
+      }
+      .photo-cap { font-size: 0.9rem; margin-top: 7px; font-weight: 600; word-break: keep-all; }
+      .photo-cat {
+        display: inline-block; font-size: 0.75rem; font-weight: 800; color: var(--accent);
+        background: var(--accent-soft); border-radius: 999px; padding: 2px 9px; margin-top: 6px;
+      }
+      .photo-edit { display: grid; gap: 6px; margin-top: 8px; }
+      .photo-edit input, .photo-edit select {
+        width: 100%; min-height: 40px; padding: 8px 10px; font-size: 0.9rem;
+        border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2);
+      }
+      .upload-label {
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 52px; border: 1.5px dashed var(--line); border-radius: 14px;
+        font-weight: 800; cursor: pointer; background: var(--surface-2); padding: 12px; text-align: center;
+      }
+      .upload-label input { display: none; }
+
+      /* 자재 */
+      .mat-list { list-style: none; margin: 0; padding: 0; }
+      .mat { display: flex; align-items: center; gap: 12px; padding: 12px 2px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+      .mat:last-child { border-bottom: 0; }
+      .mat-space {
+        flex: none; font-size: 0.78rem; font-weight: 850; color: var(--wood);
+        border: 1px solid var(--line); border-radius: 8px; padding: 4px 9px; background: var(--surface-2);
+      }
+      .mat-main { flex: 1; min-width: 160px; }
+      .mat-name { font-weight: 750; }
+      .mat-spec { color: var(--ink-2); font-size: 0.9rem; }
+      .mat-status { flex: none; font-size: 0.82rem; font-weight: 850; border-radius: 999px; padding: 5px 12px; }
+      .mat-status.ok { background: var(--accent-soft); color: var(--accent); }
+      .mat-status.wait { background: var(--amber-soft); color: var(--amber); }
+      .mat-status.change { background: var(--blue-soft); color: var(--blue); }
+
+      /* 일정 */
+      .sched-list { list-style: none; margin: 0; padding: 0; }
+      .sched { display: flex; gap: 14px; padding: 13px 2px; border-bottom: 1px solid var(--line); align-items: flex-start; }
+      .sched:last-child { border-bottom: 0; }
+      .sched-date { flex: none; text-align: center; width: 58px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 7px 2px; }
+      .sched-date .d { font-size: 1.25rem; font-weight: 850; line-height: 1.15; }
+      .sched-date .m { font-size: 0.75rem; color: var(--ink-2); font-weight: 700; }
+      .sched-main { flex: 1; min-width: 0; }
+      .sched-title { font-weight: 750; }
+      .sched-memo { color: var(--ink-2); font-size: 0.9rem; }
+      .dday { flex: none; font-size: 0.8rem; font-weight: 850; border-radius: 999px; padding: 4px 11px; background: var(--accent-soft); color: var(--accent); margin-top: 4px; }
+      .dday.past { background: var(--surface-2); color: var(--ink-2); }
+      .dday.today { background: var(--amber-soft); color: var(--amber); }
+
+      .notice-text { white-space: pre-wrap; margin: 0; word-break: keep-all; }
+
+      .action-bar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+        background: color-mix(in srgb, var(--surface) 92%, transparent);
+        backdrop-filter: blur(10px); border-top: 1px solid var(--line);
+        padding: 12px 16px calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .action-bar-in { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .action-bar .hint { grid-column: 1 / -1; text-align: center; color: var(--ink-2); font-size: 0.83rem; margin: 0; }
+
+      body.viewing .edit-only { display: none !important; }
+      body:not(.viewing) .view-only { display: none !important; }
+
+      .lightbox {
+        position: fixed; inset: 0; z-index: 50; background: rgba(10, 14, 12, 0.92);
+        display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; gap: 14px;
+      }
+      .lightbox.open { display: flex; }
+      .lightbox img { max-width: 100%; max-height: 78vh; border-radius: 12px; }
+      .lightbox .cap { color: #f2f4f2; font-weight: 650; text-align: center; margin: 0; }
+      .lightbox button {
+        border: 1px solid rgba(255,255,255,0.4); background: transparent; color: #fff;
+        border-radius: 999px; padding: 10px 22px; min-height: 44px; font-weight: 750;
+      }
+      .toast {
+        position: fixed; left: 50%; bottom: calc(120px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transform: translateX(-50%) translateY(16px); z-index: 60;
+        background: var(--ink); color: var(--bg); font-weight: 750; font-size: 0.92rem;
+        border-radius: 999px; padding: 12px 22px; opacity: 0; pointer-events: none; transition: 0.25s ease;
+        max-width: calc(100vw - 32px); text-align: center;
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      footer { color: var(--ink-2); font-size: 0.85rem; text-align: center; padding: 26px 16px 8px; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .progress-fill, .toast { transition: none; }
+      }
+      @media print {
+        .topbar, .chips, .action-bar, .edit-only { display: none !important; }
+        body { background: #fff; padding-bottom: 0; }
+        section.card, .hero { box-shadow: none; break-inside: avoid; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <div class="brand">메종플러스 <span>인테리어</span></div>
+        <div class="mode-toggle" role="group" aria-label="보기 모드">
+          <button type="button" id="modeEdit" class="on">편집</button>
+          <button type="button" id="modeView">고객 보기</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="hero">
+        <div class="kicker">공사 진행 공유</div>
+        <h1 class="site-name" id="siteNameView">현장명을 입력해 주세요</h1>
+        <p class="site-sub" id="siteSubView">사진 · 자재 · 일정 · 진행사항을 한곳에서 확인하실 수 있습니다.</p>
+
+        <dl class="meta-grid">
+          <div class="meta"><dt>고객</dt><dd id="mClient">—</dd></div>
+          <div class="meta"><dt>공사 기간</dt><dd id="mPeriod">—</dd></div>
+          <div class="meta"><dt>담당</dt><dd id="mManager">—</dd></div>
+          <div class="meta"><dt>연락처</dt><dd id="mPhone">—</dd></div>
+        </dl>
+
+        <div class="edit-fields edit-only">
+          <div class="field"><label for="inSite">현장명</label><input id="inSite" placeholder="예: 다모아아파트 111동 509호" /></div>
+          <div class="field"><label for="inClient">고객</label><input id="inClient" placeholder="예: 한다연 님" /></div>
+          <div class="field"><label for="inPeriod">공사 기간</label><input id="inPeriod" placeholder="예: 1월 5일 ~ 2월 1일 (4주)" /></div>
+          <div class="field"><label for="inManager">담당</label><input id="inManager" placeholder="예: 김성수 대표" /></div>
+          <div class="field"><label for="inPhone">연락처</label><input id="inPhone" inputmode="tel" placeholder="예: 010-0000-0000" /></div>
+          <div class="field"><label for="inSub">한 줄 소개</label><input id="inSub" placeholder="예: 거실 확장 · 욕실 2곳 · 주방 전체 교체" /></div>
+        </div>
+
+        <div class="progress-row">
+          <span class="progress-label">전체 진행률</span>
+          <span class="progress-pct" id="progressPct">0%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <p class="progress-now" id="progressNow"></p>
+      </div>
+
+      <nav class="chips" aria-label="섹션 이동">
+        <a href="#sec-post">현장 소식</a>
+        <a href="#sec-stage">진행현황</a>
+        <a href="#sec-photo">현장 사진</a>
+        <a href="#sec-mat">자재</a>
+        <a href="#sec-sched">일정</a>
+        <a href="#sec-notice">공지</a>
+      </nav>
+
+      <section class="card" id="sec-post">
+        <h2>현장 소식</h2>
+        <p class="sec-desc">공사 진행 내용을 날짜별로 전해드립니다.</p>
+        <div id="postList"></div>
+        <p class="empty" id="postEmpty">아직 등록된 소식이 없습니다.</p>
+        <form class="add-form edit-only" id="postForm">
+          <div class="row cols-2">
+            <input type="date" id="postDate" aria-label="날짜" />
+            <input id="postTitle" placeholder="제목 (예: 철거 완료, 목공 시작)" aria-label="제목" />
+          </div>
+          <textarea id="postBody" placeholder="내용을 적어주세요. 예: 오늘 거실·주방 철거를 마쳤습니다. 내일부터 목공이 시작됩니다." aria-label="내용"></textarea>
+          <button class="btn secondary" type="submit">소식 추가</button>
+        </form>
+      </section>
+
+      <section class="card" id="sec-stage">
+        <h2>진행현황</h2>
+        <p class="sec-desc edit-only">상태 버튼을 눌러 예정 → 진행중 → 완료 순으로 바꿉니다. 진행률은 자동으로 계산됩니다.</p>
+        <p class="sec-desc view-only">공정별 진행 상태입니다.</p>
+        <ul class="stage-list" id="stageList"></ul>
+        <form class="add-form edit-only" id="stageForm">
+          <div class="row cols-2">
+            <input id="stageName" placeholder="추가할 공정 이름 (예: 시스템에어컨 설치)" aria-label="공정 이름" />
+            <button class="btn secondary" type="submit">공정 추가</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" id="sec-photo">
+        <h2>현장 사진</h2>
+        <p class="sec-desc">사진을 누르면 크게 볼 수 있습니다.</p>
+        <div class="photo-grid" id="photoGrid"></div>
+        <p class="empty" id="photoEmpty">아직 등록된 사진이 없습니다.</p>
+        <div class="add-form edit-only">
+          <label class="upload-label">
+            <span>＋ 사진 추가하기 (여러 장 선택 가능)</span>
+            <input type="file" id="photoInput" accept="image/*" multiple />
+          </label>
+        </div>
+      </section>
+
+      <section class="card" id="sec-mat">
+        <h2>자재</h2>
+        <p class="sec-desc">공간별로 확정된 자재를 정리했습니다.</p>
+        <ul class="mat-list" id="matList"></ul>
+        <p class="empty" id="matEmpty">아직 등록된 자재가 없습니다.</p>
+        <form class="add-form edit-only" id="matForm">
+          <div class="row cols-4">
+            <select id="matSpace" aria-label="공간">
+              <option>거실</option><option>주방</option><option>욕실</option><option>안방</option>
+              <option>작은방</option><option>현관</option><option>발코니</option><option>전체</option>
+            </select>
+            <input id="matName" placeholder="자재명 (예: 강마루)" aria-label="자재명" />
+            <input id="matSpec" placeholder="규격·모델 (예: 7.5T × 165, 사하라라이트)" aria-label="규격·모델" />
+            <select id="matStatus" aria-label="상태">
+              <option>확정</option><option>검토중</option><option>변경예정</option>
+            </select>
+          </div>
+          <button class="btn secondary" type="submit">자재 추가</button>
+        </form>
+      </section>
+
+      <section class="card" id="sec-sched">
+        <h2>일정</h2>
+        <p class="sec-desc">주요 일정과 방문 예정일을 알려드립니다.</p>
+        <ul class="sched-list" id="schedList"></ul>
+        <p class="empty" id="schedEmpty">아직 등록된 일정이 없습니다.</p>
+        <form class="add-form edit-only" id="schedForm">
+          <div class="row cols-3">
+            <input type="date" id="schedDate" aria-label="날짜" />
+            <input id="schedTitle" placeholder="일정 (예: 타일 시공 시작)" aria-label="일정" />
+            <input id="schedMemo" placeholder="메모 (예: 오전 9시, 고객 확인 필요)" aria-label="메모" />
+          </div>
+          <button class="btn secondary" type="submit">일정 추가</button>
+        </form>
+      </section>
+
+      <section class="card" id="sec-notice">
+        <h2>공지 · 안내</h2>
+        <p class="notice-text view-only" id="noticeView">등록된 공지가 없습니다.</p>
+        <div class="field edit-only">
+          <label for="noticeInput">고객에게 전할 내용</label>
+          <textarea id="noticeInput" placeholder="예: 이번 주 금요일 오전에 자재 확인 부탁드립니다. 궁금한 점은 언제든 연락 주세요."></textarea>
+        </div>
+      </section>
+
+      <footer>메종플러스 인테리어 · 대전 중구 유천로 95-1</footer>
+    </main>
+
+    <div class="action-bar edit-only">
+      <div class="action-bar-in">
+        <button class="btn secondary" type="button" id="copyBtn">내용 복사 (카톡 전송용)</button>
+        <button class="btn" type="button" id="downloadBtn">고객용 파일 받기</button>
+        <p class="hint">채팅으로 사진·글을 보내주시면 앱에 올려드립니다. 여기서 직접 고친 내용은 이 화면을 열어둔 동안만 유지됩니다.</p>
+      </div>
+    </div>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-label="사진 크게 보기">
+      <img id="lightboxImg" alt="" />
+      <p class="cap" id="lightboxCap"></p>
+      <button type="button" id="lightboxClose">닫기</button>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script>
+      /* ============================================================
+         ★ 내용 수정은 이 CONTENT 블록만 고치면 됩니다 ★
+         - 대표님이 채팅으로 사진·글을 보내면:
+           1) 사진 파일은 assets/ 폴더에 넣고 photos 배열에
+              { src: "assets/파일명.jpg", caption: "설명", cat: "공사 중" } 추가
+              (cat: "공사 전" / "공사 중" / "완공")
+           2) 글은 posts 배열 맨 앞에 { date: "2026-12-15", title: "제목", body: "내용" }
+              (사진 첨부 시 img: "assets/파일명.jpg" 추가)
+           3) 공정 상태는 stages의 status 숫자: 0=예정, 1=진행중, 2=완료
+           4) 자재는 materials, 일정은 schedules, 공지는 notice에 반영
+         - 고객은 공유 링크를 열면 이 내용이 그대로 보입니다.
+         ============================================================ */
+      var CONTENT = {
+        info: {
+          site: "",
+          sub: "",
+          client: "",
+          period: "",
+          manager: "",
+          phone: ""
+        },
+        notice: "",
+        posts: [
+          /* 예시 (지우고 실제 소식으로 교체):
+          { date: "2026-12-15", title: "철거 완료, 목공 시작", body: "오늘 철거를 마쳤습니다.\n내일부터 목공이 시작됩니다.", img: "assets/example.jpg" }
+          */
+        ],
+        stages: [
+          { name: "철거", status: 0 },
+          { name: "설비 · 배관", status: 0 },
+          { name: "전기", status: 0 },
+          { name: "목공", status: 0 },
+          { name: "타일", status: 0 },
+          { name: "도배", status: 0 },
+          { name: "마루 · 바닥", status: 0 },
+          { name: "가구 · 싱크대", status: 0 },
+          { name: "조명 · 마감", status: 0 },
+          { name: "준공 청소", status: 0 }
+        ],
+        photos: [
+          /* 예시: { src: "assets/living-01.jpg", caption: "거실 목공 완료", cat: "공사 중" } */
+        ],
+        materials: [
+          /* 예시: { space: "거실", name: "강마루", spec: "7.5T × 165, 사하라라이트", status: "확정" } */
+        ],
+        schedules: [
+          /* 예시: { date: "2026-12-20", title: "타일 시공 시작", memo: "오전 9시" } */
+        ]
+      };
+      /* ================= CONTENT 끝 ================= */
+
+      var state = JSON.parse(JSON.stringify(CONTENT));
+      var STATUS_LABEL = ["예정", "진행중", "완료"];
+      var $ = function (id) { return document.getElementById(id); };
+
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+      var toastTimer = null;
+      function toast(msg) {
+        var t = $("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+      }
+      function fmtDate(iso) {
+        if (!iso) return "";
+        var p = iso.split("-");
+        if (p.length !== 3) return iso;
+        var d = new Date(+p[0], +p[1] - 1, +p[2]);
+        var days = ["일", "월", "화", "수", "목", "금", "토"];
+        return (+p[1]) + "월 " + (+p[2]) + "일 (" + days[d.getDay()] + ")";
+      }
+      function dday(iso) {
+        var p = iso.split("-");
+        var target = new Date(+p[0], +p[1] - 1, +p[2]);
+        var now = new Date();
+        var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        var diff = Math.round((target - today) / 86400000);
+        if (diff === 0) return { label: "오늘", cls: "today" };
+        if (diff === 1) return { label: "내일", cls: "" };
+        if (diff > 1) return { label: "D-" + diff, cls: "" };
+        return { label: "지남", cls: "past" };
+      }
+      function progress() {
+        if (!state.stages.length) return 0;
+        var sum = state.stages.reduce(function (a, s) { return a + s.status; }, 0);
+        return Math.round((sum / (state.stages.length * 2)) * 100);
+      }
+
+      /* ---------- 렌더링 ---------- */
+      function renderInfo() {
+        var i = state.info;
+        $("siteNameView").textContent = i.site || "현장명을 입력해 주세요";
+        $("siteSubView").textContent = i.sub || "사진 · 자재 · 일정 · 진행사항을 한곳에서 확인하실 수 있습니다.";
+        $("mClient").textContent = i.client || "—";
+        $("mPeriod").textContent = i.period || "—";
+        $("mManager").textContent = i.manager || "—";
+        $("mPhone").textContent = i.phone || "—";
+        var pct = progress();
+        $("progressPct").textContent = pct + "%";
+        $("progressFill").style.width = pct + "%";
+        var doing = state.stages.filter(function (s) { return s.status === 1; }).map(function (s) { return s.name; });
+        var next = state.stages.filter(function (s) { return s.status === 0; })[0];
+        var msg;
+        if (pct === 100) msg = "모든 공정이 완료되었습니다.";
+        else if (doing.length) msg = "지금 진행 중: " + doing.join(", ") + (next ? " · 다음 공정: " + next.name : "");
+        else if (next) msg = "다음 공정: " + next.name;
+        else msg = "";
+        $("progressNow").textContent = msg;
+      }
+
+      function renderPosts() {
+        var list = state.posts.slice().sort(function (a, b) { return (b.date || "").localeCompare(a.date || ""); });
+        $("postEmpty").style.display = list.length ? "none" : "";
+        $("postList").innerHTML = list.map(function (p) {
+          var idx = state.posts.indexOf(p);
+          return '<article class="post">' +
+            '<div class="post-head"><span class="post-date">' + esc(fmtDate(p.date)) + '</span>' +
+            '<span class="post-title">' + esc(p.title) + "</span>" +
+            '<button type="button" class="del-btn edit-only" data-del-post="' + idx + '" aria-label="소식 삭제">✕</button></div>' +
+            (p.body ? '<p class="post-body">' + esc(p.body) + "</p>" : "") +
+            (p.img ? '<img src="' + esc(p.img) + '" alt="' + esc(p.title) + '" data-zoom="' + esc(p.img) + '" data-cap="' + esc(p.title) + '" />' : "") +
+            "</article>";
+        }).join("");
+      }
+
+      function renderStages() {
+        $("stageList").innerHTML = state.stages.map(function (s, i) {
+          var mark = s.status === 2 ? "✓" : String(i + 1);
+          return '<li class="stage s' + s.status + '">' +
+            '<span class="stage-dot">' + mark + "</span>" +
+            '<span class="stage-name">' + esc(s.name) + "</span>" +
+            '<button type="button" class="status-btn" data-stage="' + i + '">' + STATUS_LABEL[s.status] + "</button>" +
+            '<button type="button" class="del-btn edit-only" data-del-stage="' + i + '" aria-label="공정 삭제">✕</button></li>';
+        }).join("");
+      }
+
+      function renderPhotos() {
+        $("photoEmpty").style.display = state.photos.length ? "none" : "";
+        $("photoGrid").innerHTML = state.photos.map(function (p, i) {
+          return '<figure class="photo">' +
+            '<img src="' + esc(p.src) + '" alt="' + esc(p.caption || "현장 사진") + '" data-zoom="' + esc(p.src) + '" data-cap="' + esc(p.caption || "") + '" />' +
+            (p.cat ? '<span class="photo-cat">' + esc(p.cat) + "</span>" : "") +
+            (p.caption ? '<figcaption class="photo-cap">' + esc(p.caption) + "</figcaption>" : "") +
+            '<div class="photo-edit edit-only">' +
+            '<input data-cap-input="' + i + '" value="' + esc(p.caption || "") + '" placeholder="사진 설명" aria-label="사진 설명" />' +
+            '<select data-cat-select="' + i + '" aria-label="사진 구분">' +
+            ["공사 전", "공사 중", "완공"].map(function (c) {
+              return '<option' + (p.cat === c ? " selected" : "") + ">" + c + "</option>";
+            }).join("") + "</select>" +
+            '<button type="button" class="btn secondary" data-del-photo="' + i + '">사진 삭제</button>' +
+            "</div></figure>";
+        }).join("");
+      }
+
+      function matStatusClass(s) {
+        return s === "확정" ? "ok" : s === "검토중" ? "wait" : "change";
+      }
+      function renderMats() {
+        $("matEmpty").style.display = state.materials.length ? "none" : "";
+        $("matList").innerHTML = state.materials.map(function (m, i) {
+          return '<li class="mat"><span class="mat-space">' + esc(m.space) + "</span>" +
+            '<span class="mat-main"><span class="mat-name">' + esc(m.name) + "</span>" +
+            (m.spec ? '<div class="mat-spec">' + esc(m.spec) + "</div>" : "") + "</span>" +
+            '<span class="mat-status ' + matStatusClass(m.status) + '">' + esc(m.status) + "</span>" +
+            '<button type="button" class="del-btn edit-only" data-del-mat="' + i + '" aria-label="자재 삭제">✕</button></li>';
+        }).join("");
+      }
+
+      function renderScheds() {
+        var list = state.schedules.slice().sort(function (a, b) { return (a.date || "").localeCompare(b.date || ""); });
+        $("schedEmpty").style.display = list.length ? "none" : "";
+        $("schedList").innerHTML = list.map(function (s) {
+          var idx = state.schedules.indexOf(s);
+          var p = (s.date || "").split("-");
+          var dd = s.date ? dday(s.date) : { label: "", cls: "" };
+          return '<li class="sched"><div class="sched-date"><div class="d">' + esc(p[2] ? String(+p[2]) : "-") +
+            '</div><div class="m">' + esc(p[1] ? (+p[1]) + "월" : "") + "</div></div>" +
+            '<div class="sched-main"><div class="sched-title">' + esc(s.title) + "</div>" +
+            '<div class="sched-memo">' + esc(fmtDate(s.date)) + (s.memo ? " · " + esc(s.memo) : "") + "</div></div>" +
+            (dd.label ? '<span class="dday ' + dd.cls + '">' + dd.label + "</span>" : "") +
+            '<button type="button" class="del-btn edit-only" data-del-sched="' + idx + '" aria-label="일정 삭제">✕</button></li>';
+        }).join("");
+      }
+
+      function renderNotice() {
+        $("noticeView").textContent = state.notice || "등록된 공지가 없습니다.";
+      }
+      function renderAll() {
+        renderInfo(); renderPosts(); renderStages(); renderPhotos(); renderMats(); renderScheds(); renderNotice();
+      }
+
+      /* ---------- 모드 전환 ---------- */
+      function setMode(viewing) {
+        document.body.classList.toggle("viewing", viewing);
+        $("modeEdit").classList.toggle("on", !viewing);
+        $("modeView").classList.toggle("on", viewing);
+      }
+      $("modeEdit").addEventListener("click", function () { setMode(false); });
+      $("modeView").addEventListener("click", function () { setMode(true); toast("고객에게 보이는 화면입니다"); });
+
+      /* ---------- 현장 정보 입력 ---------- */
+      var infoMap = { inSite: "site", inSub: "sub", inClient: "client", inPeriod: "period", inManager: "manager", inPhone: "phone" };
+      Object.keys(infoMap).forEach(function (id) {
+        var el = $(id);
+        el.value = state.info[infoMap[id]] || "";
+        el.addEventListener("input", function () {
+          state.info[infoMap[id]] = el.value.trim();
+          renderInfo();
+        });
+      });
+      $("noticeInput").value = state.notice || "";
+      $("noticeInput").addEventListener("input", function (e) {
+        state.notice = e.target.value;
+        renderNotice();
+      });
+
+      /* ---------- 추가 폼 ---------- */
+      function todayIso() {
+        var d = new Date();
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      }
+      $("postDate").value = todayIso();
+      $("schedDate").value = todayIso();
+
+      $("postForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var title = $("postTitle").value.trim();
+        if (!title) { toast("제목을 입력해 주세요"); return; }
+        state.posts.unshift({ date: $("postDate").value || todayIso(), title: title, body: $("postBody").value.trim() });
+        $("postTitle").value = ""; $("postBody").value = "";
+        renderPosts(); toast("소식이 추가됐습니다");
+      });
+      $("stageForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = $("stageName").value.trim();
+        if (!name) { toast("공정 이름을 입력해 주세요"); return; }
+        state.stages.push({ name: name, status: 0 });
+        $("stageName").value = "";
+        renderStages(); renderInfo();
+      });
+      $("matForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = $("matName").value.trim();
+        if (!name) { toast("자재명을 입력해 주세요"); return; }
+        state.materials.push({
+          space: $("matSpace").value, name: name,
+          spec: $("matSpec").value.trim(), status: $("matStatus").value
+        });
+        $("matName").value = ""; $("matSpec").value = "";
+        renderMats(); toast("자재가 추가됐습니다");
+      });
+      $("schedForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var title = $("schedTitle").value.trim();
+        if (!title || !$("schedDate").value) { toast("날짜와 일정을 입력해 주세요"); return; }
+        state.schedules.push({ date: $("schedDate").value, title: title, memo: $("schedMemo").value.trim() });
+        $("schedTitle").value = ""; $("schedMemo").value = "";
+        renderScheds(); toast("일정이 추가됐습니다");
+      });
+
+      /* ---------- 목록 클릭/입력 (위임) ---------- */
+      document.addEventListener("click", function (e) {
+        var t = e.target;
+        function idxOf(attr) { return t.hasAttribute(attr) ? +t.getAttribute(attr) : -1; }
+        var i;
+        if ((i = idxOf("data-stage")) >= 0) {
+          if (document.body.classList.contains("viewing")) return;
+          state.stages[i].status = (state.stages[i].status + 1) % 3;
+          renderStages(); renderInfo();
+        } else if ((i = idxOf("data-del-stage")) >= 0) {
+          state.stages.splice(i, 1); renderStages(); renderInfo();
+        } else if ((i = idxOf("data-del-post")) >= 0) {
+          state.posts.splice(i, 1); renderPosts();
+        } else if ((i = idxOf("data-del-photo")) >= 0) {
+          state.photos.splice(i, 1); renderPhotos();
+        } else if ((i = idxOf("data-del-mat")) >= 0) {
+          state.materials.splice(i, 1); renderMats();
+        } else if ((i = idxOf("data-del-sched")) >= 0) {
+          state.schedules.splice(i, 1); renderScheds();
+        } else if (t.hasAttribute("data-zoom")) {
+          $("lightboxImg").src = t.getAttribute("data-zoom");
+          $("lightboxImg").alt = t.getAttribute("data-cap") || "현장 사진";
+          $("lightboxCap").textContent = t.getAttribute("data-cap") || "";
+          $("lightbox").classList.add("open");
+        }
+      });
+      document.addEventListener("input", function (e) {
+        var t = e.target;
+        if (t.hasAttribute("data-cap-input")) {
+          state.photos[+t.getAttribute("data-cap-input")].caption = t.value;
+        }
+      });
+      document.addEventListener("change", function (e) {
+        var t = e.target;
+        if (t.hasAttribute("data-cat-select")) {
+          state.photos[+t.getAttribute("data-cat-select")].cat = t.value;
+          renderPhotos();
+        }
+      });
+      $("lightboxClose").addEventListener("click", function () { $("lightbox").classList.remove("open"); });
+      $("lightbox").addEventListener("click", function (e) {
+        if (e.target === $("lightbox")) $("lightbox").classList.remove("open");
+      });
+
+      /* ---------- 사진 업로드 (화면에서 바로 넣기용) ---------- */
+      $("photoInput").addEventListener("change", function (e) {
+        var files = Array.prototype.slice.call(e.target.files || []);
+        if (!files.length) return;
+        var done = 0;
+        files.forEach(function (file) {
+          var reader = new FileReader();
+          reader.onload = function () {
+            var img = new Image();
+            img.onload = function () {
+              var max = 1280;
+              var scale = Math.min(1, max / Math.max(img.width, img.height));
+              var canvas = document.createElement("canvas");
+              canvas.width = Math.round(img.width * scale);
+              canvas.height = Math.round(img.height * scale);
+              canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+              state.photos.push({ src: canvas.toDataURL("image/jpeg", 0.82), caption: "", cat: "공사 중" });
+              done++;
+              if (done === files.length) { renderPhotos(); toast("사진 " + done + "장이 추가됐습니다"); }
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+        e.target.value = "";
+      });
+
+      /* ---------- 내용 복사 (카톡 전송용) ---------- */
+      function summaryText() {
+        var i = state.info;
+        var lines = [];
+        lines.push("[메종플러스 인테리어] " + (i.site || "현장") + " 진행 공유");
+        if (i.period) lines.push("공사 기간: " + i.period);
+        lines.push("전체 진행률: " + progress() + "%");
+        var doing = state.stages.filter(function (s) { return s.status === 1; }).map(function (s) { return s.name; });
+        var doneStages = state.stages.filter(function (s) { return s.status === 2; }).map(function (s) { return s.name; });
+        if (doneStages.length) lines.push("완료: " + doneStages.join(", "));
+        if (doing.length) lines.push("진행 중: " + doing.join(", "));
+        if (state.posts.length) {
+          var p = state.posts.slice().sort(function (a, b) { return (b.date || "").localeCompare(a.date || ""); })[0];
+          lines.push("", "■ 최신 소식 (" + fmtDate(p.date) + ") " + p.title);
+          if (p.body) lines.push(p.body);
+        }
+        if (state.materials.length) {
+          lines.push("", "■ 자재");
+          state.materials.forEach(function (m) {
+            lines.push("- [" + m.space + "] " + m.name + (m.spec ? " · " + m.spec : "") + " (" + m.status + ")");
+          });
+        }
+        var upcoming = state.schedules.filter(function (s) { return dday(s.date).label !== "지남"; })
+          .sort(function (a, b) { return a.date.localeCompare(b.date); });
+        if (upcoming.length) {
+          lines.push("", "■ 다가오는 일정");
+          upcoming.forEach(function (s) {
+            lines.push("- " + fmtDate(s.date) + " " + s.title + (s.memo ? " (" + s.memo + ")" : ""));
+          });
+        }
+        if (state.notice.trim()) lines.push("", "■ 공지", state.notice.trim());
+        if (i.manager || i.phone) lines.push("", "담당: " + [i.manager, i.phone].filter(Boolean).join(" · "));
+        return lines.join("\n");
+      }
+      $("copyBtn").addEventListener("click", function () {
+        var text = summaryText();
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); toast("내용이 복사됐습니다. 카톡에 붙여넣어 보내세요"); }
+          catch (err) { toast("복사에 실패했습니다"); }
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            toast("내용이 복사됐습니다. 카톡에 붙여넣어 보내세요");
+          }, fallback);
+        } else fallback();
+      });
+
+      /* ---------- 고객용 파일 내려받기 ---------- */
+      function toDataUrl(src) {
+        if (src.indexOf("data:") === 0) return Promise.resolve(src);
+        return fetch(src).then(function (r) { return r.blob(); }).then(function (blob) {
+          return new Promise(function (resolve) {
+            var reader = new FileReader();
+            reader.onload = function () { resolve(reader.result); };
+            reader.onerror = function () { resolve(""); };
+            reader.readAsDataURL(blob);
+          });
+        }).catch(function () { return ""; });
+      }
+      $("downloadBtn").addEventListener("click", function () {
+        var srcs = [];
+        state.photos.forEach(function (p) { if (srcs.indexOf(p.src) < 0) srcs.push(p.src); });
+        state.posts.forEach(function (p) { if (p.img && srcs.indexOf(p.img) < 0) srcs.push(p.img); });
+        Promise.all(srcs.map(toDataUrl)).then(function (results) {
+          var imgMap = {};
+          srcs.forEach(function (s, idx) { imgMap[s] = results[idx]; });
+          buildFile(imgMap);
+        });
+        function buildFile(imgMap) {
+        var i = state.info;
+        var pct = progress();
+        function section(title, inner) {
+          return inner ? "<section><h2>" + title + "</h2>" + inner + "</section>" : "";
+        }
+        var posts = state.posts.slice().sort(function (a, b) { return (b.date || "").localeCompare(a.date || ""); })
+          .map(function (p) {
+            return '<article class="post"><div class="pdate">' + esc(fmtDate(p.date)) + '</div><h3>' + esc(p.title) + "</h3>" +
+              (p.body ? "<p>" + esc(p.body) + "</p>" : "") +
+              (p.img && imgMap[p.img] ? '<img src="' + imgMap[p.img] + '" alt="" />' : "") + "</article>";
+          }).join("");
+        var stages = "<ul class='stages'>" + state.stages.map(function (s) {
+          return "<li><span>" + esc(s.name) + '</span><b class="st' + s.status + '">' + STATUS_LABEL[s.status] + "</b></li>";
+        }).join("") + "</ul>";
+        var photos = state.photos.filter(function (p) { return imgMap[p.src]; })
+          .map(function (p) {
+            return '<figure><img src="' + imgMap[p.src] + '" alt="' + esc(p.caption || "") + '" />' +
+              (p.caption ? "<figcaption>" + esc(p.caption) + "</figcaption>" : "") + "</figure>";
+          }).join("");
+        var mats = state.materials.length ? "<ul class='rows'>" + state.materials.map(function (m) {
+          return "<li><span class='tag'>" + esc(m.space) + "</span><span class='grow'><b>" + esc(m.name) + "</b>" +
+            (m.spec ? "<br><small>" + esc(m.spec) + "</small>" : "") + "</span><b>" + esc(m.status) + "</b></li>";
+        }).join("") + "</ul>" : "";
+        var scheds = state.schedules.length ? "<ul class='rows'>" + state.schedules.slice()
+          .sort(function (a, b) { return a.date.localeCompare(b.date); }).map(function (s) {
+            return "<li><span class='grow'><b>" + esc(fmtDate(s.date)) + "</b> " + esc(s.title) +
+              (s.memo ? "<br><small>" + esc(s.memo) + "</small>" : "") + "</span></li>";
+          }).join("") + "</ul>" : "";
+        var html = "<!doctype html><html lang='ko'><head><meta charset='utf-8'>" +
+          "<meta name='viewport' content='width=device-width, initial-scale=1'>" +
+          "<title>" + esc(i.site || "공사 진행 공유") + "</title><style>" +
+          "body{margin:0;background:#eef0ec;color:#1c2420;font-family:-apple-system,'Malgun Gothic',sans-serif;line-height:1.55}" +
+          ".wrap{max-width:860px;margin:0 auto;padding:20px 16px 40px}" +
+          "header,section{background:#fff;border:1px solid #dde2db;border-radius:18px;padding:22px;margin-bottom:16px}" +
+          ".kicker{color:#a9743f;font-weight:800;font-size:.85rem}h1{margin:4px 0;font-size:1.7rem;letter-spacing:-.02em}" +
+          ".sub{color:#5b665f;margin:0}.meta{color:#5b665f;margin-top:12px}" +
+          ".track{height:12px;background:#f6f7f4;border:1px solid #dde2db;border-radius:999px;overflow:hidden;margin-top:8px}" +
+          ".fill{height:100%;background:#2f5d50}.pct{font-size:1.5rem;font-weight:850;color:#2f5d50}" +
+          "h2{margin:0 0 14px;font-size:1.2rem}.post{border-bottom:1px solid #dde2db;padding:14px 0}.post:last-child{border:0}" +
+          ".pdate{color:#a9743f;font-weight:800;font-size:.85rem}.post h3{margin:2px 0}.post p{white-space:pre-wrap;margin:6px 0 0}" +
+          ".post img,figure img{width:100%;border-radius:12px;display:block}" +
+          ".photos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}figure{margin:0}figcaption{font-size:.9rem;margin-top:6px;font-weight:600}" +
+          "ul{list-style:none;margin:0;padding:0}li{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #dde2db}li:last-child{border:0}" +
+          ".grow{flex:1}.tag{font-size:.78rem;font-weight:800;color:#a9743f;border:1px solid #dde2db;border-radius:8px;padding:3px 8px}" +
+          ".st1{color:#b07d1e}.st2{color:#2f5d50}.st0{color:#5b665f}small{color:#5b665f}" +
+          ".notice{white-space:pre-wrap}footer{text-align:center;color:#5b665f;font-size:.85rem}" +
+          "</style></head><body><div class='wrap'>" +
+          "<header><div class='kicker'>메종플러스 인테리어 · 공사 진행 공유</div>" +
+          "<h1>" + esc(i.site || "현장") + "</h1>" +
+          (i.sub ? "<p class='sub'>" + esc(i.sub) + "</p>" : "") +
+          "<p class='meta'>" + [i.client, i.period, i.manager, i.phone].filter(Boolean).map(esc).join(" · ") + "</p>" +
+          "<p>전체 진행률 <span class='pct'>" + pct + "%</span></p>" +
+          "<div class='track'><div class='fill' style='width:" + pct + "%'></div></div></header>" +
+          section("현장 소식", posts) +
+          section("진행현황", stages) +
+          section("현장 사진", photos ? "<div class='photos'>" + photos + "</div>" : "") +
+          section("자재", mats) +
+          section("일정", scheds) +
+          section("공지 · 안내", state.notice.trim() ? "<p class='notice'>" + esc(state.notice.trim()) + "</p>" : "") +
+          "<footer>메종플러스 인테리어 · 대전 중구 유천로 95-1</footer>" +
+          "</div></body></html>";
+        var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = (i.site || "현장") + "-진행공유.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+        toast("고객용 파일을 내려받았습니다");
+        }
+      });
+
+      renderAll();
+    </script>
+  </body>
+</html>
