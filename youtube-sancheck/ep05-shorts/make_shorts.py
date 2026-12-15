@@ -417,17 +417,18 @@ SCENE_SPECS = {
     ], seal=("柔",)),
     "s2a": dict(lines=[
         dict(runs=[("골프는", None)], size=80, color=INK_SOFT, gap=44),
-        dict(runs=[("힘 빼는 데만", INK)], size=100, gap=36),
+        dict(runs=[("힘 빼는 데", INK)], size=100, gap=36),
         dict(runs=[("3년", CINNABAR)], size=128),
     ]),
     "s2b": dict(lines=[
-        dict(runs=[("멀리 보내려 ", INK_SOFT), ("힘", CINNABAR), ("주면", INK_SOFT)], size=80, gap=44),
-        dict(runs=[("공은 오히려", INK)], size=96, gap=30),
-        dict(runs=[("휘어", CINNABAR), (" 나갑니다.", INK)], size=104),
+        dict(runs=[("몇 년을", None)], size=80, color=INK_SOFT, gap=44),
+        dict(runs=[("세게", CINNABAR), ("만 치다", INK)], size=100, gap=36),
+        dict(runs=[("헤맸습니다.", None)], size=100, color=INK),
     ]),
     "s3a": dict(lines=[
-        dict(runs=[("그립은 ", INK_SOFT), ("가볍게", CINNABAR)], size=96, gap=44),
-        dict(runs=[("스윙은 ", INK_SOFT), ("부드럽게", CINNABAR)], size=96),
+        dict(runs=[("어깨 ", INK_SOFT), ("힘", CINNABAR), ("을 빼니", INK_SOFT)], size=84, gap=44),
+        dict(runs=[("거리도 방향도", None)], size=96, color=INK, gap=34),
+        dict(runs=[("좋아지더군요.", CINNABAR)], size=100),
     ]),
     "s3b": dict(lines=[
         dict(runs=[("노자 · 도덕경 36장", None)], size=40, color=CINNABAR, tracking=5, gap=40),
