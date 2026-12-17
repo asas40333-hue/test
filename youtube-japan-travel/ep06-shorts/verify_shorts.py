@@ -16,7 +16,7 @@ MP4 = os.path.join(BASE, "work", "ep06_shorts_shopping.mp4")
 FRAMES = os.path.join(BASE, "frames")
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 
-PLAN = json.load(open(os.path.join(BASE, "audio_plan.json")))
+PLAN = json.load(open(os.path.join(BASE, "audio_plan.json"), encoding="utf-8"))
 DURS = [PLAN["t_open"]] + [r["scene"] for r in PLAN["info"]] + [PLAN["t_end"]]
 STARTS = [sum(DURS[:i]) for i in range(len(DURS))]
 TOTAL = sum(DURS)
@@ -74,7 +74,14 @@ def main():
     tw, th = 360, 640
     sheet = Image.new("RGB", (tw * len(files), th + 34), (18, 20, 26))
     d = ImageDraw.Draw(sheet)
-    f = ImageFont.truetype("/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.otf", 20)
+    f = None
+    for fp in ("/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.otf",
+               "C:/Windows/Fonts/malgun.ttf",
+               "/System/Library/Fonts/AppleSDGothicNeo.ttc"):
+        if os.path.exists(fp):
+            f = ImageFont.truetype(fp, 20)
+            break
+    f = f or ImageFont.load_default()
     for k, (name, t, p) in enumerate(files):
         im = Image.open(p).convert("RGB").resize((tw, th), Image.LANCZOS)
         sheet.paste(im, (k * tw, 34))

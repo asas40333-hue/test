@@ -134,7 +134,7 @@ if __name__ == "__main__":
     force = "--force" in sys.argv
     asyncio.run(synth_mp3s(force))
     info, full, total = build()
-    with open(os.path.join(BASE, "audio_plan.json"), "w") as f:
+    with open(os.path.join(BASE, "audio_plan.json"), "w", encoding="utf-8") as f:
         json.dump(dict(info=info, total=round(total, 3), t_open=T_OPEN, t_end=T_END,
                        gaps=[GAP_KO_JA, GAP_JA_JA, GAP_JA_END, HOLD_EXTRA]),
                   f, ensure_ascii=False, indent=1)
