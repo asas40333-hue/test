@@ -44,6 +44,7 @@
 | `materials-damoa.html` | 「다모아 자재 리스트」 — 월평동 다모아아파트 111동 509호(31평형·한다연 님) 상담 전용 앱 (한 현장만, 한빛 이름·날짜·금액 없음) | 품목은 스크립트의 `DAMOA` 배열 하나만 고칩니다. 사진은 `images/materials/damoa_*.jpg`(욕조·CC-283·무광 수전·LG 휘센 천장형·실링팬·중문)와 기존 `images/` 제품 컷. 금액은 넣지 않습니다(상담 후 확정). 저장 키는 `mp_materials_damoa_v1` — `materials.html`과 따로 저장됩니다. |
 
 ## 작업 기록 (최신이 위)
+- 2026-12-17 · Claude(클전무) · 유튜브 본편 `youtube-japan-travel/ep06-full/` 제목 번호를 대표님 결정으로 「EP06」→「7편」(채널에 렌트카 편이 6편으로 먼저 올라감): `make_upload_meta.py`의 `TITLE`만 수정 — 업로드는 노트북 세션에서 진행 예정, 다른 폴더 변경 없음
 - 2026-12-17 · Claude(클전무) · 유튜브 쇼츠 `youtube-japan-travel/ep06-shorts/` 제목 확정(대표님 선택): 「일본 편의점에서 이 말 못 하면 찬 도시락 먹습니다」 — README 업로드 문구만 수정
 - 2026-12-17 · Claude(클전무) · 유튜브 쇼츠 `youtube-japan-travel/ep06-shorts/` 추가: 「일본 편의점·드럭스토어 3문장」(본편 EP06의 01 이거 데워 주세요·10 면세 되나요?·18 선물용으로 포장해 주세요) — `ep05-shorts` 틀 복사, BGM 없음, 공용 배경 2장 세로 크롭, 출력 경로를 폴더 안 `work/`로·폰트를 Linux/Windows/Mac 자동 폴백으로 고치고 음성 없이도 `--preview` 되게 함, `run_ep06_shorts_windows.bat`, 제목·설명·태그·고정 댓글 초안은 README. 미리보기 5장 확인(어림 27.7초), 음성 합성·렌더는 노트북에서 — 다른 폴더 변경 없음
 - 2026-12-17 · Claude(클전무) · 유튜브 제작 틀 `youtube-japan-travel/ep06-full/` 추가: 「5060 일본 쇼핑·편의점·드럭스토어 실전 20문장」 EP06(1~5 편의점 / 6~10 드럭스토어 / 11~16 기념품·옷 가게 / 17~20 포장·면세·배송) — EP01~EP05 100문장과 중복 없음, EP04 틀 복사, 20문장·💡 팁 교체, 공용 배경 2장 `bg_drugstore_aisle.png`·`bg_shopping_street_night.png`를 코드(`make_bg.py`)로 새로 그림, 오프닝/엔딩·썸네일 교체, 업로드 메타(제목·설명·챕터·태그·고정 댓글) 자동 생성 `make_upload_meta.py`, `run_ep06_windows.bat` 한 번에 실행. 미리보기 22장·썸네일 확인, 클라우드에 edge-tts 접속이 막혀 음성 합성·본 렌더는 노트북에서 — 다른 폴더 변경 없음
