@@ -3,7 +3,7 @@
    site.js 의 SITE·SCHEDULE 을 읽어 아래를 자동으로 만듭니다.
    - 상단 진행률 카드 (D-day · 공사 일차 · 공정률)
    - 공정표 리스트 (고객용 타임라인 / 협력업체용 카드)
-   - 달력 보기, 날짜 상세창, 마지막 보기 방식 기억
+   - 달력 보기(한 달씩 · ◀ ▶ 버튼·좌우로 밀어 넘기기), 날짜 상세창, 마지막 보기 방식 기억
    - 화면 곳곳의 현장명·기간 글자 (data-site 표시가 붙은 곳)
    - 사진 확대, 사진 펼치기 버튼의 장수
    확인용: 주소 끝에 ?today=2027-01-05 를 붙이면 그 날짜 기준으로 화면을 볼 수 있습니다.
@@ -205,21 +205,115 @@
     return d;
   }
 
+  /* 달력은 한 달씩 보여 줍니다. ◀ ▶ 버튼이나 좌우로 밀어서 다음 달로 넘깁니다.
+     처음 열 때는 오늘이 든 달(공사 기간 밖이면 착공 달·완공 달)을 보여 줍니다. */
+  var calMonth = null;
+  function monthList() {          // 착공 달부터 완공 달까지 ['2026-12', '2027-01', …]
+    var out = [], y = Number(SITE.start.slice(0, 4)), m = Number(SITE.start.slice(5, 7));
+    var endKey = SITE.end.slice(0, 7);
+    for (var i = 0; i < 36; i++) {
+      var key = y + '-' + String(m).padStart(2, '0');
+      out.push(key);
+      if (key >= endKey) break;
+      m++; if (m > 12) { m = 1; y++; }
+    }
+    return out;
+  }
+  function defaultMonth() {
+    var t = today(), list = monthList(), k = t.slice(0, 7);
+    if (k < list[0]) return list[0];
+    if (k > list[list.length - 1]) return list[list.length - 1];
+    return k;
+  }
+  function calStyle() {
+    if (document.getElementById('cal-month-style')) return;
+    var st = document.createElement('style');
+    st.id = 'cal-month-style';
+    st.textContent =
+      '.cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 10px}' +
+      '.cal-nav button{width:44px;height:40px;border-radius:12px;border:1px solid rgba(127,127,127,.3);background:rgba(127,127,127,.1);color:inherit;font-size:18px;font-weight:800;cursor:pointer}' +
+      '.cal-nav button:disabled{opacity:.25;cursor:default}' +
+      '.cal-nav-title{font-size:19px;font-weight:800;letter-spacing:-.4px;text-align:center}' +
+      '.cal-nav-sub{display:block;font-size:12px;font-weight:600;opacity:.65;margin-top:2px}' +
+      '.cal-dots{display:flex;justify-content:center;gap:6px;margin:10px 0 2px;flex-wrap:wrap}' +
+      '.cal-dots button{border:1px solid rgba(127,127,127,.3);background:transparent;color:inherit;border-radius:20px;padding:5px 12px;font-size:13px;font-weight:700;cursor:pointer}' +
+      '.cal-dots button.on{background:#1f3a5f;border-color:#1f3a5f;color:#fff}' +
+      '.cal-cell.other{opacity:.35}' +
+      '.cal-cell.blank{visibility:hidden}';
+    document.head.appendChild(st);
+  }
+  function calNav(grid, list, idx) {
+    var nav = document.getElementById('cal-nav');
+    if (!nav) {
+      nav = document.createElement('div');
+      nav.id = 'cal-nav';
+      nav.className = 'cal-nav';
+      grid.parentNode.insertBefore(nav, grid);
+      var dots = document.createElement('div');
+      dots.id = 'cal-dots';
+      dots.className = 'cal-dots';
+      grid.parentNode.insertBefore(dots, grid.nextSibling);
+      nav.addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (b && !b.disabled) moveMonth(Number(b.getAttribute('data-step')));
+      });
+      dots.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-month]');
+        if (b) { calMonth = b.getAttribute('data-month'); renderCalendar(); }
+      });
+      var sx = 0, sy = 0, on = false;   // 좌우로 밀어서 달 넘기기
+      grid.addEventListener('touchstart', function (e) {
+        on = e.touches.length === 1;
+        if (on) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
+      }, { passive: true });
+      grid.addEventListener('touchend', function (e) {
+        if (!on) return;
+        on = false;
+        var c = e.changedTouches[0], dx = c.clientX - sx, dy = c.clientY - sy;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) moveMonth(dx < 0 ? 1 : -1);
+      }, { passive: true });
+    }
+    var p = list[idx].split('-').map(Number);
+    nav.innerHTML = '<button type="button" data-step="-1" aria-label="이전 달"' + (idx === 0 ? ' disabled' : '') + '>‹</button>' +
+      '<div class="cal-nav-title">' + p[0] + '년 ' + p[1] + '월<span class="cal-nav-sub">' + (idx + 1) + ' / ' + list.length + '개월 · 좌우로 밀어서 넘기기</span></div>' +
+      '<button type="button" data-step="1" aria-label="다음 달"' + (idx === list.length - 1 ? ' disabled' : '') + '>›</button>';
+    document.getElementById('cal-dots').innerHTML = list.length < 2 ? '' : list.map(function (k) {
+      return '<button type="button" data-month="' + k + '"' + (k === list[idx] ? ' class="on"' : '') + '>' + Number(k.slice(5)) + '월</button>';
+    }).join('');
+  }
+  function moveMonth(step) {
+    var list = monthList(), idx = list.indexOf(calMonth) + step;
+    if (idx < 0 || idx >= list.length) return;
+    calMonth = list[idx];
+    renderCalendar();
+  }
+
   function renderCalendar() {
     var grid = document.getElementById('cal-grid');
     if (!grid) return;
-    var t = today(), first = calStart(), last = calLastDay();
+    calStyle();
+    var list = monthList();
+    if (!calMonth || list.indexOf(calMonth) < 0) calMonth = defaultMonth();
+    var idx = list.indexOf(calMonth);
+    calNav(grid, list, idx);
+    var monthFirst = calMonth + '-01', first = monthFirst;
+    while (dowOf(first) !== 1) first = addDays(first, -1);
+    var last = monthFirst;
+    while (addDays(last, 1).slice(0, 7) === calMonth) last = addDays(last, 1);
+    while (dowOf(last) !== 0) last = addDays(last, 1);
+    var t = today();
     var html = ['월', '화', '수', '목', '금', '토', '일'].map(function (l, i) {
       return '<div class="cal-dow' + (i === 5 ? ' sat' : i === 6 ? ' sun' : '') + '">' + l + '</div>';
     }).join('');
     for (var d = first; d <= last; d = addDays(d, 1)) {
+      if (d.slice(0, 7) !== calMonth) { html += '<div class="cal-cell blank" aria-hidden="true"></div>'; continue; }
       var dow = dowOf(d), p = d.split('-').map(Number);
       var plan = planOf(d), work = plan && isWorkday(d);
       var cls = ['cal-cell'];
       if (dow === 6) cls.push('sat');
       if (dow === 0) cls.push('sun');
       if (d === t) cls.push('today');
-      var label = (p[2] === 1 || d === first) ? p[1] + '/' + p[2] : String(p[2]);
+      var label = p[2] === 1 ? p[1] + '/' + p[2] : String(p[2]);
       var style = '', inner;
       if (work) {
         var c = plan.cal || {};
