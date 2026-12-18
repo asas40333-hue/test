@@ -1,0 +1,17 @@
+{
+  "id": "./damoa-client",
+  "name": "메종플러스 현장 리포트 · 다모아 111동 509호",
+  "short_name": "다모아 현장",
+  "description": "월평동 다모아아파트 111동 509호 (31평형) 실시간 공정 및 사진 공유",
+  "lang": "ko-KR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f3ee",
+  "theme_color": "#1f3a5f",
+  "icons": [
+    { "src": "../icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "../icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
