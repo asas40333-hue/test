@@ -114,10 +114,17 @@ window.SCHEDULE = [
     notes: [],
     partnerNotes: [] },
 
-  { start: '2027-01-14', end: '2027-01-15',
-    title: '필름 · 베란다 도장',
-    work: '현관문 필름 리폼·현관 파티션·샤시 문선 · 거실/안방 베란다 수성 페인트',
-    cal: { text: '필름', sub: '도장', tone: 'violet' },
+  { start: '2027-01-14', end: '2027-01-14',
+    title: '발코니 수성 도장',
+    work: '거실·안방 베란다 수성 페인트',
+    cal: { text: '도장', sub: '발코니', tone: 'violet' },
+    notes: [],
+    partnerNotes: [] },
+
+  { start: '2027-01-15', end: '2027-01-15',
+    title: '인테리어 필름',
+    work: '현관문 필름 리폼 · 현관 파티션 · 9mm 문틀 · 샤시 문선 래핑 (방문은 기성 필름 마감)',
+    cal: { text: '필름', sub: '현관·문틀', tone: 'violet' },
     notes: [],
     partnerNotes: [] },
 
