@@ -179,10 +179,10 @@ window.SCHEDULE = [
     partnerNotes: [] },
 
   { start: '2027-01-28', end: '2027-01-28',
-    title: '마감 공사 (완공)',
-    work: '마감 보수 · 전기 점검 · 최종 정리',
+    title: '마감 공사 · 에어컨 실내기 설치 (완공)',
+    work: '마감 보수 · 전기 점검 · 시스템에어컨 실내기 4대 설치·시운전 · 최종 정리',
     tag: '완공',
-    cal: { text: '마감', sub: '완공', tone: 'gold', tag: '완공' },
+    cal: { text: '마감', sub: '에어컨 실내기', tone: 'gold', tag: '완공' },
     notes: [],
     partnerNotes: ['회로별 절연저항 측정값을 기록해 둡니다.'] },
 
