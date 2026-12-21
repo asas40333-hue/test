@@ -930,12 +930,138 @@
       <span class="section-desc">메종플러스 대표가 직접 기록합니다</span>
     </div>
 
-    <div class="card">
-      <div class="log-item">
-        <div class="log-date">착공 준비</div>
-        <div class="log-work">공사 일정 확정 후 첫 기록이 올라갑니다</div>
+    <!-- 2026.12.21 공사 전 현장 사진 (29장 · 원본은 드라이브 00_시공전_사진) -->
+    <div class="card" style="border-left: 4px solid var(--accent);">
+      <div class="log-item" style="border-left-color: var(--accent);">
+        <div class="log-date">2026.12.21 (월) · 공사 전</div>
+        <div class="log-work">착공 전 현장 상태 · 사진 29컷 기록</div>
       </div>
-      <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">계약과 함께 착공일과 공정 일정이 확정되면 이 화면에 바로 반영됩니다. 공사가 시작되면 매일 작업 내용과 현장 사진을 날짜별로 정리해 올려 드리니, 언제든 편하게 열어 보시면 됩니다.</p>
+      <p style="font-size: 13px; color: var(--text-muted); line-height: 1.65; margin-top: 6px; word-break: keep-all;">
+        12/24 착공을 앞두고 현관·거실·주방·방 3칸·욕실 2칸·베란다·다용도실의 현재 상태를 29컷으로 기록해 두었습니다.
+        공사가 끝나면 같은 자리에서 다시 찍어 공사 전과 후를 나란히 비교해 드리겠습니다. 사진을 누르면 크게 볼 수 있습니다.
+      </p>
+
+      <div class="photo-grid day2-grid">
+        <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_before_01.jpg','01 · 현관 입구 (공사 전)')">
+          <img src="images/damoa_before_01.jpg" alt="현관 입구 공사 전">
+          <div class="photo-badge">01 현관</div>
+        </div>
+        <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_before_03.jpg','03 · 거실 창가 (공사 전)')">
+          <img src="images/damoa_before_03.jpg" alt="거실 창가 공사 전">
+          <div class="photo-badge">03 거실 창</div>
+        </div>
+        <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_before_06.jpg','06 · 거실에서 본 주방·현관 쪽 (공사 전)')">
+          <img src="images/damoa_before_06.jpg" alt="거실에서 본 주방·현관 쪽 공사 전">
+          <div class="photo-badge">06 거실·주방</div>
+        </div>
+        <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_before_07.jpg','07 · 주방 · 가스 배관 (공사 전)')">
+          <img src="images/damoa_before_07.jpg" alt="주방 · 가스 배관 공사 전">
+          <div class="photo-badge">07 주방</div>
+        </div>
+        <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_before_09.jpg','09 · 안방 창문 쪽 (공사 전)')">
+          <img src="images/damoa_before_09.jpg" alt="안방 창문 쪽 공사 전">
+          <div class="photo-badge">09 안방</div>
+        </div>
+        <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_before_17.jpg','17 · 거실 욕실 1 (공사 전)')">
+          <img src="images/damoa_before_17.jpg" alt="거실 욕실 1 공사 전">
+          <div class="photo-badge">17 거실 욕실</div>
+        </div>
+      </div>
+      <button class="gallery-toggle" onclick="var g=document.getElementById('before-gallery');var o=g.hasAttribute('hidden');if(o){g.removeAttribute('hidden');}else{g.setAttribute('hidden','');}this.textContent=o?'접기':'전체 29장 펼쳐보기 (23장 더)';">전체 29장 펼쳐보기 (23장 더)</button>
+      <div class="day1-gallery" id="before-gallery" hidden>
+        <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_before_02.jpg','02 · 현관 · 거실 쪽 (공사 전)')">
+          <img src="images/damoa_before_02.jpg" alt="현관 · 거실 쪽 공사 전" loading="lazy">
+          <div class="photo-badge">02 현관·거실</div>
+        </div>
+        <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_before_04.jpg','04 · 거실 TV 벽면 (공사 전)')">
+          <img src="images/damoa_before_04.jpg" alt="거실 TV 벽면 공사 전" loading="lazy">
+          <div class="photo-badge">04 TV 벽</div>
+        </div>
+        <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_before_05.jpg','05 · 거실 소파 벽면 (공사 전)')">
+          <img src="images/damoa_before_05.jpg" alt="거실 소파 벽면 공사 전" loading="lazy">
+          <div class="photo-badge">05 소파 벽</div>
+        </div>
+        <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_before_08.jpg','08 · 주방 · 냉장고 자리·베란다 문 (공사 전)')">
+          <img src="images/damoa_before_08.jpg" alt="주방 · 냉장고 자리·베란다 문 공사 전" loading="lazy">
+          <div class="photo-badge">08 냉장고 자리</div>
+        </div>
+        <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_before_10.jpg','10 · 안방 측면 벽 (공사 전)')">
+          <img src="images/damoa_before_10.jpg" alt="안방 측면 벽 공사 전" loading="lazy">
+          <div class="photo-badge">10 안방 벽</div>
+        </div>
+        <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_before_11.jpg','11 · 안방 문 · 욕실 입구 (공사 전)')">
+          <img src="images/damoa_before_11.jpg" alt="안방 문 · 욕실 입구 공사 전" loading="lazy">
+          <div class="photo-badge">11 안방 욕실 입구</div>
+        </div>
+        <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_before_12.jpg','12 · 안방 욕실 1 (공사 전)')">
+          <img src="images/damoa_before_12.jpg" alt="안방 욕실 1 공사 전" loading="lazy">
+          <div class="photo-badge">12 안방 욕실</div>
+        </div>
+        <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_before_13.jpg','13 · 안방 욕실 2 (공사 전)')">
+          <img src="images/damoa_before_13.jpg" alt="안방 욕실 2 공사 전" loading="lazy">
+          <div class="photo-badge">13 안방 욕실</div>
+        </div>
+        <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_before_14.jpg','14 · 안방 욕실 3 (공사 전)')">
+          <img src="images/damoa_before_14.jpg" alt="안방 욕실 3 공사 전" loading="lazy">
+          <div class="photo-badge">14 안방 욕실</div>
+        </div>
+        <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_before_15.jpg','15 · 안방 욕실 4 (공사 전)')">
+          <img src="images/damoa_before_15.jpg" alt="안방 욕실 4 공사 전" loading="lazy">
+          <div class="photo-badge">15 안방 욕실</div>
+        </div>
+        <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_before_16.jpg','16 · 안방 욕실 5 (공사 전)')">
+          <img src="images/damoa_before_16.jpg" alt="안방 욕실 5 공사 전" loading="lazy">
+          <div class="photo-badge">16 안방 욕실</div>
+        </div>
+        <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_before_18.jpg','18 · 거실 욕실 2 (공사 전)')">
+          <img src="images/damoa_before_18.jpg" alt="거실 욕실 2 공사 전" loading="lazy">
+          <div class="photo-badge">18 거실 욕실</div>
+        </div>
+        <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_before_19.jpg','19 · 거실 욕실 3 (공사 전)')">
+          <img src="images/damoa_before_19.jpg" alt="거실 욕실 3 공사 전" loading="lazy">
+          <div class="photo-badge">19 거실 욕실</div>
+        </div>
+        <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_before_20.jpg','20 · 거실 욕실 4 (공사 전)')">
+          <img src="images/damoa_before_20.jpg" alt="거실 욕실 4 공사 전" loading="lazy">
+          <div class="photo-badge">20 거실 욕실</div>
+        </div>
+        <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_before_21.jpg','21 · 작은방 창문 (공사 전)')">
+          <img src="images/damoa_before_21.jpg" alt="작은방 창문 공사 전" loading="lazy">
+          <div class="photo-badge">21 작은방</div>
+        </div>
+        <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_before_22.jpg','22 · 중간방 (공사 전)')">
+          <img src="images/damoa_before_22.jpg" alt="중간방 공사 전" loading="lazy">
+          <div class="photo-badge">22 중간방</div>
+        </div>
+        <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_before_23.jpg','23 · 입구방 · 기존 붙박이·창문 아래 (공사 전)')">
+          <img src="images/damoa_before_23.jpg" alt="입구방 · 기존 붙박이·창문 아래 공사 전" loading="lazy">
+          <div class="photo-badge">23 입구방</div>
+        </div>
+        <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_before_24.jpg','24 · 입구방 벽지 (공사 전)')">
+          <img src="images/damoa_before_24.jpg" alt="입구방 벽지 공사 전" loading="lazy">
+          <div class="photo-badge">24 입구방 벽지</div>
+        </div>
+        <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_before_25.jpg','25 · 앞베란다 · 거실 쪽 (공사 전)')">
+          <img src="images/damoa_before_25.jpg" alt="앞베란다 · 거실 쪽 공사 전" loading="lazy">
+          <div class="photo-badge">25 앞베란다</div>
+        </div>
+        <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_before_26.jpg','26 · 앞베란다 · 반대쪽 (공사 전)')">
+          <img src="images/damoa_before_26.jpg" alt="앞베란다 · 반대쪽 공사 전" loading="lazy">
+          <div class="photo-badge">26 앞베란다</div>
+        </div>
+        <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_before_27.jpg','27 · 다용도실 · 베란다장 (공사 전)')">
+          <img src="images/damoa_before_27.jpg" alt="다용도실 · 베란다장 공사 전" loading="lazy">
+          <div class="photo-badge">27 다용도실</div>
+        </div>
+        <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_before_28.jpg','28 · 다용도실 · 세탁·가스계량기 (공사 전)')">
+          <img src="images/damoa_before_28.jpg" alt="다용도실 · 세탁·가스계량기 공사 전" loading="lazy">
+          <div class="photo-badge">28 다용도실</div>
+        </div>
+        <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_before_29.jpg','29 · 세탁기 수전 · 콘센트 (공사 전)')">
+          <img src="images/damoa_before_29.jpg" alt="세탁기 수전 · 콘센트 공사 전" loading="lazy">
+          <div class="photo-badge">29 세탁 수전</div>
+        </div>
+      </div>
     </div>
 
     <div class="card" style="text-align: center; padding: 26px 20px;">
