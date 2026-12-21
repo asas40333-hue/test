@@ -1828,5 +1828,20 @@
   </script>
   <script src="site.js?v=20261220b"></script>
   <script src="app.js?v=20261219d"></script>
+  <!-- 녹화용 모드(?rec=1): 동·호수를 ○○○동 ○○○호로 가림 — app.js가 현장명을 채운 뒤 실행 -->
+  <script>
+    (function () {
+      if (!document.documentElement.classList.contains('rec-mode')) return;
+      var fix = function (t) { return t.replace(/\d{2,4}동/g, '○○○동').replace(/\d{2,4}호/g, '○○○호'); };
+      var run = function (root) {
+        var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+        while ((n = w.nextNode())) { var v = fix(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }
+        document.title = fix(document.title);
+      };
+      run(document.body);
+      new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (x) { if (x.nodeType === 1) run(x); else if (x.nodeType === 3) x.nodeValue = fix(x.nodeValue); }); }); })
+        .observe(document.body, { childList: true, subtree: true });
+    })();
+  </script>
 </body>
 </html>
