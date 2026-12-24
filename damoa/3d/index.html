@@ -86,11 +86,11 @@ const $=i=>document.getElementById(i);
 const rows=(id,a)=>$(id).innerHTML=a.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
 rows('d1',[['거실','4,500 × 3,600'],['거실 확장부','4,500 × 1,800'],['안방','4,500 × 3,900'],['주방','3,000 × 2,700'],['입구방','3,300 × 2,700'],['중방 (확장 포함)','3,000 × 4,100'],['거실 욕실 세로','1,700'],['안방 욕실 세로','1,500'],['안방 베란다 폭','1,200'],['주방 베란다 폭','1,500']]);
 rows('d2',[['천장 높이 (거실 TV벽)','2,300'],['TV벽 길이','4,000'],['현관 파티션 (1,080 + 계단참 400)','1,480'],['신발장 쪽 벽','1,840'],['냉장고 옆 가벽','700'],['식탁 가림 가벽','300'],['냉장고장','700 × 1,800']]);
-rows('d3',[['벽 두께','120~200'],['천장 단내림 깊이','200'],['3연동 중문 폭','약 1,400'],['터닝도어 2곳 폭','약 700 · 850'],['안방 욕실 가벽 위치','입구 쪽 벽에서 1,160'],['방문·창문 크기와 높이','도면과 사진에서 어림'],['거실 확장부 수납장','폭 1,000 × 깊이 480'],['화장대','폭 900 × 높이 750'],['신발장 가운데 오픈 칸 높이','300'],['싱크대·붙박이장·가구','자리만 표시']]);
+rows('d3',[['벽 두께','120~200'],['천장 단내림 깊이','200'],['3연동 중문 폭','약 1,400'],['터닝도어 2곳 폭','약 700 · 850'],['안방 욕실 가벽 위치','입구 쪽 벽에서 1,160'],['방문·창문 크기와 높이','도면과 사진에서 어림'],['거실 확장부 수납장','폭 1,000 × 깊이 480'],['화장대','폭 900 × 높이 750'],['신발장 가운데 오픈 칸 높이','300'],['입구방 미닫이문 폭','현장에서 잰 뒤 정함'],['입구방 장 안 구성','예시'],['거실 욕실 젠다이 높이와 두께','그림에서 어림'],['싱크대·가구','자리만 표시']]);
 
 /* ===== 집 데이터: x 오른쪽, y 창 쪽, z 높이 (mm). 거실 왼쪽 벽 중심 x=0, 주방 베란다 바깥벽 y=0 ===== */
 const H=2300, DROP=200, CX=4350, CY=6400;
-const S={after:true,view:'all',hl:true,hlw:false,furn:true,name:true,dim:false,low:false,open:false};
+const S={after:true,view:'all',hl:true,hlw:false,furn:true,name:true,dim:false,low:false,open:false,slide:false};
 let bufs={}, solids=[], cut=1e9, edge=[];
 const edged=new Set(['nwall','ndoor','tdoor','leaf','white','cer','spot','spotup','fabric','bed','pillow','steel','ac']);
 const V=(x,y,z)=>[(x-CX)/1000,z/1000,(y-CY)/1000];
@@ -158,7 +158,7 @@ function build(){
   wall('h',12200,4600,9600,200,[[4850,8850,450,2200,'win4']]);
   wall('v',9500,5600,12100,160);
   /* 안쪽 벽 */
-  wall('v',-300,1590,5980,160,[[1600,2800,0,2150,'']]);
+  wall('v',-300,1590,5980,160,[[1600,2800,0,A?H:2150,'']]);
   wall('h',2850,-950,-380,120);wall('v',-950,1590,2910,120);
   wall('h',4200,-220,3080,160,[[2050,2850,0,2070,'']]);
   wall('v',3000,1590,4120,160);
@@ -195,8 +195,18 @@ function build(){
     const y0=5980,y1=7340,P=(y1-y0)/3;box('nwall',1530,y0,H-40,1650,y1,H);
     for(let i=0;i<3;i++){const a=S.open?y0+i*12:y0+i*P,b=a+P,x=1545+i*34;
       box('ndoor',x,a,0,x+26,a+25,H-40);box('ndoor',x,b-25,0,x+26,b,H-40);box('ndoor',x,a+25,H-70,x+26,b-25,H-40);box('ndoor',x,a+25,0,x+26,b-25,770);box('moru',x+9,a+25,770,x+17,b-25,H-70)}
-    /* 입구방 붙박이 슬라이딩 문 */
-    box('leaf',-330,1600,0,-305,2220,2150);box('leaf',-300,2180,0,-275,2800,2150);
+    /* 입구방 붙박이: 장 전체 넓이 미닫이문 한 짝. 천장 레일을 타고 왼쪽 벽 앞으로 다 밀림 */
+    const sy=S.slide?2804:1595,X0=-886,X1=-236;
+    box('steel',-212,1592,2284,-156,4048,2299);box('leaf',-201,sy,11,-167,sy+1230,2280);
+    box('tv',-167,sy+48,930,-164,sy+78,1230);
+    box('white',X0,1592,0,X0+8,2798,2280,{solid:1});for(const y of[1592,2186,2780])box('white',X0,y,0,X1,y+18,2280,{solid:1});
+    for(const[z0,z1]of[[0,78],[1960,1978],[2262,2280]])box('white',X0+8,1610,z0,X1-(z0===1960?12:0),2780,z1);
+    for(const z of[960,1290,1620])box('white',X0+8,1610,z,X1-15,2186,z+18);
+    for(const[z,h]of[[82,284],[370,284],[658,298]])box('white',X1-20,1613,z,X1,2183,z+h);
+    for(const z of[368,656])box('line',X1-1,1613,z-2,X1+1,2183,z+2);
+    box('steel',-552,2204,1868,-530,2780,1890);
+    if(S.furn){for(let i=0;i<8;i++){const y=2250+i*64;box(['pillow','fabric','rug','oak'][i%4],-750,y,1840-[980,900,1060,860][i%4],-330,y+30,1840)}
+      for(const z of[978,1308,1638])for(const y of[1640,1910])for(let j=0;j<3;j++)box(['rug','fabric','pillow'][j],-650,y,z+j*52,-276,y+240,z+48+j*52)}
   }else{box('leaf',-320,1600,0,-280,2190,2150);box('leaf',-320,2210,0,-280,2800,2150);door(6080,6300,6120,7020)}
   /* 천장 */
   if(walk){
@@ -225,6 +235,9 @@ function build(){
     box('glow',1150,2850,H-40,1650,3350,H-2);box('glow',7250,3600,H-40,7750,4100,H-2);
     box('ac',1640,11650,H-DROP-12,2840,12110,H-DROP);box('ac',4650,8480,H-DROP-12,5050,9520,H-DROP);
   }
+  /* 거실 욕실 젠다이: 욕조와 세면기 뒤는 바닥부터, 변기 위는 같은 윗선으로 얇게 */
+  if(A){box('bath',-214,4286,0,1240,4406,950,{solid:1});box('bath',1240,4286,870,1814,4406,950);
+    box('line',1240,4405,868,1814,4407,872);box('line',-214,4405,948,1814,4407,952);box('line',1238,4405,0,1242,4407,870)}
   /* 욕실 벽 타일, 주방 벽 타일 자리 */
   if(A){const t=(...a)=>box('bath',...a);
     t(-220,4280,0,1820,4286,H);t(-220,5814,0,1820,5820,H);t(-220,4286,0,-214,5814,H);t(1814,4286,0,1820,5150,H);t(1814,5150,2070,1820,5814,H);
@@ -253,7 +266,7 @@ function furniture(){
   b('oak',4600,8250,0,4660,10050,950);b('bed',4660,8350,120,6660,9950,480);box('pillow',4720,8450,480,5120,9100,600);box('pillow',4720,9200,480,5120,9850,600);
   b('white',8310,7190,0,8890,10900,2280);for(let y=7190+618;y<10800;y+=618)box('line',8306,y,40,8310,y+4,2250);
   /* 거실 욕실 */
-  b('cer',-215,4285,0,535,5815,560);box('water',-150,4350,560,470,5750,564);b('cer',640,4285,780,1140,4720,860);box('cer',820,4285,0,960,4420,780);b('cer',1320,4285,0,1690,4950,400);b('cer',1320,4285,400,1690,4470,820);
+  b('cer',-215,4406,0,535,5815,560);box('water',-150,4470,560,470,5750,564);b('cer',630,4406,770,1150,4856,850);box('cer',805,4406,410,975,4616,770);b('cer',1320,4285,0,1690,4950,400);b('cer',1320,4285,400,1690,4470,820);
   /* 안방 화장대와 욕실 */
   b('white',6085,5685,0,6980,6085,750);box('line',6531,6085,20,6535,6088,730);disc('glow',6532,1480,395,5694);disc('mirror',6532,1480,350,5700);
   b('cer',7450,5685,780,7900,6080,860);box('cer',7600,5685,0,7740,5820,780);b('cer',8110,5685,0,8470,6330,400);b('cer',8110,5685,400,8470,5870,820);
@@ -328,7 +341,7 @@ function drawLabels(w,h){
 const cam=new THREE.PerspectiveCamera(40,1,.05,80),orb=new THREE.OrbitControls(cam,$('cv'));
 orb.enableDamping=true;orb.dampingFactor=.12;orb.maxPolarAngle=1.45;orb.minDistance=4;orb.maxDistance=34;orb.addEventListener('change',()=>dirty=true);
 let yaw=0,pitch=0,goal=null,dirty=true,W=1,Hh=1;const keys={};
-const spots={'현관·중문':[3500,8700,900,6700],거실:[700,7900,3500,11200],확장부:[4050,12450,1200,9800],주방:[4650,6200,4350,1500],안방:[7900,7700,5000,10900],입구방:[250,3900,2700,1700],중방:[6500,5200,8000,1500],'거실 욕실':[1700,5640,300,4400,-.32],파우더룸:[6480,8000,6500,5600,-.1],'안방 욕실':[7330,6900,8450,5700,-.32]};
+const spots={'현관·중문':[3500,8700,900,6700],거실:[700,7900,3500,11200],확장부:[4050,12450,1200,9800],주방:[4650,6200,4350,1500],안방:[7900,7700,5000,10900],입구방:[2520,3560,-220,2700,-.1],중방:[6500,5200,8000,1500],'거실 욕실':[1000,5640,960,4286,-.38],파우더룸:[6480,8000,6500,5600,-.1],'안방 욕실':[7330,6900,8450,5700,-.32]};
 function home(){const narrow=W<Hh*1.05;cam.fov=40;const d=narrow?1.42*Math.min(1.35,1.05*Hh/W):1;orb.target.set(.1,0,.7);cam.position.set(-3.4*d,15.6*d,13*d);orb.enabled=true;orb.update()}
 function go(n){S.view=n;const p=spots[n];$('pad').style.display=n==='all'?'none':'grid';
   if(n==='all')home();else{orb.enabled=false;goal=null;cam.fov=W<Hh?78:66;cam.position.set(...V(p[0],p[1],1500));yaw=Math.atan2(-(p[2]-p[0]),-(p[3]-p[1]));pitch=p[4]||-.06}
@@ -362,12 +375,12 @@ const mk=(p,id,t)=>{const b=document.createElement('button');b.type='button';b.i
 const vb={all:mk('views','v-all','전체 보기')};Object.keys(spots).forEach((n,i)=>vb[n]=mk('views','v-'+i,n));
 for(const n in vb)vb[n].onclick=()=>go(n);
 const sw=c=>`<i class="sw" style="background:${c}"></i>`;
-const tg={hl:mk('toggles','t-hl',sw('#8a5a24')+sw('#6b4fa0')+'새로 생기는 곳 표시'),open:mk('toggles','t-open','중문 열기'),furn:mk('toggles','t-furn','가구 자리'),name:mk('toggles','t-name','방 이름'),dim:mk('toggles','t-dim','도면 치수선'),low:mk('toggles','t-low','벽 낮춰 보기')};
+const tg={hl:mk('toggles','t-hl',sw('#8a5a24')+sw('#6b4fa0')+'새로 생기는 곳 표시'),open:mk('toggles','t-open','중문 열기'),slide:mk('toggles','t-slide','입구방 장문 열기'),furn:mk('toggles','t-furn','가구 자리'),name:mk('toggles','t-name','방 이름'),dim:mk('toggles','t-dim','도면 치수선'),low:mk('toggles','t-low','벽 낮춰 보기')};
 const key=k=>k==='hl'&&S.view!=='all'?'hlw':k;
 for(const k in tg)tg[k].onclick=()=>{S[key(k)]=!S[key(k)];rebuild();press()};
 $('b-after').onclick=()=>{S.after=true;rebuild();press()};$('b-before').onclick=()=>{S.after=false;rebuild();press()};
 function press(){$('b-after').setAttribute('aria-pressed',S.after);$('b-before').setAttribute('aria-pressed',!S.after);for(const n in vb)vb[n].setAttribute('aria-pressed',S.view===n);
-  const all=S.view==='all';for(const k in tg){tg[k].setAttribute('aria-pressed',S[key(k)]);tg[k].hidden=(!S.after&&(k==='hl'||k==='open'||k==='furn'))||(!all&&(k==='name'||k==='dim'||k==='low'))}}
+  const all=S.view==='all';for(const k in tg){tg[k].setAttribute('aria-pressed',S[key(k)]);tg[k].hidden=(!S.after&&(k==='hl'||k==='open'||k==='slide'||k==='furn'))||(!all&&(k==='name'||k==='dim'||k==='low'))}}
 if(!document.fullscreenEnabled)$('full').hidden=true;
 $('full').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen()).catch(()=>{})};
 document.addEventListener('fullscreenchange',()=>$('full').textContent=document.fullscreenElement?'작게 보기':'크게 보기');
