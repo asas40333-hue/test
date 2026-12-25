@@ -781,6 +781,9 @@
     /* 탭 */
     .nav-tabs { padding: 5px; border-radius: 16px; gap: 4px; box-shadow: var(--shadow); position: sticky; top: 72px; z-index: 40; }
     .nav-tab { font-size: 14.5px; padding: 13px 0; border-radius: 12px; letter-spacing: -0.5px; color: #4b5563; }
+    .nav-tab { font-size: clamp(12px, 3.6vw, 14.5px); padding: 9px 0 10px; line-height: 1.3; white-space: nowrap; }
+    .tab-content .card { scroll-margin-top: 150px; }
+    .nav-ico { display: block; font-size: 17px; line-height: 1.25; }
     .nav-tab.active { background: var(--primary); box-shadow: 0 4px 10px rgba(31, 58, 95, 0.28); }
 
     /* 제목 · 카드 */
@@ -904,8 +907,22 @@
   <!-- 녹화용 모드: 주소 끝에 ?rec=1 을 붙이면 출입 비밀번호를 모자이크(흐림) 처리 — 쇼츠·화면 녹화용, 평소 화면은 그대로 -->
   <style>.rec-mode .pw{filter:blur(9px);user-select:none;}</style>
   <script>if(/[?&]rec=1/.test(location.search))document.documentElement.classList.add('rec-mode');</script>
+  <!-- 탭 내비게이션 -->
+  <nav class="nav-tabs">
+    <div class="nav-tab active" data-tab="log" onclick="switchTab('log', this)"><span class="nav-ico">📸</span>현장일지</div>
+    <div class="nav-tab" data-tab="look" onclick="switchTab('look', this)"><span class="nav-ico">🏠</span>완공모습</div>
+    <div class="nav-tab" data-tab="spec" onclick="switchTab('spec', this)"><span class="nav-ico">🧱</span>자재스펙</div>
+    <div class="nav-tab" data-tab="schedule" onclick="switchTab('schedule', this)"><span class="nav-ico">📅</span>공정일정</div>
+    <div class="nav-tab" data-tab="payment" onclick="switchTab('payment', this)"><span class="nav-ico">📄</span>계약·정산</div>
+  </nav>
+
+  <!-- ═══════════ 1. 현장 일지 탭 ═══════════
+       새 날짜 카드는 이 줄 바로 아래(맨 위)에 추가합니다. 최신이 위.
+       사진: images/현장약칭_day06_01.jpg 처럼 이름 짓고 긴 쪽 1200px 로 줄여 넣습니다.
+       'N일차'는 달력 상세창과 같은 기준(site.js 의 dayBase)으로 적습니다. -->
+  <div id="tab-log" class="tab-content active">
   <!-- 출입 비밀번호 (공사 기간 중에만 표시 · 완공 후 이 카드 삭제하고 도어락 번호 변경 안내) -->
-  <div class="door-card" style="margin:12px 16px 0;padding:14px 16px;background:#fffaf0;border:1px solid #e8d5b0;border-left:5px solid #b08d57;border-radius:12px;">
+  <div class="door-card" style="margin:0 0 18px;padding:14px 16px;background:#fffaf0;border:1px solid #e8d5b0;border-left:5px solid #b08d57;border-radius:12px;">
     <div style="font-weight:700;color:#1b365d;font-size:16px;margin-bottom:8px;">🔑 출입 비밀번호</div>
     <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed #e8d5b0;">
       <span style="color:#4b5563;font-size:15px;">1층 로비</span>
@@ -918,265 +935,6 @@
     <div style="font-size:12.5px;color:#6b7280;margin-top:4px;">세대 현관은 번호 입력 후 * (별표)를 누릅니다. · 공사 기간에만 표시됩니다.</div>
   </div>
 
-  <!-- 우리 집 3D로 보기 (3d/ 폴더 · 고치는 방법은 저장소 CLAUDE.md 안내 표의 damoa/3d/ 줄) -->
-  <a href="3d/index.html" style="display:flex;align-items:center;gap:12px;margin:12px 16px 14px;padding:14px 16px;background:#fff;border:1px solid var(--border);border-left:5px solid var(--primary);border-radius:12px;box-shadow:var(--shadow);text-decoration:none;color:var(--text);">
-    <span style="font-size:28px;line-height:1;flex-shrink:0;">🏠</span>
-    <span style="flex:1;min-width:0;word-break:keep-all;">
-      <span style="display:block;font-weight:800;font-size:17px;color:#1b365d;">우리 집 3D로 보기</span>
-      <span style="display:block;font-size:14px;color:#4b5563;line-height:1.5;margin-top:2px;">손가락으로 돌려 보고, 방마다 걸어 볼 수 있습니다.</span>
-    </span>
-    <span style="flex-shrink:0;padding:10px 14px;border-radius:10px;background:var(--primary);color:#fff;font-weight:800;font-size:15px;">열기</span>
-  </a>
-
-  <!-- 완공 예상 이미지 (3D를 실사로 뽑은 이미지 15장 · images/expected-20261224/ · 옆으로 밀어 보고 누르면 크게) -->
-  <div style="margin:0 16px 14px;padding:14px 0 12px 16px;background:#fff;border:1px solid var(--border);border-left:5px solid var(--primary);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;">
-    <div style="font-weight:800;font-size:17px;color:#1b365d;">완공 예상 이미지</div>
-    <div style="font-size:14px;color:#4b5563;line-height:1.5;margin:2px 16px 10px 0;word-break:keep-all;">3D 이미지라 실제와 조금 다를 수 있고, 싱크대와 거실 확장부 수납장은 확정 전입니다. 가구와 소품은 예시입니다. 주방 베란다는 하부장만 둔 1안과 위에 장을 더한 2안을 함께 보여 드리며, 실측 뒤 치수가 바뀔 수 있습니다. 옆으로 밀어 보고, 누르면 크게 보입니다.</div>
-    <div style="display:flex;gap:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:0 16px 4px 0;">
-      <button type="button" onclick="openSpecPhoto('images/expected-20261224/living-window.jpg','거실 · 창 쪽 — 확장부 수납장은 확정 전입니다 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-        <img src="images/expected-20261224/living-window_thumb.jpg" alt="거실 · 창 쪽 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;">거실 · 창 쪽</span>
-      </button>
-      <button type="button" onclick="openSpecPhoto('images/expected-20261224/living-entry.jpg','거실에서 본 현관 파티션·주방 쪽 — 싱크대는 확정 전이라 자리만 보입니다 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-        <img src="images/expected-20261224/living-entry_thumb.jpg" alt="거실 · 현관 쪽 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;">거실 · 현관 쪽</span>
-      </button>
-      <button type="button" onclick="openSpecPhoto('images/expected-20261224/entry-door.jpg','현관 중문 · 복도에서 본 모습 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-        <img src="images/expected-20261224/entry-door_thumb.jpg" alt="현관 중문 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;">현관 중문</span>
-      </button>
-      <button type="button" onclick="openSpecPhoto('images/expected-20261224/bedroom.jpg','안방 · 창과 침대 쪽 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-        <img src="images/expected-20261224/bedroom_thumb.jpg" alt="안방 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;">안방</span>
-      </button>
-      <button type="button" onclick="openSpecPhoto('images/expected-20261224/vanity.jpg','안방 화장대 · 원형 조명 거울 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-        <img src="images/expected-20261224/vanity_thumb.jpg" alt="안방 화장대 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;">안방 화장대</span>
-      </button>
-      <button type="button" onclick="openSpecPhoto('images/expected-20261224/entry-room-closed.jpg','입구방 · 붙박이장 미닫이문을 닫은 모습 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-        <img src="images/expected-20261224/entry-room-closed_thumb.jpg" alt="입구방 · 문 닫음 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;">입구방 · 문 닫음</span>
-      </button>
-      <button type="button" onclick="openSpecPhoto('images/expected-20261224/entry-room-open.jpg','입구방 · 붙박이장 미닫이문을 연 모습 — 장 안쪽 구성은 예시입니다 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-        <img src="images/expected-20261224/entry-room-open_thumb.jpg" alt="입구방 · 문 열음 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;">입구방 · 문 열음</span>
-      </button>
-      <button type="button" onclick="openSpecPhoto('images/expected-20261224/middle-room.jpg','중방 · 창 쪽 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-        <img src="images/expected-20261224/middle-room_thumb.jpg" alt="중방 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;">중방</span>
-      </button>
-      <button type="button" onclick="openSpecPhoto('images/expected-20261224/kitchen.jpg','주방 — 싱크대는 확정 전이라 기본형으로 넣은 모습입니다 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-        <img src="images/expected-20261224/kitchen_thumb.jpg" alt="주방 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;">주방</span>
-      </button>
-      <button type="button" onclick="openSpecPhoto('images/expected-20261224/bath-living.jpg','거실 욕실 · 욕조와 세면대 쪽 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-        <img src="images/expected-20261224/bath-living_thumb.jpg" alt="거실 욕실 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;">거실 욕실</span>
-      </button>
-      <button type="button" onclick="openSpecPhoto('images/expected-20261224/bath-master.jpg','안방 욕실 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-        <img src="images/expected-20261224/bath-master_thumb.jpg" alt="안방 욕실 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;">안방 욕실</span>
-      </button>
-      <button type="button" onclick="openSpecPhoto('images/expected-20261224/veranda-a-cabinet-v2.jpg','주방 베란다 1안 · 하부장만 둔 모습 — 가구와 가전 모양은 예시이고, 실측 뒤 치수가 바뀔 수 있습니다 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-        <img src="images/expected-20261224/veranda-a-cabinet-v2_thumb.jpg" alt="주방 베란다 1안 · 하부장만 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;word-break:keep-all;">주방 베란다 1안 · 하부장만</span>
-      </button>
-      <button type="button" onclick="openSpecPhoto('images/expected-20261224/veranda-a-washer-v2.jpg','주방 베란다 1안 · 세탁기 쪽, 위에 장이 없는 모습 — 가구와 가전 모양은 예시이고, 실측 뒤 치수가 바뀔 수 있습니다 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-        <img src="images/expected-20261224/veranda-a-washer-v2_thumb.jpg" alt="주방 베란다 1안 · 세탁기 쪽 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;word-break:keep-all;">주방 베란다 1안 · 세탁기 쪽</span>
-      </button>
-      <button type="button" onclick="openSpecPhoto('images/expected-20261224/veranda-b-cabinet-v2.jpg','주방 베란다 2안 · 하부장 위에 상부장을 더한 모습 — 가구와 가전 모양은 예시이고, 실측 뒤 치수가 바뀔 수 있습니다 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-        <img src="images/expected-20261224/veranda-b-cabinet-v2_thumb.jpg" alt="주방 베란다 2안 · 상부장 추가 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;word-break:keep-all;">주방 베란다 2안 · 상부장 추가</span>
-      </button>
-      <button type="button" onclick="openSpecPhoto('images/expected-20261224/veranda-b-washer-v2.jpg','주방 베란다 2안 · 세탁기 위에 세탁장을 더한 모습 — 가구와 가전 모양은 예시이고, 실측 뒤 치수가 바뀔 수 있습니다 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-        <img src="images/expected-20261224/veranda-b-washer-v2_thumb.jpg" alt="주방 베란다 2안 · 세탁장 추가 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;word-break:keep-all;">주방 베란다 2안 · 세탁장 추가</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- 거실 조명 비교 (40cm 안: living-all-light40.jpg·living-window-muine.jpg·living-entry-muine.jpg / 60cm 안: living-*-light60.jpg · 고객님이 고르시면 이 칸을 정리) -->
-  <div style="margin:0 16px 14px;padding:14px 16px;background:#fff;border:1px solid var(--border);border-left:5px solid var(--primary);border-radius:12px;box-shadow:var(--shadow);">
-    <div style="font-weight:800;font-size:17px;color:#1b365d;">거실 조명 비교 · 벽에서 40cm와 60cm</div>
-    <div style="font-size:14px;color:#4b5563;line-height:1.5;margin-top:2px;word-break:keep-all;">거실 천장 등의 자리를 두 가지로 잡아 본 비교 이미지입니다. 아직 확정 전이니, 보시고 마음에 드는 쪽을 알려 주세요. 누르면 크게 보입니다.</div>
-    <div style="font-size:14px;color:var(--text);line-height:1.55;margin-top:8px;word-break:keep-all;"><b>40cm 안</b> — 소파 쪽과 TV 쪽 벽에서 40cm 떨어진 줄에 등을 3개씩 고르게 두고, 실링팬 앞뒤에 1개씩 더 둡니다. 모두 8개입니다.</div>
-    <div style="font-size:14px;color:var(--text);line-height:1.55;margin-top:4px;word-break:keep-all;"><b>60cm 안</b> — 벽에서 60cm 떨어진 줄마다 가운데에 3개를 모으고 양쪽에 1개씩 둡니다. 실링팬 앞뒤에는 두지 않습니다. 모두 10개입니다.</div>
-    <div style="margin-top:14px;">
-      <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;word-break:keep-all;">거실 전체 <span style="font-weight:500;color:#4b5563;font-size:14px;">창가에서 본 모습</span></div>
-      <div style="display:flex;gap:8px;">
-        <button type="button" onclick="openSpecPhoto('images/expected-20261224/living-all-light40.jpg','거실 전체 · 창가에서 본 모습 — 벽에서 40cm, 등 8개 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-          <img src="images/expected-20261224/living-all-light40_thumb.jpg" alt="거실 전체 · 창가에서 본 모습 · 40cm 안 · 등 8개 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;word-break:keep-all;">40cm 안 · 등 8개</span>
-        </button>
-        <button type="button" onclick="openSpecPhoto('images/expected-20261224/living-all-light60.jpg','거실 전체 · 창가에서 본 모습 — 벽에서 60cm, 등 10개 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-          <img src="images/expected-20261224/living-all-light60_thumb.jpg" alt="거실 전체 · 창가에서 본 모습 · 60cm 안 · 등 10개 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;word-break:keep-all;">60cm 안 · 등 10개</span>
-        </button>
-      </div>
-    </div>
-    <div style="margin-top:14px;">
-      <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;word-break:keep-all;">거실 <span style="font-weight:500;color:#4b5563;font-size:14px;">창 쪽</span></div>
-      <div style="display:flex;gap:8px;">
-        <button type="button" onclick="openSpecPhoto('images/expected-20261224/living-window-muine.jpg','거실 · 창 쪽 — 벽에서 40cm, 등 8개 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-          <img src="images/expected-20261224/living-window-muine_thumb.jpg" alt="거실 · 창 쪽 · 40cm 안 · 등 8개 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;word-break:keep-all;">40cm 안 · 등 8개</span>
-        </button>
-        <button type="button" onclick="openSpecPhoto('images/expected-20261224/living-window-light60.jpg','거실 · 창 쪽 — 벽에서 60cm, 등 10개 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-          <img src="images/expected-20261224/living-window-light60_thumb.jpg" alt="거실 · 창 쪽 · 60cm 안 · 등 10개 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;word-break:keep-all;">60cm 안 · 등 10개</span>
-        </button>
-      </div>
-    </div>
-    <div style="margin-top:14px;">
-      <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;word-break:keep-all;">거실 <span style="font-weight:500;color:#4b5563;font-size:14px;">현관·주방 쪽</span></div>
-      <div style="display:flex;gap:8px;">
-        <button type="button" onclick="openSpecPhoto('images/expected-20261224/living-entry-muine.jpg','거실 · 현관과 주방 쪽 — 벽에서 40cm, 등 8개 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-          <img src="images/expected-20261224/living-entry-muine_thumb.jpg" alt="거실 · 현관과 주방 쪽 · 40cm 안 · 등 8개 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;word-break:keep-all;">40cm 안 · 등 8개</span>
-        </button>
-        <button type="button" onclick="openSpecPhoto('images/expected-20261224/living-entry-light60.jpg','거실 · 현관과 주방 쪽 — 벽에서 60cm, 등 10개 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-          <img src="images/expected-20261224/living-entry-light60_thumb.jpg" alt="거실 · 현관과 주방 쪽 · 60cm 안 · 등 10개 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;word-break:keep-all;">60cm 안 · 등 10개</span>
-        </button>
-      </div>
-      <div style="font-size:14px;color:#4b5563;line-height:1.5;margin-top:6px;word-break:keep-all;">두 안 모두 바닥은 한솔 무이네라이트로 넣은 모습이고, 실제 밝기는 조명 제품과 시간대에 따라 다를 수 있습니다.</div>
-    </div>
-  </div>
-
-  <!-- 거실 바닥 비교 (한샘 라임웜코튼 원본 / 한솔 무이네라이트 -muine.jpg · 바닥재가 확정되면 이 칸을 정리) -->
-  <div style="margin:0 16px 14px;padding:14px 16px;background:#fff;border:1px solid var(--border);border-left:5px solid var(--primary);border-radius:12px;box-shadow:var(--shadow);">
-    <div style="font-weight:800;font-size:17px;color:#1b365d;">거실 바닥 비교 · 라임웜코튼과 무이네라이트</div>
-    <div style="font-size:14px;color:#4b5563;line-height:1.5;margin-top:2px;word-break:keep-all;">600각 마루 두 가지를 거실에 깔아 본 비교 이미지입니다. 화면 색은 실물과 다를 수 있어, 실제 색과 무늬는 자재 샘플로 확인합니다. 누르면 크게 보입니다.</div>
-    <div style="margin-top:14px;">
-      <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;word-break:keep-all;">거실 <span style="font-weight:500;color:#4b5563;font-size:14px;">창 쪽</span></div>
-      <div style="display:flex;gap:8px;">
-        <button type="button" onclick="openSpecPhoto('images/expected-20261224/living-window.jpg','거실 · 창 쪽 — 한샘 라임웜코튼 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-          <img src="images/expected-20261224/living-window_thumb.jpg" alt="거실 · 창 쪽 · 한샘 라임웜코튼 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;word-break:keep-all;">한샘 라임웜코튼</span>
-        </button>
-        <button type="button" onclick="openSpecPhoto('images/expected-20261224/living-window-muine.jpg','거실 · 창 쪽 — 한솔 무이네라이트 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-          <img src="images/expected-20261224/living-window-muine_thumb.jpg" alt="거실 · 창 쪽 · 한솔 무이네라이트 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;word-break:keep-all;">한솔 무이네라이트</span>
-        </button>
-      </div>
-    </div>
-    <div style="margin-top:14px;">
-      <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;word-break:keep-all;">거실 <span style="font-weight:500;color:#4b5563;font-size:14px;">현관·주방 쪽</span></div>
-      <div style="display:flex;gap:8px;">
-        <button type="button" onclick="openSpecPhoto('images/expected-20261224/living-entry.jpg','거실 · 현관과 주방 쪽 — 한샘 라임웜코튼 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-          <img src="images/expected-20261224/living-entry_thumb.jpg" alt="거실 · 현관과 주방 쪽 · 한샘 라임웜코튼 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;word-break:keep-all;">한샘 라임웜코튼</span>
-        </button>
-        <button type="button" onclick="openSpecPhoto('images/expected-20261224/living-entry-muine.jpg','거실 · 현관과 주방 쪽 — 한솔 무이네라이트, 현관 파티션·중문·싱크대도 새 모습 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-          <img src="images/expected-20261224/living-entry-muine_thumb.jpg" alt="거실 · 현관과 주방 쪽 · 한솔 무이네라이트 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;word-break:keep-all;">한솔 무이네라이트</span>
-        </button>
-      </div>
-      <div style="font-size:14px;color:#4b5563;line-height:1.5;margin-top:6px;word-break:keep-all;">무이네라이트 쪽은 바닥 말고도 현관 파티션과 중문, 싱크대가 새로 그린 모습으로 들어가 있습니다. 싱크대 치수는 실측 뒤 바뀔 수 있습니다.</div>
-    </div>
-  </div>
-
-  <!-- 안방 화장대 비교 (기본형 원본 vanity.jpg / 앉아서 쓰는 형 vanity-seat.jpg · 확정되면 이 칸을 정리) -->
-  <div style="margin:0 16px 14px;padding:14px 16px;background:#fff;border:1px solid var(--border);border-left:5px solid var(--primary);border-radius:12px;box-shadow:var(--shadow);">
-    <div style="font-weight:800;font-size:17px;color:#1b365d;">안방 화장대 비교 · 기본형과 앉아서 쓰는 형</div>
-    <div style="font-size:14px;color:#4b5563;line-height:1.5;margin:2px 0 10px;word-break:keep-all;">앉아서 쓰는 형은 의자가 들어갈 자리를 비우고, 그 위에 얇은 서랍 하나, 오른쪽에 서랍장을 둔 모습입니다. 아직 확정 전이고, 치수와 의자 모양은 예시입니다. 누르면 크게 보입니다.</div>
-    <div style="display:flex;gap:8px;">
-        <button type="button" onclick="openSpecPhoto('images/expected-20261224/vanity.jpg','안방 화장대 · 기본형, 문 두 짝 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-          <img src="images/expected-20261224/vanity.jpg" alt="안방 화장대 · 기본형, 문 두 짝 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:3 / 4;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;word-break:keep-all;">기본형 (문 두 짝)</span>
-        </button>
-        <button type="button" onclick="openSpecPhoto('images/expected-20261224/vanity-seat.jpg','안방 화장대 · 앉아서 쓰는 형, 의자 자리와 서랍 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-          <img src="images/expected-20261224/vanity-seat.jpg" alt="안방 화장대 · 앉아서 쓰는 형, 의자 자리와 서랍 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:3 / 4;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;word-break:keep-all;">앉아서 쓰는 형</span>
-        </button>
-    </div>
-  </div>
-
-  <!-- 방문 색상 비교 (화이트 원본 / 밝은 우드 -wood.jpg · 확정되면 이 칸을 지우거나 확정안만 남김) -->
-  <div style="margin:0 16px 14px;padding:14px 16px;background:#fff;border:1px solid var(--border);border-left:5px solid var(--primary);border-radius:12px;box-shadow:var(--shadow);">
-    <div style="font-weight:800;font-size:17px;color:#1b365d;">방문 색상 비교 · 화이트와 밝은 우드</div>
-    <div style="font-size:14px;color:#4b5563;line-height:1.5;margin-top:2px;word-break:keep-all;">방문 5개의 문과 문틀 색만 바꿔 본 비교 이미지입니다. 아직 확정 전이고, 실제 색과 나뭇결은 자재 샘플로 확인합니다. 누르면 크게 보입니다.</div>
-    <div style="margin-top:14px;">
-      <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;word-break:keep-all;">입구방 문 · 거실 욕실 문 <span style="font-weight:500;color:#4b5563;font-size:14px;">거실에서 본 모습</span></div>
-      <div style="display:flex;gap:8px;">
-        <button type="button" onclick="openSpecPhoto('images/expected-20261224/living-entry.jpg','입구방 문 · 거실 욕실 문 · 거실에서 본 모습 — 화이트 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-          <img src="images/expected-20261224/living-entry_thumb.jpg" alt="입구방 문 · 거실 욕실 문 · 화이트 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;">화이트</span>
-        </button>
-        <button type="button" onclick="openSpecPhoto('images/expected-20261224/living-entry-wood.jpg','입구방 문 · 거실 욕실 문 · 거실에서 본 모습 — 밝은 우드 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-          <img src="images/expected-20261224/living-entry-wood_thumb.jpg" alt="입구방 문 · 거실 욕실 문 · 밝은 우드 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;">밝은 우드</span>
-        </button>
-      </div>
-    </div>
-    <div style="margin-top:14px;">
-      <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;word-break:keep-all;">거실 욕실 문 <span style="font-weight:500;color:#4b5563;font-size:14px;">복도에서 본 모습</span></div>
-      <div style="display:flex;gap:8px;">
-        <button type="button" onclick="openSpecPhoto('images/expected-20261224/entry-door.jpg','거실 욕실 문 · 복도에서 본 모습 — 화이트 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-          <img src="images/expected-20261224/entry-door_thumb.jpg" alt="거실 욕실 문 · 화이트 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;">화이트</span>
-        </button>
-        <button type="button" onclick="openSpecPhoto('images/expected-20261224/entry-door-wood.jpg','거실 욕실 문 · 복도에서 본 모습 — 밝은 우드 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-          <img src="images/expected-20261224/entry-door-wood_thumb.jpg" alt="거실 욕실 문 · 밝은 우드 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;">밝은 우드</span>
-        </button>
-      </div>
-    </div>
-    <div style="margin-top:14px;">
-      <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;word-break:keep-all;">거실 욕실 문 <span style="font-weight:500;color:#4b5563;font-size:14px;">욕실 안에서 본 모습</span></div>
-      <div style="display:flex;gap:8px;">
-        <button type="button" onclick="openSpecPhoto('images/expected-20261224/bath-living.jpg','거실 욕실 문 · 욕실 안에서 본 모습 — 화이트 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-          <img src="images/expected-20261224/bath-living_thumb.jpg" alt="거실 욕실 문 · 화이트 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;">화이트</span>
-        </button>
-        <button type="button" onclick="openSpecPhoto('images/expected-20261224/bath-living-wood.jpg','거실 욕실 문 · 욕실 안에서 본 모습 — 밝은 우드 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-          <img src="images/expected-20261224/bath-living-wood_thumb.jpg" alt="거실 욕실 문 · 밝은 우드 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;">밝은 우드</span>
-        </button>
-      </div>
-    </div>
-    <div style="margin-top:14px;">
-      <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;word-break:keep-all;">안방 욕실 문 <span style="font-weight:500;color:#4b5563;font-size:14px;">화장대 쪽에서 본 모습</span></div>
-      <div style="display:flex;gap:8px;">
-        <button type="button" onclick="openSpecPhoto('images/expected-20261224/vanity.jpg','안방 욕실 문 · 화장대 쪽에서 본 모습 — 화이트 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-          <img src="images/expected-20261224/vanity.jpg" alt="안방 욕실 문 · 화이트 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:3 / 4;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;">화이트</span>
-        </button>
-        <button type="button" onclick="openSpecPhoto('images/expected-20261224/vanity-wood.jpg','안방 욕실 문 · 화장대 쪽에서 본 모습 — 밝은 우드 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-          <img src="images/expected-20261224/vanity-wood_thumb.jpg" alt="안방 욕실 문 · 밝은 우드 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:3 / 4;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;">밝은 우드</span>
-        </button>
-      </div>
-    </div>
-    <div style="margin-top:14px;">
-      <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;word-break:keep-all;">중방 문(왼쪽) · 안방 문(오른쪽) <span style="font-weight:500;color:#4b5563;font-size:14px;">복도에서 본 모습</span></div>
-      <div style="display:flex;gap:8px;">
-        <button type="button" onclick="openSpecPhoto('images/expected-20261224/hall-doors.jpg','중방 문(왼쪽) · 안방 문(오른쪽) · 복도에서 본 모습 — 화이트 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-          <img src="images/expected-20261224/hall-doors_thumb.jpg" alt="중방 문(왼쪽) · 안방 문(오른쪽) · 화이트 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;">화이트</span>
-        </button>
-        <button type="button" onclick="openSpecPhoto('images/expected-20261224/hall-doors-wood.jpg','중방 문(왼쪽) · 안방 문(오른쪽) · 복도에서 본 모습 — 밝은 우드 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
-          <img src="images/expected-20261224/hall-doors-wood_thumb.jpg" alt="중방 문(왼쪽) · 안방 문(오른쪽) · 밝은 우드 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
-          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;">밝은 우드</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 탭 내비게이션 -->
-  <nav class="nav-tabs">
-    <div class="nav-tab active" onclick="switchTab('log', this)">📸 현장일지</div>
-    <div class="nav-tab" onclick="switchTab('spec', this)">🧱 자재스펙</div>
-    <div class="nav-tab" onclick="switchTab('schedule', this)">📅 공정일정</div>
-    <div class="nav-tab" onclick="switchTab('payment', this)">📄 계약·정산</div>
-  </nav>
-
-  <!-- ═══════════ 1. 현장 일지 탭 ═══════════
-       새 날짜 카드는 이 줄 바로 아래(맨 위)에 추가합니다. 최신이 위.
-       사진: images/현장약칭_day06_01.jpg 처럼 이름 짓고 긴 쪽 1200px 로 줄여 넣습니다.
-       'N일차'는 달력 상세창과 같은 기준(site.js 의 dayBase)으로 적습니다. -->
-  <div id="tab-log" class="tab-content active">
     <div class="section-title">
       현장 일지
       <span class="section-desc">메종플러스 대표가 직접 기록합니다</span>
@@ -1206,34 +964,36 @@
         </div>
       </div>
 
+      <button class="gallery-toggle" onclick="var g=document.getElementById('day01-more');var o=g.hasAttribute('hidden');if(o){g.removeAttribute('hidden');}else{g.setAttribute('hidden','');this.closest('.card').scrollIntoView();}this.textContent=o?'접기':'오후·점심·아침 사진 29장 더 보기';">오후·점심·아침 사진 29장 더 보기</button>
+      <div id="day01-more" hidden>
       <p style="font-size: 14px; font-weight: 700; color: var(--text-main); margin-top: 14px;">오후 · 거실 확장부 난방 배관과 싱크대 철거 (7장)</p>
       <div class="photo-grid day2-grid">
         <div class="photo-item tap" style="grid-column: 1 / -1; aspect-ratio: 4 / 3;" onclick="openSpecPhoto('images/damoa_day01_23.jpg','23 · 거실 확장부 · 단열재 위에 깐 난방 배관 (12/24)')">
-          <img src="images/damoa_day01_23.jpg" alt="거실 확장부 · 단열재 위에 깐 난방 배관">
+          <img src="images/damoa_day01_23.jpg" alt="거실 확장부 · 단열재 위에 깐 난방 배관" loading="lazy">
           <div class="photo-badge">23 거실 확장부 난방 배관</div>
         </div>
         <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_day01_24.jpg','24 · 거실 확장부 · 창 아래 단열재와 난방 배관 (12/24)')">
-          <img src="images/damoa_day01_24.jpg" alt="거실 확장부 · 창 아래 단열재와 난방 배관">
+          <img src="images/damoa_day01_24.jpg" alt="거실 확장부 · 창 아래 단열재와 난방 배관" loading="lazy">
           <div class="photo-badge">24 단열재·난방 배관</div>
         </div>
         <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_day01_25.jpg','25 · 거실 확장부 · 기존 난방 배관과 새 배관 연결부 (12/24)')">
-          <img src="images/damoa_day01_25.jpg" alt="거실 확장부 · 기존 난방 배관과 새 배관 연결부">
+          <img src="images/damoa_day01_25.jpg" alt="거실 확장부 · 기존 난방 배관과 새 배관 연결부" loading="lazy">
           <div class="photo-badge">25 배관 연결부</div>
         </div>
         <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_day01_26.jpg','26 · 주방 · 싱크대 철거 후 (12/24)')">
-          <img src="images/damoa_day01_26.jpg" alt="주방 · 싱크대 철거 후">
+          <img src="images/damoa_day01_26.jpg" alt="주방 · 싱크대 철거 후" loading="lazy">
           <div class="photo-badge">26 주방</div>
         </div>
         <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_day01_27.jpg','27 · 거실 욕실 · 벽·바닥 타일 철거 후 (12/24)')">
-          <img src="images/damoa_day01_27.jpg" alt="거실 욕실 · 벽·바닥 타일 철거 후">
+          <img src="images/damoa_day01_27.jpg" alt="거실 욕실 · 벽·바닥 타일 철거 후" loading="lazy">
           <div class="photo-badge">27 거실 욕실</div>
         </div>
         <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_day01_28.jpg','28 · 현관 · 신발장 철거 중 (아래 장이 남은 모습) (12/24)')">
-          <img src="images/damoa_day01_28.jpg" alt="현관 · 신발장 철거 중 (아래 장이 남은 모습)">
+          <img src="images/damoa_day01_28.jpg" alt="현관 · 신발장 철거 중 (아래 장이 남은 모습)" loading="lazy">
           <div class="photo-badge">28 현관 신발장</div>
         </div>
         <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_day01_29.jpg','29 · 주방 베란다 · 베란다장을 떼어 낸 자리 (12/24)')">
-          <img src="images/damoa_day01_29.jpg" alt="주방 베란다 · 베란다장을 떼어 낸 자리">
+          <img src="images/damoa_day01_29.jpg" alt="주방 베란다 · 베란다장을 떼어 낸 자리" loading="lazy">
           <div class="photo-badge">29 주방 베란다</div>
         </div>
       </div>
@@ -1241,27 +1001,27 @@
       <p style="font-size: 14px; font-weight: 700; color: var(--text-main); margin-top: 14px;">점심 무렵 · 철거가 더 진행된 모습 (11장)</p>
       <div class="photo-grid day2-grid">
         <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_day01_12.jpg','12 · 주방 쪽에서 본 거실 · 철거 폐기물 정리 (12/24)')">
-          <img src="images/damoa_day01_12.jpg" alt="주방 쪽에서 본 거실 · 철거 폐기물 정리">
+          <img src="images/damoa_day01_12.jpg" alt="주방 쪽에서 본 거실 · 철거 폐기물 정리" loading="lazy">
           <div class="photo-badge">12 거실</div>
         </div>
         <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_day01_13.jpg','13 · 거실 확장부 · 바닥 타일 철거 (12/24)')">
-          <img src="images/damoa_day01_13.jpg" alt="거실 확장부 · 바닥 타일 철거">
+          <img src="images/damoa_day01_13.jpg" alt="거실 확장부 · 바닥 타일 철거" loading="lazy">
           <div class="photo-badge">13 거실 확장부</div>
         </div>
         <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_day01_14.jpg','14 · 안방 욕실 · 벽 타일 철거 진행 (12/24)')">
-          <img src="images/damoa_day01_14.jpg" alt="안방 욕실 · 벽 타일 철거 진행">
+          <img src="images/damoa_day01_14.jpg" alt="안방 욕실 · 벽 타일 철거 진행" loading="lazy">
           <div class="photo-badge">14 안방 욕실</div>
         </div>
         <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_day01_15.jpg','15 · 거실 욕실 · 벽 타일 철거와 폐기물 정리 (12/24)')">
-          <img src="images/damoa_day01_15.jpg" alt="거실 욕실 · 벽 타일 철거와 폐기물 정리">
+          <img src="images/damoa_day01_15.jpg" alt="거실 욕실 · 벽 타일 철거와 폐기물 정리" loading="lazy">
           <div class="photo-badge">15 거실 욕실</div>
         </div>
         <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_day01_16.jpg','16 · 입구방 · 벽 석고보드 철거 후 드러난 벽돌 (12/24)')">
-          <img src="images/damoa_day01_16.jpg" alt="입구방 · 벽 석고보드 철거 후 드러난 벽돌">
+          <img src="images/damoa_day01_16.jpg" alt="입구방 · 벽 석고보드 철거 후 드러난 벽돌" loading="lazy">
           <div class="photo-badge">16 입구방</div>
         </div>
         <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_day01_17.jpg','17 · 중방 · 창 아래 벽 철거 후 보이는 단열재 (12/24)')">
-          <img src="images/damoa_day01_17.jpg" alt="중방 · 창 아래 벽 철거 후 보이는 단열재">
+          <img src="images/damoa_day01_17.jpg" alt="중방 · 창 아래 벽 철거 후 보이는 단열재" loading="lazy">
           <div class="photo-badge">17 중방</div>
         </div>
       </div>
@@ -1292,27 +1052,27 @@
       <p style="font-size: 14px; font-weight: 700; color: var(--text-main); margin-top: 14px;">아침 · 철거 시작 (11장)</p>
       <div class="photo-grid day2-grid">
         <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_day01_01.jpg','01 · 거실 확장부 · 베란다 바닥 타일 철거 (12/24)')">
-          <img src="images/damoa_day01_01.jpg" alt="거실 확장부 · 베란다 바닥 타일 철거">
+          <img src="images/damoa_day01_01.jpg" alt="거실 확장부 · 베란다 바닥 타일 철거" loading="lazy">
           <div class="photo-badge">01 거실 확장부</div>
         </div>
         <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_day01_02.jpg','02 · 안방 욕실 · 벽 타일 철거 (12/24)')">
-          <img src="images/damoa_day01_02.jpg" alt="안방 욕실 · 벽 타일 철거">
+          <img src="images/damoa_day01_02.jpg" alt="안방 욕실 · 벽 타일 철거" loading="lazy">
           <div class="photo-badge">02 안방 욕실</div>
         </div>
         <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_day01_03.jpg','03 · 거실 욕실 · 위생도기·욕조 철거 (12/24)')">
-          <img src="images/damoa_day01_03.jpg" alt="거실 욕실 · 위생도기·욕조 철거">
+          <img src="images/damoa_day01_03.jpg" alt="거실 욕실 · 위생도기·욕조 철거" loading="lazy">
           <div class="photo-badge">03 거실 욕실</div>
         </div>
         <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_day01_04.jpg','04 · 입구방 · 기존 붙박이장 자리 철거 (12/24)')">
-          <img src="images/damoa_day01_04.jpg" alt="입구방 · 기존 붙박이장 자리 철거">
+          <img src="images/damoa_day01_04.jpg" alt="입구방 · 기존 붙박이장 자리 철거" loading="lazy">
           <div class="photo-badge">04 입구방</div>
         </div>
         <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_day01_05.jpg','05 · 주방 베란다 쪽 · 창호 철거 후 본 거실 (12/24)')">
-          <img src="images/damoa_day01_05.jpg" alt="주방 베란다 쪽 · 창호 철거 후 본 거실">
+          <img src="images/damoa_day01_05.jpg" alt="주방 베란다 쪽 · 창호 철거 후 본 거실" loading="lazy">
           <div class="photo-badge">05 주방 베란다</div>
         </div>
         <div class="photo-item tap" onclick="openSpecPhoto('images/damoa_day01_06.jpg','06 · 거실에서 본 주방 (12/24)')">
-          <img src="images/damoa_day01_06.jpg" alt="거실에서 본 주방">
+          <img src="images/damoa_day01_06.jpg" alt="거실에서 본 주방" loading="lazy">
           <div class="photo-badge">06 거실·주방</div>
         </div>
       </div>
@@ -1338,6 +1098,7 @@
           <img src="images/damoa_day01_11.jpg" alt="승강기 안 공사 안내문" loading="lazy">
           <div class="photo-badge">11 공사 안내문</div>
         </div>
+      </div>
       </div>
     </div>
 
@@ -1480,6 +1241,202 @@
       <div style="font-size: 13px; font-weight: 800; color: var(--text-main); margin-bottom: 5px;">현장 사진은 날짜별로 계속 쌓입니다</div>
       <div style="font-size: 12px; color: var(--text-muted); line-height: 1.6;">철거·샷시·타일·도장 등 공정이 진행될 때마다<br>날짜별 사진과 작업 내용을 이 일지에 올려 드립니다.</div>
     </div>
+  </div>
+
+  <!-- ═══════════ 완공 모습 탭 ═══════════
+       3D 보기 · 완공 예상 이미지 · 확정 전 비교 칸. 새 이미지나 비교 칸은 탭 줄 위가 아니라 여기에 넣습니다. -->
+  <div id="tab-look" class="tab-content">
+    <div class="section-title">
+      완공 모습
+      <span class="section-desc">3D와 예상 이미지</span>
+    </div>
+
+  <!-- 우리 집 3D로 보기 (3d/ 폴더 · 고치는 방법은 저장소 CLAUDE.md 안내 표의 damoa/3d/ 줄) -->
+  <a href="3d/index.html" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:14px 16px;background:#fff;border:1px solid var(--border);border-left:5px solid var(--primary);border-radius:12px;box-shadow:var(--shadow);text-decoration:none;color:var(--text);">
+    <span style="font-size:28px;line-height:1;flex-shrink:0;">🏠</span>
+    <span style="flex:1;min-width:0;word-break:keep-all;">
+      <span style="display:block;font-weight:800;font-size:17px;color:#1b365d;">우리 집 3D로 보기</span>
+      <span style="display:block;font-size:14px;color:#4b5563;line-height:1.5;margin-top:2px;">손가락으로 돌려 보고, 방마다 걸어 볼 수 있습니다.</span>
+    </span>
+    <span style="flex-shrink:0;padding:10px 14px;border-radius:10px;background:var(--primary);color:#fff;font-weight:800;font-size:15px;">열기</span>
+  </a>
+
+  <!-- 완공 예상 이미지 (3D를 실사로 뽑은 이미지 16장 · images/expected-20261224/ · 옆으로 밀어 보고 누르면 크게) -->
+  <div style="margin:0 0 14px;padding:14px 0 12px 16px;background:#fff;border:1px solid var(--border);border-left:5px solid var(--primary);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;">
+    <div style="font-weight:800;font-size:17px;color:#1b365d;">완공 예상 이미지</div>
+    <div style="font-size:14px;color:#4b5563;line-height:1.5;margin:2px 16px 10px 0;word-break:keep-all;">거실 조명 배치와 앉아서 쓰는 안방 화장대는 확정된 모습입니다. 싱크대와 거실 확장부 수납장은 확정 전이고, 3D 이미지라 실제와 조금 다를 수 있습니다. 가구와 소품은 예시입니다. 주방 베란다는 하부장만 둔 1안과 위에 장을 더한 2안을 함께 보여 드리며, 실측 뒤 치수가 바뀔 수 있습니다. 옆으로 밀어 보고, 누르면 크게 보입니다.</div>
+    <div style="display:flex;gap:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:0 16px 4px 0;">
+      <button type="button" onclick="openSpecPhoto('images/expected-20261224/living-all-final.jpg','거실 전체 · 창가에서 본 모습 — 확정된 조명 배치, 바닥은 한솔 무이네라이트를 넣은 모습입니다 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
+        <img src="images/expected-20261224/living-all-final_thumb.jpg" alt="거실 전체 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
+        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;">거실 전체</span>
+      </button>
+      <button type="button" onclick="openSpecPhoto('images/expected-20261224/living-window-final.jpg','거실 · 창 쪽 — 확정된 조명 배치, 바닥은 한솔 무이네라이트를 넣은 모습입니다. 확장부 수납장은 확정 전입니다 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
+        <img src="images/expected-20261224/living-window-final_thumb.jpg" alt="거실 · 창 쪽 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
+        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;">거실 · 창 쪽</span>
+      </button>
+      <button type="button" onclick="openSpecPhoto('images/expected-20261224/living-entry-final.jpg','거실 · 현관과 주방 쪽 — 확정된 조명 배치, 바닥은 한솔 무이네라이트를 넣은 모습입니다. 싱크대는 확정 전입니다 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
+        <img src="images/expected-20261224/living-entry-final_thumb.jpg" alt="거실 · 현관 쪽 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
+        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;">거실 · 현관 쪽</span>
+      </button>
+      <button type="button" onclick="openSpecPhoto('images/expected-20261224/entry-door.jpg','현관 중문 · 복도에서 본 모습 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
+        <img src="images/expected-20261224/entry-door_thumb.jpg" alt="현관 중문 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
+        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;">현관 중문</span>
+      </button>
+      <button type="button" onclick="openSpecPhoto('images/expected-20261224/bedroom.jpg','안방 · 창과 침대 쪽 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
+        <img src="images/expected-20261224/bedroom_thumb.jpg" alt="안방 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
+        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;">안방</span>
+      </button>
+      <button type="button" onclick="openSpecPhoto('images/expected-20261224/vanity-seat.jpg','안방 화장대 · 앉아서 쓰는 형 — 확정된 모습이고, 의자 모양은 예시입니다 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
+        <img src="images/expected-20261224/vanity-seat_thumb.jpg" alt="안방 화장대 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;object-position:50% 88%;border-radius:8px;border:1px solid var(--border);">
+        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;">안방 화장대</span>
+      </button>
+      <button type="button" onclick="openSpecPhoto('images/expected-20261224/entry-room-closed.jpg','입구방 · 붙박이장 미닫이문을 닫은 모습 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
+        <img src="images/expected-20261224/entry-room-closed_thumb.jpg" alt="입구방 · 문 닫음 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
+        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;">입구방 · 문 닫음</span>
+      </button>
+      <button type="button" onclick="openSpecPhoto('images/expected-20261224/entry-room-open.jpg','입구방 · 붙박이장 미닫이문을 연 모습 — 장 안쪽 구성은 예시입니다 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
+        <img src="images/expected-20261224/entry-room-open_thumb.jpg" alt="입구방 · 문 열음 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
+        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;">입구방 · 문 열음</span>
+      </button>
+      <button type="button" onclick="openSpecPhoto('images/expected-20261224/middle-room.jpg','중방 · 창 쪽 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
+        <img src="images/expected-20261224/middle-room_thumb.jpg" alt="중방 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
+        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;">중방</span>
+      </button>
+      <button type="button" onclick="openSpecPhoto('images/expected-20261224/kitchen.jpg','주방 — 싱크대는 확정 전이라 기본형으로 넣은 모습입니다 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
+        <img src="images/expected-20261224/kitchen_thumb.jpg" alt="주방 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
+        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;">주방</span>
+      </button>
+      <button type="button" onclick="openSpecPhoto('images/expected-20261224/bath-living.jpg','거실 욕실 · 욕조와 세면대 쪽 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
+        <img src="images/expected-20261224/bath-living_thumb.jpg" alt="거실 욕실 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
+        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;">거실 욕실</span>
+      </button>
+      <button type="button" onclick="openSpecPhoto('images/expected-20261224/bath-master.jpg','안방 욕실 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
+        <img src="images/expected-20261224/bath-master_thumb.jpg" alt="안방 욕실 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
+        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;">안방 욕실</span>
+      </button>
+      <button type="button" onclick="openSpecPhoto('images/expected-20261224/veranda-a-cabinet-v2.jpg','주방 베란다 1안 · 하부장만 둔 모습 — 가구와 가전 모양은 예시이고, 실측 뒤 치수가 바뀔 수 있습니다 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
+        <img src="images/expected-20261224/veranda-a-cabinet-v2_thumb.jpg" alt="주방 베란다 1안 · 하부장만 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
+        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;word-break:keep-all;">주방 베란다 1안 · 하부장만</span>
+      </button>
+      <button type="button" onclick="openSpecPhoto('images/expected-20261224/veranda-a-washer-v2.jpg','주방 베란다 1안 · 세탁기 쪽, 위에 장이 없는 모습 — 가구와 가전 모양은 예시이고, 실측 뒤 치수가 바뀔 수 있습니다 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
+        <img src="images/expected-20261224/veranda-a-washer-v2_thumb.jpg" alt="주방 베란다 1안 · 세탁기 쪽 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
+        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;word-break:keep-all;">주방 베란다 1안 · 세탁기 쪽</span>
+      </button>
+      <button type="button" onclick="openSpecPhoto('images/expected-20261224/veranda-b-cabinet-v2.jpg','주방 베란다 2안 · 하부장 위에 상부장을 더한 모습 — 가구와 가전 모양은 예시이고, 실측 뒤 치수가 바뀔 수 있습니다 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
+        <img src="images/expected-20261224/veranda-b-cabinet-v2_thumb.jpg" alt="주방 베란다 2안 · 상부장 추가 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
+        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;word-break:keep-all;">주방 베란다 2안 · 상부장 추가</span>
+      </button>
+      <button type="button" onclick="openSpecPhoto('images/expected-20261224/veranda-b-washer-v2.jpg','주방 베란다 2안 · 세탁기 위에 세탁장을 더한 모습 — 가구와 가전 모양은 예시이고, 실측 뒤 치수가 바뀔 수 있습니다 (3D 예상 이미지 · 실제와 조금 다를 수 있습니다)')" style="flex:0 0 150px;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
+        <img src="images/expected-20261224/veranda-b-washer-v2_thumb.jpg" alt="주방 베란다 2안 · 세탁장 추가 완공 예상 이미지" width="150" height="112" style="display:block;width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
+        <span style="display:block;font-size:14px;font-weight:700;margin-top:5px;word-break:keep-all;">주방 베란다 2안 · 세탁장 추가</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 거실 바닥 비교 (한샘 라임웜코튼 원본 / 한솔 무이네라이트 -muine.jpg · 바닥재가 확정되면 이 칸을 정리) -->
+  <div style="margin:0 0 14px;padding:14px 16px;background:#fff;border:1px solid var(--border);border-left:5px solid var(--primary);border-radius:12px;box-shadow:var(--shadow);">
+    <div style="font-weight:800;font-size:17px;color:#1b365d;">거실 바닥 비교 · 라임웜코튼과 무이네라이트</div>
+    <div style="font-size:14px;color:#4b5563;line-height:1.5;margin-top:2px;word-break:keep-all;">600각 마루 두 가지를 거실에 깔아 본 비교 이미지입니다. 화면 색은 실물과 다를 수 있어, 실제 색과 무늬는 자재 샘플로 확인합니다. 바닥만 비교하는 이미지라 천장 조명은 확정 전 모습입니다. 누르면 크게 보입니다.</div>
+    <div style="margin-top:14px;">
+      <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;word-break:keep-all;">거실 <span style="font-weight:500;color:#4b5563;font-size:14px;">창 쪽</span></div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" onclick="openSpecPhoto('images/expected-20261224/living-window.jpg','거실 · 창 쪽 — 한샘 라임웜코튼 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
+          <img src="images/expected-20261224/living-window_thumb.jpg" alt="거실 · 창 쪽 · 한샘 라임웜코튼 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
+          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;word-break:keep-all;">한샘 라임웜코튼</span>
+        </button>
+        <button type="button" onclick="openSpecPhoto('images/expected-20261224/living-window-muine.jpg','거실 · 창 쪽 — 한솔 무이네라이트 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
+          <img src="images/expected-20261224/living-window-muine_thumb.jpg" alt="거실 · 창 쪽 · 한솔 무이네라이트 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
+          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;word-break:keep-all;">한솔 무이네라이트</span>
+        </button>
+      </div>
+    </div>
+    <div style="margin-top:14px;">
+      <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;word-break:keep-all;">거실 <span style="font-weight:500;color:#4b5563;font-size:14px;">현관·주방 쪽</span></div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" onclick="openSpecPhoto('images/expected-20261224/living-entry.jpg','거실 · 현관과 주방 쪽 — 한샘 라임웜코튼 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
+          <img src="images/expected-20261224/living-entry_thumb.jpg" alt="거실 · 현관과 주방 쪽 · 한샘 라임웜코튼 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
+          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;word-break:keep-all;">한샘 라임웜코튼</span>
+        </button>
+        <button type="button" onclick="openSpecPhoto('images/expected-20261224/living-entry-muine.jpg','거실 · 현관과 주방 쪽 — 한솔 무이네라이트, 현관 파티션·중문·싱크대도 새 모습 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
+          <img src="images/expected-20261224/living-entry-muine_thumb.jpg" alt="거실 · 현관과 주방 쪽 · 한솔 무이네라이트 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
+          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;word-break:keep-all;">한솔 무이네라이트</span>
+        </button>
+      </div>
+      <div style="font-size:14px;color:#4b5563;line-height:1.5;margin-top:6px;word-break:keep-all;">무이네라이트 쪽은 바닥 말고도 현관 파티션과 중문, 싱크대가 새로 그린 모습으로 들어가 있습니다. 싱크대 치수는 실측 뒤 바뀔 수 있습니다.</div>
+    </div>
+  </div>
+
+  <!-- 방문 색상 비교 (화이트 원본 / 밝은 우드 -wood.jpg · 확정되면 이 칸을 지우거나 확정안만 남김) -->
+  <div style="margin:0 0 14px;padding:14px 16px;background:#fff;border:1px solid var(--border);border-left:5px solid var(--primary);border-radius:12px;box-shadow:var(--shadow);">
+    <div style="font-weight:800;font-size:17px;color:#1b365d;">방문 색상 비교 · 화이트와 밝은 우드</div>
+    <div style="font-size:14px;color:#4b5563;line-height:1.5;margin-top:2px;word-break:keep-all;">방문 5개의 문과 문틀 색만 바꿔 본 비교 이미지라, 거실 조명과 화장대는 확정 전 모습입니다. 문 색은 아직 확정 전이고, 실제 색과 나뭇결은 자재 샘플로 확인합니다. 누르면 크게 보입니다.</div>
+    <div style="margin-top:14px;">
+      <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;word-break:keep-all;">입구방 문 · 거실 욕실 문 <span style="font-weight:500;color:#4b5563;font-size:14px;">거실에서 본 모습</span></div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" onclick="openSpecPhoto('images/expected-20261224/living-entry.jpg','입구방 문 · 거실 욕실 문 · 거실에서 본 모습 — 화이트 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
+          <img src="images/expected-20261224/living-entry_thumb.jpg" alt="입구방 문 · 거실 욕실 문 · 화이트 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
+          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;">화이트</span>
+        </button>
+        <button type="button" onclick="openSpecPhoto('images/expected-20261224/living-entry-wood.jpg','입구방 문 · 거실 욕실 문 · 거실에서 본 모습 — 밝은 우드 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
+          <img src="images/expected-20261224/living-entry-wood_thumb.jpg" alt="입구방 문 · 거실 욕실 문 · 밝은 우드 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
+          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;">밝은 우드</span>
+        </button>
+      </div>
+    </div>
+    <div style="margin-top:14px;">
+      <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;word-break:keep-all;">거실 욕실 문 <span style="font-weight:500;color:#4b5563;font-size:14px;">복도에서 본 모습</span></div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" onclick="openSpecPhoto('images/expected-20261224/entry-door.jpg','거실 욕실 문 · 복도에서 본 모습 — 화이트 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
+          <img src="images/expected-20261224/entry-door_thumb.jpg" alt="거실 욕실 문 · 화이트 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
+          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;">화이트</span>
+        </button>
+        <button type="button" onclick="openSpecPhoto('images/expected-20261224/entry-door-wood.jpg','거실 욕실 문 · 복도에서 본 모습 — 밝은 우드 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
+          <img src="images/expected-20261224/entry-door-wood_thumb.jpg" alt="거실 욕실 문 · 밝은 우드 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
+          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;">밝은 우드</span>
+        </button>
+      </div>
+    </div>
+    <div style="margin-top:14px;">
+      <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;word-break:keep-all;">거실 욕실 문 <span style="font-weight:500;color:#4b5563;font-size:14px;">욕실 안에서 본 모습</span></div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" onclick="openSpecPhoto('images/expected-20261224/bath-living.jpg','거실 욕실 문 · 욕실 안에서 본 모습 — 화이트 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
+          <img src="images/expected-20261224/bath-living_thumb.jpg" alt="거실 욕실 문 · 화이트 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
+          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;">화이트</span>
+        </button>
+        <button type="button" onclick="openSpecPhoto('images/expected-20261224/bath-living-wood.jpg','거실 욕실 문 · 욕실 안에서 본 모습 — 밝은 우드 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
+          <img src="images/expected-20261224/bath-living-wood_thumb.jpg" alt="거실 욕실 문 · 밝은 우드 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
+          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;">밝은 우드</span>
+        </button>
+      </div>
+    </div>
+    <div style="margin-top:14px;">
+      <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;word-break:keep-all;">안방 욕실 문 <span style="font-weight:500;color:#4b5563;font-size:14px;">화장대 쪽에서 본 모습</span></div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" onclick="openSpecPhoto('images/expected-20261224/vanity.jpg','안방 욕실 문 · 화장대 쪽에서 본 모습 — 화이트 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
+          <img src="images/expected-20261224/vanity.jpg" alt="안방 욕실 문 · 화이트 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:3 / 4;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
+          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;">화이트</span>
+        </button>
+        <button type="button" onclick="openSpecPhoto('images/expected-20261224/vanity-wood.jpg','안방 욕실 문 · 화장대 쪽에서 본 모습 — 밝은 우드 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
+          <img src="images/expected-20261224/vanity-wood_thumb.jpg" alt="안방 욕실 문 · 밝은 우드 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:3 / 4;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
+          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;">밝은 우드</span>
+        </button>
+      </div>
+    </div>
+    <div style="margin-top:14px;">
+      <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;word-break:keep-all;">중방 문(왼쪽) · 안방 문(오른쪽) <span style="font-weight:500;color:#4b5563;font-size:14px;">복도에서 본 모습</span></div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" onclick="openSpecPhoto('images/expected-20261224/hall-doors.jpg','중방 문(왼쪽) · 안방 문(오른쪽) · 복도에서 본 모습 — 화이트 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
+          <img src="images/expected-20261224/hall-doors_thumb.jpg" alt="중방 문(왼쪽) · 안방 문(오른쪽) · 화이트 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
+          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;">화이트</span>
+        </button>
+        <button type="button" onclick="openSpecPhoto('images/expected-20261224/hall-doors-wood.jpg','중방 문(왼쪽) · 안방 문(오른쪽) · 복도에서 본 모습 — 밝은 우드 (3D 예상 이미지 · 확정 전 비교용)')" style="flex:1 1 0;min-width:0;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);">
+          <img src="images/expected-20261224/hall-doors-wood_thumb.jpg" alt="중방 문(왼쪽) · 안방 문(오른쪽) · 밝은 우드 예상 이미지" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
+          <span style="display:block;font-size:14px;font-weight:700;margin-top:4px;">밝은 우드</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   </div>
 
   <!-- ═══════════ 2. 자재 스펙 탭 ═══════════
@@ -2232,7 +2189,7 @@
     })();
   </script>
   <script src="site.js?v=20261224b"></script>
-  <script src="app.js?v=20261219d"></script>
+  <script src="app.js?v=20261226a"></script>
   <!-- 녹화용 모드(?rec=1): 동·호수를 ○○○동 ○○○호로 가림 — app.js가 현장명을 채운 뒤 실행 -->
   <script>
     (function () {

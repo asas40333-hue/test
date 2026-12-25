@@ -408,7 +408,14 @@
     var target = document.getElementById('tab-' + name);
     if (target) target.classList.add('active');
     if (el) el.classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // 고른 탭의 맨 위가 탭 줄 바로 아래에 오게 (진행률 카드는 위로 올라감)
+    var nav = document.querySelector('.nav-tabs'), head = document.querySelector('.app-header');
+    if (target && nav && head) {
+      var y = target.getBoundingClientRect().top + window.pageYOffset - head.offsetHeight - nav.offsetHeight - 16;
+      window.scrollTo(0, Math.max(0, y));
+    }
+    // 새로 고치거나 3D를 보고 돌아와도 같은 탭이 열리게
+    try { history.replaceState(null, '', '#' + name); } catch (e) { /* 주소를 못 바꿔도 탭은 열림 */ }
   }
 
   function openSpecPhoto(src, caption) {
@@ -544,5 +551,7 @@
   var d1 = document.querySelector('.gallery-toggle[data-day1]');
   if (d1) labelDay1(d1, false);
   labelPre(false);
+  var startTab = document.querySelector('.nav-tab[data-tab="' + location.hash.slice(1).replace(/[^a-z]/g, '') + '"]');
+  if (startTab && startTab.getAttribute('data-tab') !== 'log') switchTab(startTab.getAttribute('data-tab'), startTab);
   try { if (localStorage.getItem(VIEW_KEY) === 'calendar') setScheduleView('calendar'); } catch (e) { /* 기본은 리스트 */ }
 })();
