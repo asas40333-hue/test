@@ -667,6 +667,234 @@
     .bottom-bar { padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); }
     .bottom-btn { font-size: 16.5px; padding: 16px 0; border-radius: 14px; }
     .toast { font-size: 15px; }
+
+    /* ==========================================================
+       공정별 직통 링크 (?part=코드) — 2026-12-26 추가
+       카톡으로 받은 링크를 누르면 맨 위에 그 팀 공정만 크게 보입니다.
+       ?part= 가 없으면 기존 화면 그대로입니다.
+       ========================================================== */
+
+    /* 공정별 칩 바 (헤더 바로 아래 · 가로로 밀어 보기) */
+    .trade-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 2px 2px 6px;
+      margin: 0 -2px 12px;
+      scroll-snap-type: x proximity;
+    }
+    .trade-bar::-webkit-scrollbar { display: none; }
+    .trade-chip {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      scroll-snap-align: start;
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: #cbd5e1;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background .15s, color .15s, border-color .15s;
+    }
+    .trade-chip:active { transform: scale(.97); }
+    .trade-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0f172a;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, .35);
+    }
+
+    /* 내 공정 바로 보기 카드 */
+    .spotlight {
+      background: linear-gradient(160deg, #1c2f55 0%, #17233a 62%);
+      border: 2px solid var(--accent);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    }
+    .spotlight[hidden] { display: none; }
+    .spot-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .spot-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--accent);
+      color: #0f172a;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .spot-count { font-size: 13px; font-weight: 700; color: var(--text-muted); }
+    .spot-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -.5px;
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+    .spot-range {
+      display: block;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--accent-light);
+      letter-spacing: 0;
+      margin-top: 2px;
+    }
+    .spot-addr { font-size: 13.5px; color: #cbd5e1; margin-top: 6px; word-break: keep-all; }
+    .spot-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .spot-item {
+      background: #0e1626;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+    .spot-date {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 3px;
+      word-break: keep-all;
+    }
+    .spot-tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 20px;
+      background: #334155;
+      color: #f1f5f9;
+      font-size: 11.5px;
+      font-weight: 700;
+      vertical-align: 1px;
+    }
+    .spot-tag.noise { background: #ef4444; color: #fff; }
+    .spot-work {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+    .spot-note {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fde68a;
+      line-height: 1.55;
+      margin-top: 7px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, .12);
+      word-break: keep-all;
+    }
+    .spot-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .spot-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 48px;
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .spot-btn:active { transform: scale(.98); }
+    .spot-btn.kakao {
+      grid-column: span 2;
+      min-height: 54px;
+      background: #fee500;
+      border-color: #fee500;
+      color: #3c1e1e;
+      font-size: 16.5px;
+    }
+    .spot-btn.call { background: #10b981; border-color: #10b981; color: #042f24; }
+    .spot-btn.all { grid-column: span 2; color: var(--primary); border-color: rgba(56, 189, 248, .4); }
+    .spot-hint { font-size: 12.5px; color: var(--text-muted); line-height: 1.55; margin-top: 10px; word-break: keep-all; }
+    .schedule-card.part-match {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, .45), 0 4px 14px rgba(0, 0, 0, .25);
+    }
+
+    /* 복사가 막힌 브라우저용 보기/복사 시트 */
+    .copy-sheet {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, .8);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 2600;
+    }
+    .copy-sheet.open { display: flex; }
+    .copy-sheet-box {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px 20px 0 0;
+      padding: 18px 16px calc(22px + env(safe-area-inset-bottom));
+    }
+    .copy-sheet-title { font-size: 16px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .copy-sheet textarea {
+      width: 100%;
+      min-height: 128px;
+      background: #0e1626;
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.55;
+      resize: none;
+    }
+    .copy-sheet-close {
+      width: 100%;
+      margin-top: 10px;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body data-page="partner">
@@ -676,6 +904,12 @@
     <div class="site-title" data-site="name">월평동 다모아아파트 111동 509호 (31평형)</div>
     <div class="site-sub">메종플러스 인테리어 현장 안내 및 공정표</div>
   </div>
+
+  <!-- 공정별 직통 칩 바 (?part=코드) — 아래 스크립트가 공정 목록으로 채웁니다 -->
+  <nav class="trade-bar" id="trade-bar" aria-label="공정별 바로 보기"></nav>
+
+  <!-- ?part= 로 열면 맨 위에 뜨는 '내 공정 바로 보기' 카드 (기본 숨김) -->
+  <section class="spotlight" id="part-spotlight" hidden aria-live="polite"></section>
 
   <!-- 출입·연락 정보: 아래 ACCESS 에서 자동으로 채웁니다 (카드·복사 문구·하단 버튼 세 곳) -->
   <div class="access-card">
@@ -751,6 +985,15 @@
       </div>
       <div class="cal-detail-title" id="cal-detail-title"></div>
       <div id="cal-detail-notes"></div>
+    </div>
+  </div>
+
+  <!-- 복사가 막힌 브라우저에서 문구를 길게 눌러 복사하는 시트 -->
+  <div id="copy-sheet" class="copy-sheet" onclick="if(event.target.id==='copy-sheet')closeCopySheet()">
+    <div class="copy-sheet-box" role="dialog" aria-modal="true" aria-labelledby="copy-sheet-title">
+      <div class="copy-sheet-title" id="copy-sheet-title">💬 카톡 3줄 문구 — 길게 눌러 전체 복사</div>
+      <textarea id="copy-sheet-text" readonly></textarea>
+      <button type="button" class="copy-sheet-close" onclick="closeCopySheet()">닫기</button>
     </div>
   </div>
 
@@ -839,5 +1082,298 @@
   </script>
   <script src="site.js?v=20261226a"></script>
   <script src="app.js?v=20261219d"></script>
+  <script>
+    /* ───────── 공정별 직통 링크 (?part=코드) ─────────
+       · 카톡으로 받은 링크를 누르면 맨 위에 '내 공정 바로 보기' 카드가 뜹니다.
+       · 일정·메모는 site.js 의 SCHEDULE 에서 키워드로 찾아 그대로 쓰므로
+         site.js 만 고치면 이 카드와 전체 공정표가 함께 맞춰집니다. (날짜를 여기 또 적지 않습니다)
+       · ?part= 가 없으면 기존 화면과 똑같이 동작합니다. */
+    (function () {
+      'use strict';
+
+      var SITE = window.SITE || {};
+      var ACCESS = window.ACCESS || {};
+      var SCHEDULE = (window.SCHEDULE || []).slice().sort(function (a, b) { return a.start < b.start ? -1 : (a.start > b.start ? 1 : 0); });
+      var PAGE_URL = location.origin + location.pathname;
+      var DOW = ['일', '월', '화', '수', '목', '금', '토'];
+
+      /* 공정 정의 — chip: true 는 위쪽 칩 바에 보이고, false 는 직통 링크 전용(에어컨)
+         keywords: title 또는 work 에 있으면 그 공정으로 봅니다
+         exclude : title/work 에 있으면 빼는 말 (예: '목공 철거'는 목공팀 일정이 아님) */
+      var TRADES = [
+        { code: 'demo',   label: '철거·설비', chip: true,
+          keywords: ['철거', '난방', '방수', '배관 청소', '배관 이동', '수도'] },
+        { code: 'elec',   label: '전기', chip: true,
+          keywords: ['전기'] },
+        { code: 'wood',   label: '목공', chip: true,
+          keywords: ['목공'], exclude: ['철거'] },
+        { code: 'tile',   label: '타일', chip: true,
+          keywords: ['타일'], exclude: ['철거'] },
+        { code: 'film',   label: '필름', chip: true,
+          keywords: ['필름'] },
+        { code: 'paper',  label: '도배', chip: true,
+          keywords: ['도배'] },
+        { code: 'furn',   label: '가구', chip: true,
+          keywords: ['가구 설치', '가구 현장 실측'], exclude: ['철거', '강마루'] },
+        { code: 'light',  label: '조명', chip: true,
+          keywords: ['조명'], exclude: ['제외'] },
+        { code: 'floor',  label: '강마루', chip: true,
+          keywords: ['강마루'] },
+        { code: 'door',   label: '문·중문', chip: true,
+          keywords: ['방문', '중문'], exclude: ['필름'] },
+        { code: 'finish', label: '마감·에어컨', chip: true,
+          keywords: ['마감 공사', '마감 보수', '에어컨 실내기'] },
+        { code: 'ac',     label: '에어컨', chip: false,
+          keywords: ['시스템에어컨', '에어컨 실내기'] }
+      ];
+
+      var currentCode = '';
+      var bar = document.getElementById('trade-bar');
+      var spot = document.getElementById('part-spotlight');
+      var sheet = document.getElementById('copy-sheet');
+      var sheetText = document.getElementById('copy-sheet-text');
+
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+      function tradeByCode(code) {
+        for (var i = 0; i < TRADES.length; i++) if (TRADES[i].code === code) return TRADES[i];
+        return null;
+      }
+      function parseIso(iso) { return String(iso || '').split('-').map(Number); }
+      function addDays(iso, n) {
+        var p = parseIso(iso);
+        var t = new Date(Date.UTC(p[0], p[1] - 1, p[2] + n));
+        return t.getUTCFullYear() + '-' + String(t.getUTCMonth() + 1).padStart(2, '0') + '-' + String(t.getUTCDate()).padStart(2, '0');
+      }
+      function dowOf(iso) { var p = parseIso(iso); return new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay(); }
+      function dayDiff(a, b) {
+        var pa = parseIso(a), pb = parseIso(b);
+        return Math.round((Date.UTC(pb[0], pb[1] - 1, pb[2]) - Date.UTC(pa[0], pa[1] - 1, pa[2])) / 86400000);
+      }
+      function kDate(iso) { var p = parseIso(iso); return p[1] + '월 ' + p[2] + '일(' + DOW[dowOf(iso)] + ')'; }
+      function kRange(start, end) {
+        if (!start) return '';
+        if (!end || end <= start) return kDate(start);
+        var a = parseIso(start), b = parseIso(end);
+        if (a[0] === b[0] && a[1] === b[1]) return kDate(start) + '~' + b[2] + '일(' + DOW[dowOf(end)] + ')';
+        return kDate(start) + '~' + kDate(end);
+      }
+      function joinRanges(items) {
+        var days = [];
+        items.forEach(function (s) {
+          var d = s.start, guard = 0;
+          while (d <= (s.end || s.start) && guard < 90) { if (days.indexOf(d) < 0) days.push(d); d = addDays(d, 1); guard++; }
+        });
+        days.sort();
+        var groups = [];
+        for (var i = 0; i < days.length; i++) {
+          var g = groups[groups.length - 1];
+          if (g && dayDiff(g.end, days[i]) === 1) g.end = days[i];
+          else groups.push({ start: days[i], end: days[i] });
+        }
+        return groups.map(function (g) { return kRange(g.start, g.end); }).join(', ');
+      }
+      function matchItems(trade) {
+        return SCHEDULE.filter(function (s) {
+          var hay = (s.title || '') + ' ' + (s.work || '');
+          var ex = trade.exclude || [];
+          var i;
+          for (i = 0; i < ex.length; i++) if (hay.indexOf(ex[i]) > -1) return false;
+          for (i = 0; i < trade.keywords.length; i++) if (hay.indexOf(trade.keywords[i]) > -1) return true;
+          return false;
+        });
+      }
+      function partUrl(code) { return PAGE_URL + (code ? '?part=' + encodeURIComponent(code) : ''); }
+      function phoneFmt() { return String(ACCESS.phone || '').replace(/^(\d{3})(\d{3,4})(\d{4})$/, '$1-$2-$3'); }
+      function contactShort() { return String(ACCESS.contactName || '').replace(/^메종플러스\s*/, ''); }
+      function shortSiteName() { return String(SITE.name || '').replace(/\s*\([^)]*\)\s*$/, ''); }
+
+      /* ── 카톡 3줄 문구 + 직통 링크 ──
+         1줄 주소 · 2줄 일정 · 3줄 주의/연락 (+ 맨 아래 직통 링크) */
+      function kakaoText(trade, items) {
+        var line1 = '📍 ' + (ACCESS.address || SITE.name || '') + ' · 메종플러스 ' + trade.label;
+        var line2;
+        if (items.length === 1) {
+          line2 = '🗓 ' + kRange(items[0].start, items[0].end) + ' — ' + (items[0].work || items[0].title || '');
+        } else {
+          line2 = '🗓 ' + items.map(function (s) {
+            return kRange(s.start, s.end) + ' ' + (s.work || s.title || '');
+          }).join(' / ');
+        }
+        var notes = [];
+        items.forEach(function (s) { (s.partnerNotes || []).forEach(function (n) { if (notes.indexOf(n) < 0) notes.push(n); }); });
+        var caution = notes.slice();
+        caution.push('소음 작업 ' + (SITE.noiseHours || '평일 09:00~18:00') + ' 준수');
+        caution.push('총괄 ' + (contactShort() || '현장대표') + ' ' + phoneFmt());
+        var line3 = '⚠️ ' + caution.join(' · ');
+        return [line1, line2, line3, partUrl(trade.code)].join('\n');
+      }
+
+      function renderSpotlight(trade, items) {
+        var range = joinRanges(items);
+        var itemsHtml = items.map(function (s) {
+          var tags = '';
+          if (s.noise) tags += '<span class="spot-tag noise">소음주의</span>';
+          else if (s.tag) tags += '<span class="spot-tag">' + esc(s.tag) + '</span>';
+          var notes = (s.partnerNotes || []).map(function (n) { return '<div class="spot-note">' + esc(n) + '</div>'; }).join('');
+          return '<div class="spot-item">' +
+            '<div class="spot-date">' + esc(kRange(s.start, s.end)) + tags + '</div>' +
+            '<div class="spot-work">' + esc(s.work || s.title || '') + '</div>' + notes + '</div>';
+        }).join('');
+        if (!items.length) {
+          itemsHtml = '<div class="spot-item"><div class="spot-work">이 공정의 일정이 아직 없습니다. 전체 공정표를 확인해 주세요.</div></div>';
+        }
+        spot.innerHTML =
+          '<div class="spot-top"><span class="spot-badge">🎯 내 공정 바로 보기</span>' +
+            '<span class="spot-count">' + (items.length ? '일정 ' + items.length + '건' : shortSiteName()) + '</span></div>' +
+          '<div class="spot-title">' + esc(trade.label) + '<span class="spot-range">' + esc(range || '일정 확인 중') + '</span></div>' +
+          '<div class="spot-addr">📍 ' + esc(ACCESS.address || SITE.name || '') + '</div>' +
+          '<div class="spot-list">' + itemsHtml + '</div>' +
+          '<div class="spot-actions">' +
+            '<button type="button" class="spot-btn kakao" data-spot="kakao">💬 카톡 3줄 복사</button>' +
+            '<a class="spot-btn call" href="tel:' + esc(ACCESS.phone || '') + '">📞 대표님 통화</a>' +
+            '<button type="button" class="spot-btn" data-spot="addr">📋 주소 복사</button>' +
+            '<button type="button" class="spot-btn all" data-spot="all">전체 공정 보기</button>' +
+          '</div>' +
+          '<div class="spot-hint">아래로 내리면 현장 출입 정보·작업 수칙·전체 공정표가 이어집니다.<br>복사한 카톡 문구에 이 공정 직통 링크가 함께 들어갑니다.</div>';
+        spot.setAttribute('data-part', trade.code);
+        spot.hidden = false;
+      }
+
+      function renderChips() {
+        if (!bar) return;
+        var chips = [{ code: '', label: '전체' }].concat(TRADES.filter(function (t) { return t.chip; }));
+        bar.innerHTML = chips.map(function (c) {
+          var on = c.code === currentCode;
+          return '<a class="trade-chip' + (on ? ' active' : '') + '" href="' + esc(partUrl(c.code)) + '" data-code="' + esc(c.code) + '"' +
+            (on ? ' aria-current="true"' : '') + '>' + esc(c.label) + '</a>';
+        }).join('');
+      }
+
+      /* 전체 공정표에서도 이 공정 카드에 금색 테두리 */
+      function markCards(trade) {
+        var box = document.getElementById('partner-schedule');
+        if (!box) return;
+        var cards = box.querySelectorAll('.schedule-card');
+        if (!cards.length || cards.length !== SCHEDULE.length) return;
+        var items = trade ? matchItems(trade) : [];
+        for (var i = 0; i < cards.length; i++) cards[i].classList.toggle('part-match', items.indexOf(SCHEDULE[i]) > -1);
+      }
+
+      function selectPart(code, scroll, fromLoad) {
+        var trade = code ? tradeByCode(code) : null;
+        if (code && !trade) return false;
+        currentCode = trade ? trade.code : '';
+        renderChips();
+        if (trade) {
+          renderSpotlight(trade, matchItems(trade));
+        } else if (spot) {
+          spot.hidden = true;
+          spot.removeAttribute('data-part');
+          spot.innerHTML = '';
+        }
+        markCards(trade);
+        if (!fromLoad) {
+          try { history.replaceState(null, '', partUrl(currentCode)); } catch (e) { /* 주소를 못 바꿔도 화면은 바뀜 */ }
+        }
+        if (scroll) {
+          try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+        }
+        return true;
+      }
+
+      function openCopySheet(text) {
+        if (!sheet || !sheetText) { showToast('복사가 막힌 브라우저입니다.'); return; }
+        sheetText.value = text;
+        sheet.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        setTimeout(function () {
+          try { sheetText.focus(); sheetText.select(); sheetText.setSelectionRange(0, text.length); } catch (e) { /* 선택 못 해도 표시 */ }
+        }, 60);
+      }
+      window.closeCopySheet = function () {
+        if (!sheet) return;
+        sheet.classList.remove('open');
+        document.body.style.overflow = '';
+      };
+
+      /* 클립보드 복사: 안 되면 옛 방식 → 그래도 안 되면 크게 보여 주는 시트 */
+      function copyTextSafe(text, okMsg) {
+        function fallback() {
+          var done = false;
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '-1000px';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            ta.setSelectionRange(0, text.length);
+            done = document.execCommand('copy');
+            document.body.removeChild(ta);
+          } catch (e) { done = false; }
+          if (done) { showToast(okMsg); return; }
+          openCopySheet(text);
+          showToast('복사가 막힌 브라우저입니다. 문구를 길게 눌러 복사해 주세요.');
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { showToast(okMsg); }).catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      if (bar) {
+        bar.addEventListener('click', function (e) {
+          var chip = e.target && e.target.closest ? e.target.closest('.trade-chip') : null;
+          if (!chip) return;
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // 새 창으로 열기는 그대로
+          e.preventDefault();
+          selectPart(chip.getAttribute('data-code') || '', true, false);
+        });
+      }
+
+      if (spot) {
+        spot.addEventListener('click', function (e) {
+          var btn = e.target && e.target.closest ? e.target.closest('[data-spot]') : null;
+          if (!btn) return;
+          var act = btn.getAttribute('data-spot');
+          var trade = tradeByCode(currentCode);
+          if (act === 'addr') {
+            copyTextSafe(ACCESS.address || '', '📋 현장 주소가 복사되었습니다.');
+          } else if (act === 'kakao' && trade) {
+            copyTextSafe(kakaoText(trade, matchItems(trade)), '💬 카톡 3줄 문구가 복사되었습니다. 카톡방에 붙여넣으세요.');
+          } else if (act === 'all') {
+            selectPart('', false, false);
+            var title = document.querySelector('.section-title');
+            if (title) {
+              try { title.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { title.scrollIntoView(); }
+            }
+          }
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && sheet && sheet.classList.contains('open')) window.closeCopySheet();
+      });
+
+      /* 처음 열 때: 주소에 ?part=코드 가 있으면 그 공정 바로 보기 */
+      renderChips();
+      var initial = '';
+      try {
+        initial = (new URLSearchParams(location.search).get('part') || '').toLowerCase();
+      } catch (e) {
+        var m = /[?&]part=([^&]+)/.exec(location.search);
+        if (m) { try { initial = decodeURIComponent(m[1]).toLowerCase(); } catch (err) { initial = m[1].toLowerCase(); } }
+      }
+      if (initial && tradeByCode(initial)) selectPart(initial, false, true);
+    })();
+  </script>
 </body>
 </html>
