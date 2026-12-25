@@ -74,7 +74,7 @@ header p.tip{margin-top:10px;color:#4b3a1e}
 <section><h2>현장에서 정한 치수</h2><p>현장에서 재거나 정한 값이에요. TV벽과 신발장 쪽 벽은 3D 그림과 조금 다를 수 있어요.</p><dl id="d2"></dl></section>
 <section class="guess"><h2>아직 정하지 않은 치수</h2><p>3D로 보여 드리려고 어림잡은 값이에요. 현장에서 재고 나면 바뀔 수 있어요.</p><dl id="d3"></dl></section>
 </div>
-<p class="note">구조와 느낌을 미리 보는 용도예요. 싱크대는 도면이 나오기 전이라 자리만 표시했고, 바닥과 벽 색은 화면용 임시 색이에요. 고르신 자재는 현장 앱의 자재스펙에서 볼 수 있어요.</p>
+<p class="note">구조와 느낌을 미리 보는 용도예요. 싱크대는 도면이 나오기 전이라 자리만 표시했고, 바닥은 확정한 한솔 무이네라이트(600각)와 비슷하게 맞춘 색이라 실제와 조금 다를 수 있어요. 벽 색은 화면용 임시 색이에요. 고르신 자재는 현장 앱의 자재스펙에서 볼 수 있어요.</p>
 <p style="margin:24px 0 0"><a class="back" href="../index.html">← 현장 앱으로 돌아가기</a></p>
 </main>
 <script src="three.min.js"></script>
@@ -300,11 +300,14 @@ function tex(size,m,fn){const d=new Uint8Array(size*size*4);for(let y=0;y<size;y
   const t=new THREE.DataTexture(d,size,size,THREE.RGBAFormat);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=8;t.repeat.set(1/m,1/m);t.needsUpdate=true;return t}
 const rnd=(i=>()=>(i=i*16807%2147483647)/2147483647)(7);
 const tiles=(base,gr,m)=>{const b=hex(base),g=hex(gr),v=Array.from({length:4},()=>(rnd()-.5)*8);return tex(256,m*2,(x,y)=>{const i=x%128,j=y%128;if(i<2||j<2)return g;const n=v[(x>>7)+2*(y>>7)]+(rnd()-.5)*5;return b.map(c=>Math.max(0,Math.min(255,c+n)))})};
+/* 바닥 마루: 한솔 무이네라이트 600각 (가는 이음선, 잔 얼룩결) */
+const blot=(x,y,c,a)=>{const n=512/c,u=x/c,w=y/c,i=u|0,j=w|0,s=t=>t*t*(3-2*t),p=s(u-i),q=s(w-j),g=(k,l)=>a[(l%n)*n+k%n];return(g(i,j)*(1-p)+g(i+1,j)*p)*(1-q)+(g(i,j+1)*(1-p)+g(i+1,j+1)*p)*q};
+const slab=(base,gr,m)=>{const b=hex(base),g=hex(gr),R=n=>Array.from({length:n},()=>rnd()-.5),v=R(4),A=R(256),B=R(4096),C=R(16384);return tex(512,m*2,(x,y)=>{const i=x%256,j=y%256;if(i<2||j<2)return g;const n=v[(x>>8)+2*(y>>8)]*4+blot(x,y,32,A)*6+blot(x,y,8,B)*7+blot(x,y,4,C)*5+(rnd()-.5)*3;return b.map(c=>Math.max(0,Math.min(255,c+n)))})};
 const planks=(base,m)=>{const b=hex(base),v=Array.from({length:8},()=>(rnd()-.5)*18);return tex(256,m,(x,y)=>{const r=y>>5,n=v[r]+Math.sin(y*1.7+Math.sin(x*.05+r)*2)*4+(rnd()-.5)*5;return(y%32<1||(x+r*90)%256<1)?b.map(c=>c-28):b.map(c=>Math.max(0,Math.min(255,c+n)))})};
 const M=(c,o={})=>new THREE.MeshLambertMaterial({color:c,...o}),T=t=>M(0xffffff,{map:t}),G=(c,op)=>M(c,{transparent:true,opacity:op,depthWrite:false});
 const mats={wall:M(0xf3f1ec),wtop:M(0x8f8a82),shaft:M(0xb9b4ab),common:M(0xc4c8c8),ceil:M(0xfbfaf7),dropin:M(0xf6f3ee),drop:G(0x6b4fa0,.42),
  nwall:M(0xffffff),ndoor:M(0xffffff),tdoor:M(0xffffff),frame:M(0xf4f5f5),leaf:M(0xeeeae2),fdoor:M(0xa9a7a3),glass:G(0xbfdbe6,.28),fog:G(0xdbe9ee,.72),moru:G(0xe4eef0,.62),
- wood:T(tiles(0xe3dccf,0xc9c0b1,.6)),oldwood:T(planks(0xd9d4cb,1.2)),etile:T(tiles(0xbdb7ad,0xa59f95,.6)),bath:T(tiles(0xd8ccba,0xc2b5a1,.6)),vtile:T(tiles(0xe6e0d3,0xcfc7b8,.3)),oldtile:T(tiles(0xa9b8bd,0x8fa0a6,.3)),dark:T(tiles(0x4a4744,0x35322f,.3)),
+ wood:T(slab(0xddd7ca,0xb3aca0,.6)),oldwood:T(planks(0xd9d4cb,1.2)),etile:T(tiles(0xbdb7ad,0xa59f95,.6)),bath:T(tiles(0xd8ccba,0xc2b5a1,.6)),vtile:T(tiles(0xe6e0d3,0xcfc7b8,.3)),oldtile:T(tiles(0xa9b8bd,0x8fa0a6,.3)),dark:T(tiles(0x4a4744,0x35322f,.3)),
  oak:T(planks(0xc79a63,.9)),slat:M(0xc79a63),white:M(0xf2f0eb),steel:M(0xc9ccce),fabric:M(0xb9b2a6),rug:M(0xdcd5c9),bed:M(0xe9e6df),pillow:M(0xffffff),tv:M(0x15171a),cer:M(0xffffff),ktile:T(tiles(0xf4f2ec,0xd9d5cb,.3)),water:M(0xe5eef0),mirror:M(0xc8d6da),line:M(0x9a958c),old:M(0xe4dfc6),ac:M(0xffffff),ring:M(0xffffff),
  spot:G(0x7a8a90,.55),spotup:G(0x7a8a90,.3),glow:new THREE.MeshBasicMaterial({color:0xfff4dc})};
 for(const k in mats)mats[k].shadowSide=THREE.DoubleSide;
