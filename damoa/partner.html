@@ -35,6 +35,10 @@
     .pw-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;font-size:18px}
     .pw-row + .pw-row{border-top:1px solid #334155}
     .pw-row b{font-size:28px;letter-spacing:3px;color:#fbbf24;white-space:nowrap}
+    .lobby{display:block}
+    .lobby b{display:block;margin-top:4px;font-size:25px;letter-spacing:1px}
+    .lobby em{font-style:normal;font-size:20px;letter-spacing:0}
+    .lobby i{font-style:normal;font-size:19px;color:#cbd5e1}
     .hint{font-size:15px;color:#cbd5e1}
     .trades{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
     .trades button{font:inherit;font-size:17px;font-weight:700;min-height:50px;padding:6px 4px;border-radius:12px;border:1px solid #475569;background:#0f172a;color:#f1f5f9;cursor:pointer}
@@ -77,9 +81,9 @@
   <section>
     <h2>🔑 출입 비밀번호</h2>
     <!-- 공사 중에만 표시합니다(2026-12-29 대표님 지시). 완공 후 이 칸을 지웁니다. -->
-    <div class="pw-row"><span>1층 로비</span><b>2326 *</b></div>
+    <div class="pw-row lobby"><span>1층 로비</span><b>509 <i>→</i> <em>비밀번호</em> <i>→</i> 2326 *</b></div>
     <div class="pw-row"><span>509호 현관</span><b>0311 *</b></div>
-    <p class="hint">두 곳 모두 번호를 누른 뒤 * (별표)를 누릅니다.</p>
+    <p class="hint">왼쪽부터 순서대로 누르세요. 마지막에 꼭 * (별표)를 누릅니다.</p>
   </section>
 
   <details>
