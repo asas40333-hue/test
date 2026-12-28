@@ -38,7 +38,6 @@
     .hint{font-size:15px;color:#cbd5e1}
     .trades{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
     .trades button{font:inherit;font-size:17px;font-weight:700;min-height:50px;padding:6px 4px;border-radius:12px;border:1px solid #475569;background:#0f172a;color:#f1f5f9;cursor:pointer}
-    .trades button[aria-pressed=true]{background:#f59e0b;border-color:#f59e0b;color:#111827}
     .trades button:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
     #mine{border:2px solid #f59e0b}
     .job{background:#0f172a;border-left:5px solid #f59e0b;border-radius:12px;padding:14px;margin-top:10px}
@@ -49,13 +48,14 @@
     .job li{font-size:18px;padding:3px 0 3px 16px;position:relative}
     .job li::before{content:'·';position:absolute;left:3px;font-weight:800}
     .job .must{margin-top:8px;font-size:18px;font-weight:700;color:#fde68a}
-    .job.done{border-left-color:#475569}
-    .job.done .d,.job.done li,.job.done .must{color:#94a3b8}
+    details{background:#1e293b;border:1px solid #334155;border-radius:18px;margin-top:14px;padding:0 18px}
+    summary{font-size:19px;font-weight:700;padding:17px 0;cursor:pointer}
+    details[open]{padding-bottom:12px}
+    #again{display:block;width:100%;margin-top:14px;min-height:50px;font:inherit;font-size:17px;color:#cbd5e1;background:none;border:1px solid #475569;border-radius:14px;cursor:pointer}
     .all{list-style:none}
     .all li{display:flex;gap:12px;padding:9px 8px;font-size:17px;border-top:1px solid #334155}
     .all li:first-child{border-top:0}
     .all .d{flex:0 0 112px;color:#cbd5e1;white-space:nowrap}
-    .all .done{color:#94a3b8}.all .done .d{color:#94a3b8}
     .all .me{background:#f59e0b;color:#111827;font-weight:800;border-radius:8px}
     .all .me .d{color:#111827}
   </style>
@@ -67,6 +67,13 @@
     <p>메종플러스 협력업체 안내</p>
   </header>
 
+  <section id="pick">
+    <h2>👷 내 공종을 누르세요</h2>
+    <div class="trades" id="trades"></div>
+  </section>
+
+  <section id="mine" aria-live="polite" hidden></section>
+
   <section>
     <h2>🔑 출입 비밀번호</h2>
     <!-- 공사 중에만 표시합니다(2026-12-29 대표님 지시). 완공 후 이 칸을 지웁니다. -->
@@ -75,17 +82,11 @@
     <p class="hint">두 곳 모두 번호를 누른 뒤 * (별표)를 누릅니다.</p>
   </section>
 
-  <section>
-    <h2>👷 내 공종을 누르세요</h2>
-    <div class="trades" id="trades"></div>
-  </section>
-
-  <section id="mine" aria-live="polite" hidden></section>
-
-  <section>
-    <h2>📅 전체 일정</h2>
+  <details>
+    <summary>📅 전체 일정 보기</summary>
     <ul class="all" id="all"></ul>
-  </section>
+  </details>
+  <button type="button" id="again" hidden>다른 공종 보기</button>
 </main>
 
 <script src="site.js?v=20261229p"></script>
@@ -125,7 +126,6 @@
   function day(d) { return +d.slice(5, 7) + '/' + +d.slice(8) + '(' + DOW[new Date(ms(d)).getUTCDay()] + ')'; }
   function range(s) { return s.start === s.end ? day(s.start) : day(s.start) + '~' + +s.end.slice(8); }
   function when(s) {
-    if (s.end < today) return ['완료', ''];
     if (s.start <= today) return ['오늘', 'now'];
     var n = Math.round((ms(s.start) - ms(today)) / 864e5);
     return n === 1 ? ['내일', 'now'] : [n + '일 뒤', ''];
@@ -135,32 +135,43 @@
     var has = function (k) { return x.indexOf(k) > -1; };
     return !(t.not || []).some(has) && t.keys.some(has);
   }
+  var left = list.filter(function (s) { return s.end >= today; });
   function show(code) {
     var t = TRADES.filter(function (x) { return x.code === code; })[0];
     $('trades').innerHTML = TRADES.map(function (x) {
-      return '<button type="button" data-code="' + x.code + '" aria-pressed="' + (x === t) + '">' + esc(x.label) + '</button>';
+      return '<button type="button" data-code="' + x.code + '">' + esc(x.label) + '</button>';
     }).join('');
-    $('mine').hidden = !t;
-    if (t) $('mine').innerHTML = '<h2>🎯 ' + esc(t.label) + ' 일정</h2>' + list.filter(function (s) { return mine(t, s); }).map(function (s) {
-      var w = when(s), must = (s.partnerNotes || []).concat(EXTRA[s.start + '|' + t.code] || []);
-      return '<div class="job' + (w[0] === '완료' ? ' done' : '') + '"><span class="d">' + range(s) + '</span><span class="tag ' + w[1] + '">' + w[0] + '</span><ul>' +
-        (s.work || s.title).split(' · ').map(function (v) { return '<li>' + esc(v) + '</li>'; }).join('') + '</ul>' +
-        must.map(function (v) { return '<p class="must">📌 ' + esc(v.replace(/^★\s*/, '')) + '</p>'; }).join('') + '</div>';
-    }).join('');
-    $('all').innerHTML = list.map(function (s) {
-      var c = s.cal || {}, cls = t && mine(t, s) ? 'me' : s.end < today ? 'done' : '';
-      return '<li class="' + cls + '"><span class="d">' + range(s) + '</span><span>' + esc(c.text ? c.text + (c.sub ? ' · ' + c.sub : '') : s.title) + '</span></li>';
+    $('pick').hidden = !!t; $('mine').hidden = $('again').hidden = !t;
+    if (t) {
+      var jobs = left.filter(function (s) { return mine(t, s); });
+      $('mine').innerHTML = '<h2>👷 ' + esc(t.label) + ' 일정</h2>' + (jobs.map(function (s) {
+        var w = when(s), must = (s.partnerNotes || []).concat(EXTRA[s.start + '|' + t.code] || []);
+        return '<div class="job"><span class="d">' + range(s) + '</span><span class="tag ' + w[1] + '">' + w[0] + '</span><ul>' +
+          (s.work || s.title).split(' · ').map(function (v) { return '<li>' + esc(v) + '</li>'; }).join('') + '</ul>' +
+          must.map(function (v) { return '<p class="must">📌 ' + esc(v.replace(/^★\s*/, '')) + '</p>'; }).join('') + '</div>';
+      }).join('') || '<p class="hint">남은 일정이 없습니다.</p>');
+    }
+    /* 전체 일정: 남은 날만, 한 단어씩. 이어지는 같은 공종은 한 줄로 합칩니다. */
+    var rows = [];
+    left.forEach(function (s) {
+      var name = (s.cal && s.cal.text) || s.title, me = !!t && mine(t, s), p = rows[rows.length - 1];
+      if (p && p.name === name && p.me === me) p.end = s.end;
+      else rows.push({ start: s.start, end: s.end, name: name, me: me });
+    });
+    $('all').innerHTML = rows.map(function (s) {
+      return '<li class="' + (s.me ? 'me' : '') + '"><span class="d">' + range(s) + '</span><span>' + esc(s.name) + '</span></li>';
     }).join('');
   }
+  function go(code) {
+    if (code) q.set('part', code); else q.delete('part');
+    history.replaceState(null, '', location.pathname + (String(q) ? '?' + q : ''));
+    show(code); scrollTo(0, 0);
+  }
   $('trades').addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    var code = b.dataset.code;
-    q.set('part', code); history.replaceState(null, '', '?' + q);
-    show(code);
-    $('mine').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var b = e.target.closest('button'); if (b) go(b.dataset.code);
   });
+  $('again').addEventListener('click', function () { go(''); });
   show(q.get('part'));
-  if (!$('mine').hidden) document.querySelector('main').insertBefore($('mine'), document.querySelector('header').nextSibling);
 })();
 </script>
 </body>
