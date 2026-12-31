@@ -1,0 +1,108 @@
+# robots.txt — 메종플러스 공식 홈페이지
+# 사이트: https://asas40333-hue.github.io/test/
+#
+# 참고: 크롤러는 호스트 루트(/robots.txt)만 읽습니다. GitHub Pages 프로젝트 페이지라
+# 이 파일은 https://asas40333-hue.github.io/test/robots.txt 로 제공되며, 호스트 루트에는
+# 별도 저장소가 없어 아직 크롤러가 자동으로 읽지 않습니다.
+# - 프로젝트 주소(/test/) 기준 규칙과
+# - 나중에 사용자 도메인을 연결했을 때 루트에 그대로 쓸 수 있는 규칙
+# 을 함께 두었습니다. 검색 등록은 sitemap.xml 주소를 서치콘솔·서치어드바이저에 직접 제출하세요.
+
+User-agent: *
+Allow: /
+
+# ── 프로젝트 주소(/test/) 기준: 고객·현장 공유, 개인, 내부용 페이지 차단 ──
+Disallow: /test/index.html
+Disallow: /test/customer.html
+Disallow: /test/partner.html
+Disallow: /test/client-demo.html
+Disallow: /test/client-sample.html
+Disallow: /test/client-template.html
+Disallow: /test/damoa/
+Disallow: /test/manual.html
+Disallow: /test/catalog.html
+Disallow: /test/catalog-print.html
+Disallow: /test/tv.html
+Disallow: /test/materials.html
+Disallow: /test/materials-damoa.html
+Disallow: /test/showroom.html
+Disallow: /test/bath3d.html
+Disallow: /test/room-3d.html
+Disallow: /test/xr-showroom.html
+Disallow: /test/catalog.pdf
+Disallow: /test/album.pdf
+Disallow: /test/clubd.pdf
+Disallow: /test/admin-demo.html
+Disallow: /test/kyushu2027.html
+Disallow: /test/diary.html
+Disallow: /test/yujeong-pilates.html
+Disallow: /test/contract-kit.html
+Disallow: /test/golf-score.html
+Disallow: /test/album.html
+Disallow: /test/clubd.html
+Disallow: /test/gwansang.html
+Disallow: /test/coach.html
+Disallow: /test/thumbnail.html
+Disallow: /test/app02.html
+Disallow: /test/app03.html
+Disallow: /test/app04.html
+Disallow: /test/app05.html
+Disallow: /test/app06.html
+Disallow: /test/ai-study/
+Disallow: /test/template/
+Disallow: /test/template-sell/
+Disallow: /test/pilates-samples/
+Disallow: /test/diary-samples/
+Disallow: /test/youtube-japan-travel/
+Disallow: /test/youtube-sancheck/
+Disallow: /test/CLAUDE.md
+Disallow: /test/.claude/
+
+# ── 루트 도메인(향후 사용자 도메인 연결) 기준: 같은 규칙 ──
+Disallow: /index.html
+Disallow: /customer.html
+Disallow: /partner.html
+Disallow: /client-demo.html
+Disallow: /client-sample.html
+Disallow: /client-template.html
+Disallow: /damoa/
+Disallow: /manual.html
+Disallow: /catalog.html
+Disallow: /catalog-print.html
+Disallow: /tv.html
+Disallow: /materials.html
+Disallow: /materials-damoa.html
+Disallow: /showroom.html
+Disallow: /bath3d.html
+Disallow: /room-3d.html
+Disallow: /xr-showroom.html
+Disallow: /catalog.pdf
+Disallow: /album.pdf
+Disallow: /clubd.pdf
+Disallow: /admin-demo.html
+Disallow: /kyushu2027.html
+Disallow: /diary.html
+Disallow: /yujeong-pilates.html
+Disallow: /contract-kit.html
+Disallow: /golf-score.html
+Disallow: /album.html
+Disallow: /clubd.html
+Disallow: /gwansang.html
+Disallow: /coach.html
+Disallow: /thumbnail.html
+Disallow: /app02.html
+Disallow: /app03.html
+Disallow: /app04.html
+Disallow: /app05.html
+Disallow: /app06.html
+Disallow: /ai-study/
+Disallow: /template/
+Disallow: /template-sell/
+Disallow: /pilates-samples/
+Disallow: /diary-samples/
+Disallow: /youtube-japan-travel/
+Disallow: /youtube-sancheck/
+Disallow: /CLAUDE.md
+Disallow: /.claude/
+
+Sitemap: https://asas40333-hue.github.io/test/sitemap.xml

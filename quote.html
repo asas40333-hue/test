@@ -3,11 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0f172a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>메종플러스 1분 간편 견적기 · 상담용</title>
+<title>메종플러스 1분 간편 견적기 · 대전 아파트 리모델링 예상 공사비</title>
+<meta name="description" content="대전·세종 아파트 리모델링 예상 공사비를 1분 만에 확인하는 메종플러스 간편 견적기. 평형과 자재 등급을 고르면 공종별 내역과 예상 공사 기간이 바로 나옵니다. 무료 상담 010-4420-3007.">
+<link rel="canonical" href="https://asas40333-hue.github.io/test/quote.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="메종플러스">
+<meta property="og:title" content="메종플러스 1분 간편 견적기 · 대전·세종 아파트 리모델링">
+<meta property="og:description" content="평형과 자재 등급만 눌러도 예상 공사비 범위와 공종별 내역이 바로 나옵니다. 현장 경험 30년 메종플러스.">
+<meta property="og:url" content="https://asas40333-hue.github.io/test/quote.html">
+<meta property="og:image" content="https://asas40333-hue.github.io/test/og-maisonplus.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="메종플러스 대전 아파트 리모델링 거실 시공 예시">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="메종플러스 1분 간편 견적기">
+<meta name="twitter:description" content="평형과 자재 등급만 눌러도 예상 공사비 범위가 바로 나옵니다.">
+<meta name="twitter:image" content="https://asas40333-hue.github.io/test/og-maisonplus.jpg">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
 <style>
   :root{
@@ -188,6 +204,15 @@
   .btn-reset{min-height:52px;width:58px;border-radius:12px;cursor:pointer;
     background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
     color:#e2e8f0;font-size:11px;font-weight:700;letter-spacing:-.3px;}
+
+  /* ── 견적 결과 → 바로 상담 연결 ── */
+  .r-contact{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+  .r-contact a{display:flex;align-items:center;justify-content:center;gap:6px;
+    min-height:50px;border-radius:12px;text-decoration:none;
+    font-size:13.5px;font-weight:800;letter-spacing:-.4px;}
+  .r-contact svg{width:16px;height:16px;flex:none;}
+  .r-contact .rc-tel{background:#fff;color:var(--navy);}
+  .r-contact .rc-sms{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.32);}
 
   .foot{padding:2px 4px 18px;text-align:center;}
   .foot p{font-size:10px;font-weight:600;color:var(--ink-3);line-height:1.6;letter-spacing:-.2px;}
@@ -466,11 +491,15 @@
       <button class="btn-copy" id="btnCopyAll" type="button">견적 요약 복사하기</button>
       <button class="btn-reset" id="btnReset" type="button">초기화</button>
     </div>
+    <div class="r-contact">
+      <a href="tel:01044203007" class="rc-tel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>이 견적으로 전화 상담</a>
+      <a href="sms:01044203007" class="rc-sms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h16v11H9l-5 4z"/></svg>문자로 상담</a>
+    </div>
   </section>
 
   <div class="foot">
     <p>본 견적은 상담용 참고 금액이며, 현장 실측·자재 확정 후<br>정식 견적서로 확정됩니다. (부가세 별도)</p>
-    <p class="biz">메종플러스 · 대표 김성수 · 대전 중구 유천로 95-1<br>사업자등록번호 305-17-39368</p>
+    <p class="biz">메종플러스 · 대표 김성수 · 대전 중구 유천로 95-1 · 010-4420-3007<br>사업자등록번호 305-17-39368</p>
   </div>
 </main>
 
