@@ -92,7 +92,7 @@ rows('d3',[['벽 두께','120~200'],['천장 단내림 깊이','200'],['터닝�
 const H=2300, DROP=200, CX=4350, CY=6400;
 const S={after:true,view:'all',hl:true,hlw:false,furn:true,name:true,dim:false,low:false,open:false,slide:false};
 let bufs={}, solids=[], cut=1e9, edge=[];
-const edged=new Set(['nwall','ndoor','tdoor','leaf','white','cer','spot','spotup','fabric','bed','pillow','steel','ac']);
+const edged=new Set(['nwall','ndoor','tdoor','leaf','wleaf','white','cer','spot','spotup','fabric','bed','pillow','steel','ac']);
 const V=(x,y,z)=>[(x-CX)/1000,z/1000,(y-CY)/1000];
 function quad(k,p,n,uv){const b=bufs[k]||(bufs[k]={p:[],n:[],u:[]});for(const i of[0,1,2,0,2,3]){b.p.push(...p[i]);b.n.push(...n);b.u.push(uv[i][0]/1000,uv[i][1]/1000)}}
 /* 상자 하나: 위·아래·옆 4면 */
@@ -134,7 +134,7 @@ function disc(k,x,z,r,y){if(z+r>cut)return;const P=i=>V(x+r*Math.cos(i*Math.PI/2
 /* 둥근 의자 자리 */
 function round(k,x,y,z0,z1,r){if(z0>=cut)return;z1=Math.min(z1,cut);const P=(i,z)=>V(x+r*Math.cos(i*Math.PI/12),y+r*Math.sin(i*Math.PI/12),z),u=[[0,0],[0,0],[0,0],[0,0]];
   for(let i=0;i<24;i++){const a=(i+.5)*Math.PI/12;quad(k,[P(i+1,z0),P(i,z0),P(i,z1),P(i+1,z1)],[Math.cos(a),0,Math.sin(a)],u);if(i%2===0)quad(k,[V(x,y,z1),P(i+2,z1),P(i+1,z1),P(i,z1)],[0,1,0],u)}}
-const door=(x0,y0,x1,y1)=>box('leaf',x0,y0,10,x1,y1,2070);
+const door=(x0,y0,x1,y1)=>box('wleaf',x0,y0,10,x1,y1,2070);   // 방문·욕실문 5개: 밝은 우드, 문틀은 화이트
 const floor=(k,x0,y0,x1,y1)=>box(k,x0,y0,-120,x1,y1,0,{keep:1});
 
 function build(){
@@ -212,7 +212,7 @@ function build(){
     box('steel',-552,2127,1868,-530,2624,1890);
     if(S.furn){for(let i=0;i<8;i++){const y=2150+i*56;box(['pillow','fabric','rug','oak'][i%4],-750,y,1840-[980,900,1060,860][i%4],-330,y+30,1840)}
       for(const z of[978,1308,1638])for(const y of[1622,1866])for(let j=0;j<3;j++)box(['rug','fabric','pillow'][j],-650,y,z+j*52,-276,y+240,z+48+j*52)}
-  }else{box('leaf',-320,1600,0,-280,2111,2150);box('leaf',-320,2131,0,-280,2642,2150);door(6080,6356,6120,7020)}
+  }else{box('leaf',-320,1600,0,-280,2111,2150);box('leaf',-320,2131,0,-280,2642,2150);box('leaf',6080,6356,10,6120,7020,2070)}
   /* 천장 */
   if(walk){
     for(const r of[[-1050,-100,6100,1500],[-1050,1500,9100,5600],[-380,5600,9600,11000],[-90,11000,9600,12900]])box('ceil',r[0],r[1],H,r[2],r[3],H+80);
@@ -233,15 +233,17 @@ function build(){
     const c1=H-DROP-4;box('white',90,11095,0,570,12395,c1,{solid:1});box('line',570,11743,60,573,11747,c1-10);box('line',570,11095,58,573,12395,62);
     for(const y of[11710,11768])box('steel',570,y,950,582,y+12,1150);
   }else box('old',90,5985,60,1170,6330,H,{solid:1});
-  /* 홈바장: 중방 문틀에서 50 띄우고 안방 벽에 붙임. 화이트 몸통, 가운데 칸만 우드와 조명 (크기는 가구 실측 전) */
+  /* 홈바장: 중방 문틀에서 50 띄우고 안방 벽에 붙임. 위는 막힌 화이트 장, 가운데는 우드 칸(유리장과 뚫린 칸, 조명), 아래는 화이트 문 세 짝 (크기는 가구 실측 전) */
   if(A){
-    const x0=5570,x1=5920,y0=5375,y1=7020,ym=6197.5;
-    box('white',x0,y0,80,x1,y1,850,{solid:1});box('white',x0+45,y0,0,x1,y1,80);box('white',x0,y0,1350,x1,y1,H);
-    box('white',x0,y0,850,x1,y0+18,1350);box('white',x0,y1-18,850,x1,y1,1350);
-    box('oakl',x1-20,y0+18,850,x1,y1-18,1350);box('oakl',x0,y0+18,850,x1-20,y1-18,856);box('oakl',x0,y0+18,1344,x1-20,y1-18,1350);
-    box('oakl',x0,y0+18,856,x1-20,y0+24,1344);box('oakl',x0,y1-24,856,x1-20,y1-18,1344);
-    for(const[z0,z1]of[[90,840],[1360,H-40]])box('line',x0-3,ym-2,z0,x0,ym+2,z1);box('line',x0-3,y0+4,H-40,x0,y1-4,H-36);
-    box('glow',x0+2,y0+30,1332,x0+12,y1-30,1344);
+    const x0=5570,x1=5920,y0=5375,y1=7020,a=y0+18,b=y1-18,w=(b-a)/3;
+    box('white',x0,y0,80,x1,y1,797,{solid:1});box('white',x0+45,y0,0,x1,y1,80);box('white',x0,y0,1880,x1,y1,H);
+    box('white',x0,y0,797,x1,a,1880);box('white',x0,b,797,x1,y1,1880);box('white',x1-8,a,797,x1,b,1880);
+    box('oakl',x1-24,a,797,x1-8,b,1880);box('oakl',x0,a,797,x1-24,b,826);box('oakl',x0,a,1858,x1-24,b,1880);
+    box('oakl',x0,a,826,x1-24,a+22,1858);box('oakl',x0,b-22,826,x1-24,b,1858);box('oakl',x0+30,a+22,1395,x1-24,b-22,1413);
+    box('glass',x0+8,a+33,1404,x0+14,b-33,1847);
+    for(const[c,d,e,f]of[[a+22,1391,b-22,1402],[a+22,1847,b-22,1858],[a+22,1402,a+33,1847],[b-33,1402,b-22,1847]])box('line',x0+4,c,d,x0+20,e,f);
+    for(const y of[a+w,a+2*w])box('line',x0-3,y-2,90,x0,y+2,790);box('line',x0-3,a,1884,x0,b,1888);box('line',x0-3,a,H-40,x0,b,H-36);box('line',x0-3,a,790,x0,b,795);
+    box('glow',x0+22,a+30,1385,x0+32,b-30,1394);
   }
   if(walk&&A){
     const L=[[600,700],[600,1350],[600,2000],[600,2650],[600,3300],[3720,700],[3720,1350],[3720,2000],[3720,2650],[3720,3300],[2650,-350],[3850,-350],[4850,-350],[3350,-2850],[4150,-2850],[5250,-4500],[5250,-3700],[5250,-2900],[4650,-4900],[4150,-4900],[4150,-4250]].map(([x,y])=>[x+90,y+7050,H]);
@@ -316,13 +318,15 @@ const tiles=(base,gr,m)=>{const b=hex(base),g=hex(gr),v=Array.from({length:4},()
 const blot=(x,y,c,a)=>{const n=512/c,u=x/c,w=y/c,i=u|0,j=w|0,s=t=>t*t*(3-2*t),p=s(u-i),q=s(w-j),g=(k,l)=>a[(l%n)*n+k%n];return(g(i,j)*(1-p)+g(i+1,j)*p)*(1-q)+(g(i,j+1)*(1-p)+g(i+1,j+1)*p)*q};
 const slab=(base,gr,m)=>{const b=hex(base),g=hex(gr),R=n=>Array.from({length:n},()=>rnd()-.5),v=R(4),A=R(256),B=R(4096),C=R(16384);return tex(512,m*2,(x,y)=>{const i=x%256,j=y%256;if(i<2||j<2)return g;const n=v[(x>>8)+2*(y>>8)]*4+blot(x,y,32,A)*6+blot(x,y,8,B)*7+blot(x,y,4,C)*5+(rnd()-.5)*3;return b.map(c=>Math.max(0,Math.min(255,c+n)))})};
 const planks=(base,m)=>{const b=hex(base),v=Array.from({length:8},()=>(rnd()-.5)*18);return tex(256,m,(x,y)=>{const r=y>>5,n=v[r]+Math.sin(y*1.7+Math.sin(x*.05+r)*2)*4+(rnd()-.5)*5;return(y%32<1||(x+r*90)%256<1)?b.map(c=>c-28):b.map(c=>Math.max(0,Math.min(255,c+n)))})};
+const WLEAF=0xd2b48e;   // 방문 우드 색 (실사 이미지가 정해지면 맞춤)
+const vgrain=(base,m)=>{const b=hex(base),v=Array.from({length:32},()=>(rnd()-.5)*9);return tex(256,m,(x,y)=>{const n=v[x>>3]*.6+Math.sin(x*1.3+Math.sin(y*.05)*2)*3+(rnd()-.5)*4;return b.map(c=>Math.max(0,Math.min(255,c+n)))})};
 const M=(c,o={})=>new THREE.MeshLambertMaterial({color:c,...o}),T=t=>M(0xffffff,{map:t}),G=(c,op)=>M(c,{transparent:true,opacity:op,depthWrite:false});
 const mats={wall:M(0xf3f1ec),wtop:M(0x8f8a82),shaft:M(0xb9b4ab),common:M(0xc4c8c8),ceil:M(0xfbfaf7),dropin:M(0xf6f3ee),drop:G(0x6b4fa0,.42),
  nwall:M(0xffffff),ndoor:M(0xffffff),tdoor:M(0xffffff),frame:M(0xf4f5f5),leaf:M(0xeeeae2),fdoor:M(0xa9a7a3),glass:G(0xbfdbe6,.28),fog:G(0xdbe9ee,.72),moru:G(0xe4eef0,.62),
  wood:T(slab(0xddd7ca,0xb3aca0,.6)),oldwood:T(planks(0xd9d4cb,1.2)),etile:T(tiles(0xbdb7ad,0xa59f95,.6)),bath:T(tiles(0xd8ccba,0xc2b5a1,.6)),vtile:T(tiles(0xe6e0d3,0xcfc7b8,.3)),oldtile:T(tiles(0xa9b8bd,0x8fa0a6,.3)),dark:T(tiles(0x4a4744,0x35322f,.3)),
  oak:T(planks(0xc79a63,.9)),slat:M(0xc79a63),white:M(0xf2f0eb),steel:M(0xc9ccce),fabric:M(0xb9b2a6),rug:M(0xdcd5c9),bed:M(0xe9e6df),pillow:M(0xffffff),tv:M(0x15171a),cer:M(0xffffff),ktile:T(tiles(0xf4f2ec,0xd9d5cb,.3)),water:M(0xe5eef0),mirror:M(0xc8d6da),line:M(0x9a958c),old:M(0xe4dfc6),ac:M(0xffffff),ring:M(0xffffff),
  spot:G(0x7a8a90,.55),spotup:G(0x7a8a90,.3),glow:new THREE.MeshBasicMaterial({color:0xfff4dc})};
-mats.oakl=M(0xffffff,{map:mats.oak.map,emissive:0x5a4426});   // 조명 켜진 홈바장 가운데 칸
+mats.wleaf=T(vgrain(WLEAF,.9));mats.oakl=M(0xffffff,{map:mats.oak.map,emissive:0x625c58});   // 조명 켜진 홈바장 가운데 칸
 for(const k in mats)mats[k].shadowSide=THREE.DoubleSide;
 /* 신발장 거울문: 거울 건너편에 둔 카메라로 같은 집을 한 번 더 그려 문 앞면에 비춥니다 */
 const mirRT=new THREE.WebGLRenderTarget(16,16,{samples:4,encoding:THREE.sRGBEncoding}),mirCam=new THREE.PerspectiveCamera(),mirM=new THREE.Matrix4(),mirZ=(6337-CY)/1000;
